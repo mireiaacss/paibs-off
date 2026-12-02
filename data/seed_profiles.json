@@ -1,0 +1,6 @@
+{"_doc": "Demo profiles inserted on first start when the database is empty.",
+ "profiles": [
+  {"name": "Lucía", "role": "child", "allergens": ["Milk", "Nuts"], "custom_exclusions": [], "notes": "Age 6. Anaphylaxis to cashew.", "color": "#1F6E9C"},
+  {"name": "Mateo", "role": "child", "allergens": ["Eggs"], "custom_exclusions": ["kiwi"], "notes": "Age 3.", "color": "#7A3E6C"},
+  {"name": "Dad", "role": "adult", "allergens": ["Gluten"], "custom_exclusions": [], "notes": "Coeliac.", "color": "#14281D"}
+ ]}

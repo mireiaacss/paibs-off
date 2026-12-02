@@ -1,0 +1,151 @@
+{
+ "3017620422003": {
+  "barcode": "3017620422003",
+  "product_name": "Nutella",
+  "brands": "Nutella, Ferrero",
+  "ingredients_text": "AZÚCAR, ACEITE VEGETAL, AVELLANAS (13%), LECHE DESCREMADA EN POLVO (8,7%), CACAO MAGRO EN POLVO 7,4%), EMULSIONANTE: LECITINA, SABORIZANTE IDENTICO AL NATURAL: VAINILLINA",
+  "allergens_tags": [
+   "en:milk",
+   "en:nuts",
+   "en:soybeans"
+  ],
+  "traces_tags": [],
+  "image_url": "https://images.openfoodfacts.org/images/products/301/762/042/2003/front_en.879.400.jpg",
+  "nutriscore_grade": "unknown",
+  "categories_tags": [
+   "en:spreads",
+   "en:sweet-spreads",
+   "en:confectionary-based-spreads"
+  ],
+  "quantity": "400 g"
+ },
+ "5000159407236": {
+  "barcode": "5000159407236",
+  "product_name": "Mars",
+  "brands": "Mars, Mars Wrigley",
+  "ingredients_text": "sugar, glucose syrup, cocoa butter, milk powder, cocoa paste, sunflower oil, skimmed milk powder, lactose, milk powder, lean cocoa, concentrated butter (milk), extract of malt barley, emulsifier (soy lecithin), salt, butter, palm, white egg powder, protein milk hydrolysate, natural vanilla extract",
+  "allergens_tags": [
+   "en:eggs",
+   "en:gluten",
+   "en:milk",
+   "en:soybeans"
+  ],
+  "traces_tags": [
+   "en:nuts",
+   "en:peanuts"
+  ],
+  "image_url": "https://images.openfoodfacts.org/images/products/500/015/940/7236/front_en.125.400.jpg",
+  "nutriscore_grade": "e",
+  "categories_tags": [
+   "en:snacks",
+   "en:confectioneries",
+   "en:chocolate-candies",
+   "en:bars"
+  ],
+  "quantity": "51 g"
+ },
+ "3168930010265": {
+  "barcode": "3168930010265",
+  "product_name": "Cruesli mélange de noix",
+  "brands": "Cruesli, Quaker",
+  "ingredients_text": "whole oats 32%, whole wheat 18%, glucose syrup, sunflower oil, sugar, toasted almonds 4.2%, hazelnuts 4%, oligofructose, pecans 1.5%, wheat flour, rice flour, brazil nuts 1%, honey, natural flavours, antioxidant tocopherol, may contain traces of milk, soy and sesame.",
+  "allergens_tags": [
+   "en:gluten",
+   "en:nuts"
+  ],
+  "traces_tags": [
+   "en:milk",
+   "en:sesame-seeds",
+   "en:soybeans"
+  ],
+  "image_url": "https://images.openfoodfacts.org/images/products/316/893/001/0265/front_en.297.400.jpg",
+  "nutriscore_grade": "b",
+  "categories_tags": [
+   "en:breakfasts",
+   "en:breakfast-cereals",
+   "en:mueslis"
+  ],
+  "quantity": "450 g"
+ },
+ "8412224028852": {
+  "barcode": "8412224028852",
+  "product_name": "Mini tortitas de maíz y quinoa",
+  "brands": "Diet Rádisson",
+  "ingredients_text": "Maíz (88%), quinoa (9%), sal marina, aceite de oliva virgen extra y emulgente (lecitina de girasol).",
+  "allergens_tags": [],
+  "traces_tags": [],
+  "image_url": "https://images.openfoodfacts.org/images/products/841/222/402/8852/front_en.26.400.jpg",
+  "nutriscore_grade": "c",
+  "categories_tags": [
+   "en:plant-based-foods",
+   "en:cereals-and-their-products",
+   "en:puffed-cereal-cakes"
+  ],
+  "quantity": "50 g"
+ },
+ "8431876336764": {
+  "barcode": "8431876336764",
+  "product_name": "Croissants",
+  "brands": "Simpl",
+  "ingredients_text": "Harina de trigo, grasa vegetal de palma, azúcar, dextrosa, huevo, suero de leche en polvo, aceites vegetales (girasol, soja) en proporción variable, levadura, sal, emulgentes (monoglicéridos y diglicéridos de ácidos grasos y ésteres mono-acetil y diacetil tartáricos de monoglicéridos y diglicéridos de ácidos grasos), estabilizantes (carboximetilcelulosa y goma guar), conservadores (propionato cálcico y sorbato potásico), proteínas de la leche, aromas, gluten de trigo y colorante (carotenos).",
+  "allergens_tags": [
+   "en:eggs",
+   "en:gluten",
+   "en:milk",
+   "en:soybeans"
+  ],
+  "traces_tags": [
+   "en:nuts",
+   "en:sesame-seeds",
+   "en:soybeans"
+  ],
+  "image_url": "https://images.openfoodfacts.org/images/products/843/187/633/6764/front_es.11.400.jpg",
+  "nutriscore_grade": "e",
+  "categories_tags": [
+   "en:snacks",
+   "en:sweet-pastries-and-pies",
+   "en:viennoiseries",
+   "en:croissants"
+  ],
+  "quantity": "350 g"
+ },
+ "5449000000996": {
+  "barcode": "5449000000996",
+  "product_name": "Coca-Cola Original",
+  "brands": "Coca-Cola",
+  "ingredients_text": "Agua carbonatada, azúcar, colorante (E-150d), acidulante (ácido fosfórico), aromas naturales (contiene cafeína).",
+  "allergens_tags": [],
+  "traces_tags": [],
+  "image_url": "https://images.openfoodfacts.org/images/products/544/900/000/0996/front_en.1129.400.jpg",
+  "nutriscore_grade": "e",
+  "categories_tags": [
+   "en:beverages",
+   "en:sodas",
+   "en:colas"
+  ],
+  "quantity": "330 ml"
+ },
+ "7622210449283": {
+  "barcode": "7622210449283",
+  "product_name": "Prince",
+  "brands": "LU, Prince",
+  "ingredients_text": "Céréale 50 % (Farine de blé 34,8 %, farine de blé complet 15,2 %), sucre, huiles végétales (palme, colza), cacao maigre en poudre 4,5 %, sirop de glucose, amidon de blé, poudres à lever (carbonates d'ammonium, carbonates de sodium), émulsifiant (lécithines de soja), sel, lait écrémé en poudre, perméat de lactosérum (de lait), arômes. Peut contenir œuf.",
+  "allergens_tags": [
+   "en:eggs",
+   "en:gluten",
+   "en:milk",
+   "en:soybeans"
+  ],
+  "traces_tags": [
+   "en:eggs"
+  ],
+  "image_url": "https://images.openfoodfacts.org/images/products/762/221/044/9283/front_en.605.400.jpg",
+  "nutriscore_grade": "e",
+  "categories_tags": [
+   "en:snacks",
+   "en:biscuits",
+   "en:chocolate-biscuits"
+  ],
+  "quantity": "300 g"
+ }
+}

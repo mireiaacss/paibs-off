@@ -1,0 +1,125 @@
+"""
+Open Food Facts client: barcode lookup and category search.
+
+Lookup order: live API -> local SQLite cache of earlier live hits -> bundled
+snapshot of real OFF records (data/off_cache/products.json). The response always
+says which source was used, so the UI can show "offline copy" when relevant.
+"""
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+
+import requests
+
+from . import db, settings
+from .barcode import validate
+
+PRODUCT_URL = "https://world.openfoodfacts.org/api/v2/product/{code}.json"
+SEARCH_URL = "https://search.openfoodfacts.org/search"
+FIELDS = ",".join([
+    "code", "product_name", "product_name_es", "product_name_en", "brands", "lang",
+    "ingredients_text", "ingredients_text_es", "ingredients_text_en", "allergens_tags", "traces_tags",
+    "image_front_url", "image_url", "image_front_small_url", "image_ingredients_url", "nutriscore_grade",
+    "nova_group", "categories_tags", "additives_tags", "quantity", "last_modified_t",
+])
+SEARCH_FIELDS = ("code,product_name,brands,categories_tags,ingredients_text,nova_group,nutriscore_grade,"
+                 "allergens_tags,traces_tags,image_front_small_url,additives_tags")
+
+
+@lru_cache(maxsize=1)
+def _snapshot() -> dict:
+    with open(settings.OFF_CACHE_PATH, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _pick_ingredients(p: dict) -> tuple[str, str]:
+    for field, lang in (("ingredients_text_es", "es"), ("ingredients_text_en", "en"), ("ingredients_text", p.get("lang", ""))):
+        text = (p.get(field) or "").strip()
+        if len(text) > 10 and (" " in text or "," in text):
+            return text, lang
+    return "", ""
+
+
+def normalise_product(code: str, p: dict) -> dict:
+    text, lang = _pick_ingredients(p)
+    brands = p.get("brands") or ""
+    if isinstance(brands, list):
+        brands = ", ".join(b.split(":", 1)[-1] for b in brands)
+    nova = p.get("nova_group")
+    return {
+        "barcode": code,
+        "product_name": p.get("product_name_es") or p.get("product_name") or p.get("product_name_en") or "Unnamed product",
+        "brands": brands,
+        "ingredients_text": text,
+        "ingredients_lang": lang,
+        "allergens_tags": p.get("allergens_tags") or [],
+        "traces_tags": p.get("traces_tags") or [],
+        "additives_tags": p.get("additives_tags") or [],
+        "image_url": p.get("image_front_url") or p.get("image_url") or p.get("image_front_small_url") or "",
+        "nutriscore_grade": (p.get("nutriscore_grade") or "unknown").lower(),
+        "nova_group": int(nova) if str(nova or "").isdigit() else None,
+        "categories_tags": p.get("categories_tags") or [],
+        "quantity": p.get("quantity", ""),
+        "last_modified_t": p.get("last_modified_t"),
+    }
+
+
+def get_product(barcode: str, use_live: bool = True) -> dict:
+    v = validate(barcode)
+    base = {"barcode_validation": v}
+    if not v["normalized"]:
+        return {**base, "found": False, "source": "none", "error": v["error"], "barcode": ""}
+    candidates = [v["normalized"]]
+    for c in [v["digits"], *v.get("alternates", [])]:
+        if c not in candidates:
+            candidates.append(c)
+    if not v["valid"]:
+        base["warning"] = v["error"]
+
+    error = None
+    if use_live and not settings.OFFLINE:
+        for code in candidates:
+            try:
+                r = requests.get(PRODUCT_URL.format(code=code), params={"fields": FIELDS},
+                                 headers={"User-Agent": settings.OFF_USER_AGENT}, timeout=settings.OFF_TIMEOUT)
+                if r.status_code == 404:
+                    continue
+                r.raise_for_status()
+                data = r.json()
+                if data.get("status") == 1 and data.get("product"):
+                    prod = normalise_product(code, data["product"])
+                    db.cache_product(code, prod)
+                    return {**base, "found": True, "source": "live", "error": None, **prod}
+            except (requests.RequestException, ValueError) as exc:
+                error = f"Open Food Facts unreachable ({exc.__class__.__name__}). Showing a saved copy if we have one."
+                break
+        else:
+            error = "Product not found in Open Food Facts."
+
+    for code in candidates:
+        cached = db.cached_product(code)
+        if cached:
+            return {**base, "found": True, "source": "cache", "error": error, **cached}
+        snap = _snapshot().get(code)
+        if snap:
+            prod = normalise_product(code, snap)
+            prod["ingredients_text"] = snap.get("ingredients_text", prod["ingredients_text"])
+            return {**base, "found": True, "source": "snapshot", "error": error, **prod}
+    return {**base, "found": False, "source": "none", "error": error or "Product not found (offline mode).",
+            "barcode": v["normalized"]}
+
+
+def search_category(category_tag: str, exclude_allergen_tags: set, country: str | None = "en:spain",
+                    page_size: int = 40) -> list[dict]:
+    """Search-a-licious query for products in one category without the given allergen/trace tags."""
+    parts = [f'categories:"{category_tag}"']
+    for t in sorted(exclude_allergen_tags):
+        parts += [f'-allergens:"{t}"', f'-traces:"{t}"']
+    if country:
+        parts.append(f'countries:"{country}"')
+    r = requests.get(SEARCH_URL, params={"q": " ".join(parts), "page_size": page_size, "fields": SEARCH_FIELDS,
+                                         "sort_by": "-unique_scans_n"},
+                     headers={"User-Agent": settings.OFF_USER_AGENT}, timeout=settings.OFF_TIMEOUT)
+    r.raise_for_status()
+    return [normalise_product(h.get("code", ""), h) for h in r.json().get("hits", []) if h.get("code")]

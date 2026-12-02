@@ -16,6 +16,13 @@
 | 9 Nov | Alternatives | Hardcoded mock list | Live Open Food Facts API search (filtered by Nutri-Score A–C) + curated fallback | Easy to make partially real once the OFF client was working. |
 | 9 Nov | Demo Reliability | Live API calls only | Added local offline cache of 7 real OFF records | Guarantees the live demo will not crash if Wi-Fi or the OFF API fails. |
 
+| 2 Dec | Frontend | Streamlit app | React + Vite + Tailwind mobile web app over a FastAPI REST API | Real camera barcode scanning (zxing) and label capture, a persistent verification banner, and a UI legible in-store; Streamlit could not do live camera decoding. |
+| 2 Dec | Allergen Parser | Rule-based dictionary only | Multi-stage resolver: ontology → E-number links → OCR-tolerant fuzzy matching → optional embeddings/LLM → "when in doubt, warn" | Recover OCR-damaged words and keep every stage measurable; LLM and dense embeddings are optional so the benchmark stays reproducible without API keys. |
+| 2 Dec | Photo quality | Cut | OpenCV gate (Laplacian blur, contrast, exposure, glare, resolution) before OCR | Poor-photo benchmark tier showed OCR drops whole lines silently (87% recall, gate bypassed); the gate rejected all 40 poor photos. |
+| 2 Dec | Barcode vs photo | Cut | Dual verification: label photo cross-checked against the OFF record, disagreement banner | Catches stale database records (4/4 benchmark mismatch cases handled). |
+| 2 Dec | Family Profiles | Local JSON | SQLite + localStorage offline sync, custom exclusions | Parents manage real family members; works offline. |
+| 2 Dec | Benchmark | 10 typed cases | 40 cases (6 groups, 20 ES / 20 EN), 30-word baseline, photo path, per-step failure log | Required evaluation scope; still in-sample, so real-photo evaluation remains open. |
+
 ---
 
 ## 2. Press Release & FAQs (Work 2)

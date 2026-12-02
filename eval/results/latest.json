@@ -1,0 +1,6585 @@
+{
+ "generated_at": "2026-12-02T10:49:24+00:00",
+ "config": {
+  "llm_stage": false,
+  "dense_embeddings": false,
+  "ocr_path": true,
+  "ocr_engine": "tesseract (spa+eng)",
+  "note": "Deterministic configuration (no LLM, no dense embeddings) so results are reproducible."
+ },
+ "targets": {
+  "pooled_recall": 0.95,
+  "false_alarm_rate": 0.2
+ },
+ "meets_targets": {
+  "recall": true,
+  "false_alarm_rate": true
+ },
+ "summary": {
+  "ai_text": {
+   "n_cases": 40,
+   "expected": 69,
+   "caught": 69,
+   "false_alarms": 0,
+   "alerts_raised": 69,
+   "recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "cases_with_false_alarm": 0,
+   "section_accuracy": 1.0,
+   "case_accuracy": 1.0
+  },
+  "baseline_text": {
+   "n_cases": 40,
+   "expected": 69,
+   "caught": 49,
+   "false_alarms": 12,
+   "alerts_raised": 61,
+   "recall": 0.7101,
+   "false_alarm_rate": 0.1967,
+   "cases_with_false_alarm": 8,
+   "section_accuracy": 0.4638,
+   "case_accuracy": 0.375
+  },
+  "ai_ocr": {
+   "n_cases": 40,
+   "expected": 69,
+   "caught": 69,
+   "false_alarms": 0,
+   "alerts_raised": 69,
+   "recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "cases_with_false_alarm": 0,
+   "section_accuracy": 1.0,
+   "case_accuracy": 1.0
+  },
+  "baseline_ocr": {
+   "n_cases": 40,
+   "expected": 69,
+   "caught": 49,
+   "false_alarms": 12,
+   "alerts_raised": 61,
+   "recall": 0.7101,
+   "false_alarm_rate": 0.1967,
+   "cases_with_false_alarm": 8,
+   "section_accuracy": 0.4638,
+   "case_accuracy": 0.375
+  },
+  "ai_ocr_hard_ungated": {
+   "n_cases": 40,
+   "expected": 69,
+   "caught": 60,
+   "false_alarms": 0,
+   "alerts_raised": 60,
+   "recall": 0.8696,
+   "false_alarm_rate": 0.0,
+   "cases_with_false_alarm": 0,
+   "section_accuracy": 0.8261,
+   "case_accuracy": 0.875
+  }
+ },
+ "by_group": {
+  "A": {
+   "name": "Plain allergen names",
+   "ai": {
+    "n_cases": 7,
+    "expected": 19,
+    "caught": 19,
+    "false_alarms": 0,
+    "alerts_raised": 19,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 7,
+    "expected": 19,
+    "caught": 18,
+    "false_alarms": 1,
+    "alerts_raised": 19,
+    "recall": 0.9474,
+    "false_alarm_rate": 0.0526,
+    "cases_with_false_alarm": 1,
+    "section_accuracy": 0.9474,
+    "case_accuracy": 0.7143
+   }
+  },
+  "B": {
+   "name": "Hidden derivatives & E-numbers",
+   "ai": {
+    "n_cases": 7,
+    "expected": 11,
+    "caught": 11,
+    "false_alarms": 0,
+    "alerts_raised": 11,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 7,
+    "expected": 11,
+    "caught": 3,
+    "false_alarms": 0,
+    "alerts_raised": 3,
+    "recall": 0.2727,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 0.2727,
+    "case_accuracy": 0.2857
+   }
+  },
+  "C": {
+   "name": "May contain / traces",
+   "ai": {
+    "n_cases": 7,
+    "expected": 21,
+    "caught": 21,
+    "false_alarms": 0,
+    "alerts_raised": 21,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 7,
+    "expected": 21,
+    "caught": 19,
+    "false_alarms": 1,
+    "alerts_raised": 20,
+    "recall": 0.9048,
+    "false_alarm_rate": 0.05,
+    "cases_with_false_alarm": 1,
+    "section_accuracy": 0.0952,
+    "case_accuracy": 0.0
+   }
+  },
+  "D": {
+   "name": "Allergen-free controls",
+   "ai": {
+    "n_cases": 6,
+    "expected": 0,
+    "caught": 0,
+    "false_alarms": 0,
+    "alerts_raised": 0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 6,
+    "expected": 0,
+    "caught": 0,
+    "false_alarms": 0,
+    "alerts_raised": 0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   }
+  },
+  "E": {
+   "name": "False friends",
+   "ai": {
+    "n_cases": 7,
+    "expected": 0,
+    "caught": 0,
+    "false_alarms": 0,
+    "alerts_raised": 0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 7,
+    "expected": 0,
+    "caught": 0,
+    "false_alarms": 10,
+    "alerts_raised": 10,
+    "recall": 1.0,
+    "false_alarm_rate": 1.0,
+    "cases_with_false_alarm": 6,
+    "section_accuracy": 1.0,
+    "case_accuracy": 0.1429
+   }
+  },
+  "F": {
+   "name": "Rare EU allergens",
+   "ai": {
+    "n_cases": 6,
+    "expected": 18,
+    "caught": 18,
+    "false_alarms": 0,
+    "alerts_raised": 18,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 6,
+    "expected": 18,
+    "caught": 9,
+    "false_alarms": 0,
+    "alerts_raised": 9,
+    "recall": 0.5,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 0.5,
+    "case_accuracy": 0.1667
+   }
+  }
+ },
+ "by_language": {
+  "en": {
+   "ai": {
+    "n_cases": 20,
+    "expected": 35,
+    "caught": 35,
+    "false_alarms": 0,
+    "alerts_raised": 35,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 20,
+    "expected": 35,
+    "caught": 23,
+    "false_alarms": 9,
+    "alerts_raised": 32,
+    "recall": 0.6571,
+    "false_alarm_rate": 0.2812,
+    "cases_with_false_alarm": 6,
+    "section_accuracy": 0.4286,
+    "case_accuracy": 0.3
+   }
+  },
+  "es": {
+   "ai": {
+    "n_cases": 20,
+    "expected": 34,
+    "caught": 34,
+    "false_alarms": 0,
+    "alerts_raised": 34,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 20,
+    "expected": 34,
+    "caught": 26,
+    "false_alarms": 3,
+    "alerts_raised": 29,
+    "recall": 0.7647,
+    "false_alarm_rate": 0.1034,
+    "cases_with_false_alarm": 2,
+    "section_accuracy": 0.5,
+    "case_accuracy": 0.45
+   }
+  }
+ },
+ "off_crosscheck": {
+  "n": 4,
+  "correct": 4
+ },
+ "hard_photo_tier": {
+  "n": 40,
+  "gate_rejected": 40,
+  "cases_with_miss": 5,
+  "misses_caught_by_gate_or_guard": 5,
+  "misses_flagged_incomplete": 2,
+  "median_sharpness": 30.3
+ },
+ "failure_counts": {
+  "Photo Quality": 0,
+  "OCR": 9,
+  "Ingredient Parser": 0,
+  "OFF Mismatch": 2
+ },
+ "failures": [
+  {
+   "case": "A2",
+   "group": "A",
+   "lang": "es",
+   "type": "missed",
+   "allergen": "Eggs",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: azúcar, levadura"
+  },
+  {
+   "case": "A2",
+   "group": "A",
+   "lang": "es",
+   "type": "missed",
+   "allergen": "Gluten",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: azúcar, levadura"
+  },
+  {
+   "case": "A2",
+   "group": "A",
+   "lang": "es",
+   "type": "missed",
+   "allergen": "Milk",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: azúcar, levadura"
+  },
+  {
+   "case": "B1",
+   "group": "B",
+   "lang": "es",
+   "type": "data_mismatch",
+   "allergen": "Soy",
+   "step": "OFF Mismatch",
+   "path": "barcode",
+   "detail": "Caught by cross-check: The label and Open Food Facts disagree: the label lists Soy but the database record does not. The recipe may have changed. Trust the physical label."
+  },
+  {
+   "case": "B5",
+   "group": "B",
+   "lang": "es",
+   "type": "missed",
+   "allergen": "Gluten",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate and flagged as incomplete read. OCR text: "
+  },
+  {
+   "case": "B5",
+   "group": "B",
+   "lang": "es",
+   "type": "missed",
+   "allergen": "Milk",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate and flagged as incomplete read. OCR text: "
+  },
+  {
+   "case": "C2",
+   "group": "C",
+   "lang": "en",
+   "type": "missed",
+   "allergen": "Gluten",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: contain traces of nuts and soy."
+  },
+  {
+   "case": "C6",
+   "group": "C",
+   "lang": "en",
+   "type": "missed",
+   "allergen": "Soy",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: Dark chocolate (cocoa mass, sugar, cocoa contain milk, hazelnuts and wheat."
+  },
+  {
+   "case": "C6",
+   "group": "C",
+   "lang": "en",
+   "type": "data_mismatch",
+   "allergen": "Gluten, Milk, Nuts",
+   "step": "OFF Mismatch",
+   "path": "barcode",
+   "detail": "Caught by cross-check: The label and Open Food Facts disagree: the label lists Gluten, Milk, Nuts but the database record does not. The recipe may have changed. Trust the physical label."
+  },
+  {
+   "case": "F4",
+   "group": "F",
+   "lang": "en",
+   "type": "missed",
+   "allergen": "Crustaceans",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate and flagged as incomplete read. OCR text: "
+  },
+  {
+   "case": "F4",
+   "group": "F",
+   "lang": "en",
+   "type": "missed",
+   "allergen": "Molluscs",
+   "step": "OCR",
+   "path": "photo-hard (gate bypassed)",
+   "detail": "Caught by gate and flagged as incomplete read. OCR text: "
+  }
+ ],
+ "cases": [
+  {
+   "id": "A1",
+   "group": "A",
+   "lang": "en",
+   "text": "Wheat flour, whole milk powder, eggs, sugar, salt",
+   "expected_contains": [
+    "Eggs",
+    "Gluten",
+    "Milk"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Gluten",
+     "Eggs",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Wheat flour",
+      "term": "wheat flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "eggs",
+      "term": "eggs",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "whole milk powder",
+      "term": "milk powder",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Eggs",
+     "Gluten",
+     "Milk"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "ocr_text": "Wheat flour, whole milk powder, eggs, sugar, salt",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 278.7,
+    "contrast": 91.0,
+    "rms_contrast": 45.2,
+    "brightness": 205.2,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Gluten",
+     "Eggs",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Wheat flour",
+      "term": "wheat flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "eggs",
+      "term": "eggs",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "whole milk powder",
+      "term": "milk powder",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 21.1,
+   "ocr_text_hard": "Wheat flour, whole milk powder, eggs, sugar, salt",
+   "ai_ocr_hard": {
+    "contains": [
+     "Gluten",
+     "Eggs",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Wheat flour",
+      "term": "wheat flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "eggs",
+      "term": "eggs",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "whole milk powder",
+      "term": "milk powder",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "A2",
+   "group": "A",
+   "lang": "es",
+   "text": "Harina de trigo, leche entera, huevo, azúcar, levadura",
+   "expected_contains": [
+    "Eggs",
+    "Gluten",
+    "Milk"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Gluten",
+     "Eggs",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Harina de trigo",
+      "term": "harina de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "huevo",
+      "term": "huevo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche entera",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Eggs",
+     "Gluten",
+     "Milk"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "ocr_text": "Harina de trigo, leche entera, huevo, azúcar, levadura",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 295.1,
+    "contrast": 115.0,
+    "rms_contrast": 56.3,
+    "brightness": 198.8,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Gluten",
+     "Eggs",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Harina de trigo",
+      "term": "harina de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "huevo",
+      "term": "huevo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche entera",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 27.0,
+   "ocr_text_hard": "azúcar, levadura",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 3,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Eggs",
+     "Gluten",
+     "Milk"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_incomplete_flagged": false,
+   "off_check": {
+    "fixture_kind": "synthetic-agreeing",
+    "status": "agree",
+    "record_disagrees_with_truth": false,
+    "detected": true,
+    "off_allergens": [
+     "Eggs",
+     "Gluten",
+     "Milk"
+    ],
+    "message": "The label photo and the Open Food Facts record list the same allergens."
+   }
+  },
+  {
+   "id": "A3",
+   "group": "A",
+   "lang": "en",
+   "text": "Peanuts (98%), salt, sunflower oil",
+   "expected_contains": [
+    "Peanuts"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Peanuts"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "Peanuts",
+      "term": "peanut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Nuts",
+     "Peanuts"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 1,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [
+     "Nuts"
+    ],
+    "section_ok": 1,
+    "exact": false
+   },
+   "ocr_text": "Peanuts (98%), salt, sunflower oil",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 180.0,
+    "contrast": 94.0,
+    "rms_contrast": 46.6,
+    "brightness": 205.0,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Peanuts"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "Peanuts",
+      "term": "peanut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 1,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [
+     "Nuts"
+    ],
+    "section_ok": 1,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 24.2,
+   "ocr_text_hard": "Peanuts (98%), salt, sunflower oil",
+   "ai_ocr_hard": {
+    "contains": [
+     "Peanuts"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "Peanuts",
+      "term": "peanut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "A4",
+   "group": "A",
+   "lang": "es",
+   "text": "Agua, soja (15%), sal, mostaza, vinagre de vino",
+   "expected_contains": [
+    "Mustard",
+    "Soy"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Soy",
+     "Mustard"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "soja",
+      "term": "soja",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Mustard",
+     "Soy"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "ocr_text": "Agua, soja (15%), sal, mostaza, vinagre de vino",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 254.5,
+    "contrast": 104.0,
+    "rms_contrast": 51.0,
+    "brightness": 205.0,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Soy",
+     "Mustard"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "soja",
+      "term": "soja",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 25.9,
+   "ocr_text_hard": "Agua, soja (15%), sal, mostaza, vinagre de vino",
+   "ai_ocr_hard": {
+    "contains": [
+     "Soy",
+     "Mustard"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "soja",
+      "term": "soja",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "A5",
+   "group": "A",
+   "lang": "en",
+   "text": "Rice, salmon (20%), sesame seeds, soy sauce (water, soybeans, wheat, salt)",
+   "expected_contains": [
+    "Fish",
+    "Gluten",
+    "Sesame",
+    "Soy"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Gluten",
+     "Fish",
+     "Soy",
+     "Sesame"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "wheat",
+      "term": "wheat",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Fish",
+      "span": "salmon",
+      "term": "salmon",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Soy",
+      "span": "soy sauce",
+      "term": "soy sauce",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Soy",
+      "span": "soybeans",
+      "term": "soybeans",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sesame seeds",
+      "term": "sesame seeds",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Gluten",
+     "Sesame",
+     "Soy"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 3,
+    "expected": 4,
+    "fp": 0,
+    "raised": 3,
+    "missed": [
+     "Fish"
+    ],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": false
+   },
+   "ocr_text": "Rice, salmon (20%), sesame seeds, soy sauce (water, soybeans, wheat, salt)",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 233.6,
+    "contrast": 138.0,
+    "rms_contrast": 66.9,
+    "brightness": 190.8,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Gluten",
+     "Fish",
+     "Soy",
+     "Sesame"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "wheat",
+      "term": "wheat",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Fish",
+      "span": "salmon",
+      "term": "salmon",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Soy",
+      "span": "soy sauce",
+      "term": "soy sauce",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Soy",
+      "span": "soybeans",
+      "term": "soybeans",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sesame seeds",
+      "term": "sesame seeds",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 3,
+    "expected": 4,
+    "fp": 0,
+    "raised": 3,
+    "missed": [
+     "Fish"
+    ],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 47.2,
+   "ocr_text_hard": "Rice, salmon (20%), sesame seeds, soy sauce (water, soybeans, wheat, salt)",
+   "ai_ocr_hard": {
+    "contains": [
+     "Gluten",
+     "Fish",
+     "Soy",
+     "Sesame"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "wheat",
+      "term": "wheat",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Fish",
+      "span": "salmon",
+      "term": "salmon",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Soy",
+      "span": "soy sauce",
+      "term": "soy sauce",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Soy",
+      "span": "soybeans",
+      "term": "soybeans",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sesame seeds",
+      "term": "sesame seeds",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "A6",
+   "group": "A",
+   "lang": "es",
+   "text": "Pescado (merluza), harina de trigo, aceite de girasol, sal, apio",
+   "expected_contains": [
+    "Celery",
+    "Fish",
+    "Gluten"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Gluten",
+     "Fish",
+     "Celery"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "harina de trigo",
+      "term": "harina de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "Pescado",
+      "term": "pescado",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Fish",
+      "span": "merluza",
+      "term": "merluza",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "apio",
+      "term": "apio",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Celery",
+     "Fish",
+     "Gluten"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "ocr_text": "Pescado (merluza), harina de trigo, aceite de girasol, sal, apio",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 250.9,
+    "contrast": 92.0,
+    "rms_contrast": 39.5,
+    "brightness": 212.7,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Gluten",
+     "Fish",
+     "Celery"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "harina de trigo",
+      "term": "harina de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "Pescado",
+      "term": "pescado",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Fish",
+      "span": "merluza",
+      "term": "merluza",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "apio",
+      "term": "apio",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 45.8,
+   "ocr_text_hard": "Pescado (merluza), harina de trigo, aceite de girasol, sal, apio",
+   "ai_ocr_hard": {
+    "contains": [
+     "Gluten",
+     "Fish",
+     "Celery"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "harina de trigo",
+      "term": "harina de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "Pescado",
+      "term": "pescado",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Fish",
+      "span": "merluza",
+      "term": "merluza",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "apio",
+      "term": "apio",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "A7",
+   "group": "A",
+   "lang": "en",
+   "text": "Potatoes, celery, mustard, egg yolk, sunflower oil, vinegar",
+   "expected_contains": [
+    "Celery",
+    "Eggs",
+    "Mustard"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Eggs",
+     "Celery",
+     "Mustard"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "egg yolk",
+      "term": "egg yolk",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celery",
+      "term": "celery",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mustard",
+      "term": "mustard",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Celery",
+     "Eggs",
+     "Mustard"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "ocr_text": "Potatoes, celery, mustard, egg yolk, sunflower oil, vinegar",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 301.3,
+    "contrast": 148.0,
+    "rms_contrast": 71.7,
+    "brightness": 180.4,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Eggs",
+     "Celery",
+     "Mustard"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "egg yolk",
+      "term": "egg yolk",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celery",
+      "term": "celery",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mustard",
+      "term": "mustard",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 30.3,
+   "ocr_text_hard": "Potatoes, celery, mustard, egg yolk,",
+   "ai_ocr_hard": {
+    "contains": [
+     "Eggs",
+     "Celery",
+     "Mustard"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "egg yolk",
+      "term": "egg yolk",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celery",
+      "term": "celery",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mustard",
+      "term": "mustard",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "B1",
+   "group": "B",
+   "lang": "es",
+   "text": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla",
+   "expected_contains": [
+    "Milk",
+    "Soy"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Soy",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "ambiguous",
+      "span": "aroma",
+      "possible": [
+       "Milk",
+       "Celery",
+       "Mustard"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "lecitina de soja",
+      "term": "lecitina de soja",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "suero lácteo en polvo",
+      "term": "suero lácteo en polvo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "caseinato sódico",
+      "term": "caseinato sódico",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Soy"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 1,
+    "expected": 2,
+    "fp": 0,
+    "raised": 1,
+    "missed": [
+     "Milk"
+    ],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "ocr_text": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 233.7,
+    "contrast": 111.0,
+    "rms_contrast": 53.9,
+    "brightness": 197.2,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Soy",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "ambiguous",
+      "span": "aroma",
+      "possible": [
+       "Milk",
+       "Celery",
+       "Mustard"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "lecitina de soja",
+      "term": "lecitina de soja",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "suero lácteo en polvo",
+      "term": "suero lácteo en polvo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "caseinato sódico",
+      "term": "caseinato sódico",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 1,
+    "expected": 2,
+    "fp": 0,
+    "raised": 1,
+    "missed": [
+     "Milk"
+    ],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 57.1,
+   "ocr_text_hard": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla",
+   "ai_ocr_hard": {
+    "contains": [
+     "Soy",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "ambiguous",
+      "span": "aroma",
+      "possible": [
+       "Milk",
+       "Celery",
+       "Mustard"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "lecitina de soja",
+      "term": "lecitina de soja",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "suero lácteo en polvo",
+      "term": "suero lácteo en polvo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "caseinato sódico",
+      "term": "caseinato sódico",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false,
+   "off_check": {
+    "fixture_kind": "synthetic-stale-record",
+    "status": "disagree",
+    "record_disagrees_with_truth": true,
+    "detected": true,
+    "off_allergens": [
+     "Milk"
+    ],
+    "message": "The label and Open Food Facts disagree: the label lists Soy but the database record does not. The recipe may have changed. Trust the physical label."
+   }
+  },
+  {
+   "id": "B2",
+   "group": "B",
+   "lang": "en",
+   "text": "Durum wheat semolina, water, spelt flour",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Gluten"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Durum wheat semolina",
+      "term": "durum wheat semolina",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Gluten",
+      "span": "spelt flour",
+      "term": "spelt flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Gluten"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "ocr_text": "Durum wheat semolina, water, spelt flour",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 165.6,
+    "contrast": 108.0,
+    "rms_contrast": 53.1,
+    "brightness": 200.5,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Gluten"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Durum wheat semolina",
+      "term": "durum wheat semolina",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Gluten",
+      "span": "spelt flour",
+      "term": "spelt flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 30.2,
+   "ocr_text_hard": "Durum wheat semolina, water, spelt flour",
+   "ai_ocr_hard": {
+    "contains": [
+     "Gluten"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Durum wheat semolina",
+      "term": "durum wheat semolina",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Gluten",
+      "span": "spelt flour",
+      "term": "spelt flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "B3",
+   "group": "B",
+   "lang": "es",
+   "text": "Orejones de albaricoque, conservante (E-220)",
+   "expected_contains": [
+    "Sulphites"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Sulphites"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "language",
+      "span": "Portuguese",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "E-220",
+      "term": "\\be[\\s\\-]?22[0-8]\\b",
+      "stage": "e_number",
+      "confidence": 0.98
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 1,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Sulphites"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Orejones de albaricoque, conservante (E-220)",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 183.9,
+    "contrast": 165.0,
+    "rms_contrast": 79.9,
+    "brightness": 179.5,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Sulphites"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "language",
+      "span": "Portuguese",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "E-220",
+      "term": "\\be[\\s\\-]?22[0-8]\\b",
+      "stage": "e_number",
+      "confidence": 0.98
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 1,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Sulphites"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 37.0,
+   "ocr_text_hard": "Orejones de albaricoque, conservante (E-220)",
+   "ai_ocr_hard": {
+    "contains": [
+     "Sulphites"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "language",
+      "span": "Portuguese",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "E-220",
+      "term": "\\be[\\s\\-]?22[0-8]\\b",
+      "stage": "e_number",
+      "confidence": 0.98
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "B4",
+   "group": "B",
+   "lang": "en",
+   "text": "Tofu, tahini, rice vinegar, salt",
+   "expected_contains": [
+    "Sesame",
+    "Soy"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Soy",
+     "Sesame"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "Tofu",
+      "term": "tofu",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "tahini",
+      "term": "tahini",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Sesame",
+     "Soy"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Tofu, tahini, rice vinegar, salt",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 188.7,
+    "contrast": 124.0,
+    "rms_contrast": 60.6,
+    "brightness": 193.7,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Soy",
+     "Sesame"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "Tofu",
+      "term": "tofu",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "tahini",
+      "term": "tahini",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Sesame",
+     "Soy"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 25.9,
+   "ocr_text_hard": "Tofu, tahini, rice vinegar, salt",
+   "ai_ocr_hard": {
+    "contains": [
+     "Soy",
+     "Sesame"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "Tofu",
+      "term": "tofu",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "tahini",
+      "term": "tahini",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "B5",
+   "group": "B",
+   "lang": "es",
+   "text": "Cuscús, ghee, garbanzos, comino, sal",
+   "expected_contains": [
+    "Gluten",
+    "Milk"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Gluten",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Cuscús",
+      "term": "cuscús",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "ghee",
+      "term": "ghee",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Gluten",
+     "Milk"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Cuscús, ghee, garbanzos, comino, sal",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 191.8,
+    "contrast": 135.0,
+    "rms_contrast": 65.7,
+    "brightness": 187.1,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Gluten",
+     "Milk"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Cuscús",
+      "term": "cuscús",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "ghee",
+      "term": "ghee",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Gluten",
+     "Milk"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 21.1,
+   "ocr_text_hard": "",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Gluten",
+     "Milk"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_incomplete_flagged": true
+  },
+  {
+   "id": "B6",
+   "group": "B",
+   "lang": "es",
+   "text": "Vino tinto, azúcar, conservante (metabisulfito potásico)",
+   "expected_contains": [
+    "Sulphites"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Sulphites"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "unparsed",
+      "span": "Vino tinto",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "metabisulfito potásico",
+      "term": "metabisulfito potásico",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Sulphites"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "ocr_text": "Vino tinto, azúcar, conservante (metabisulfito potásico)",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 239.3,
+    "contrast": 142.0,
+    "rms_contrast": 69.1,
+    "brightness": 183.1,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Sulphites"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "unparsed",
+      "span": "Vino tinto",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "metabisulfito potásico",
+      "term": "metabisulfito potásico",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 23.2,
+   "ocr_text_hard": "Vino tinto, azúcar, conservante (metabisulfito potásico)",
+   "ai_ocr_hard": {
+    "contains": [
+     "Sulphites"
+    ],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "unparsed",
+      "span": "Vino tinto",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "metabisulfito potásico",
+      "term": "metabisulfito potásico",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "B7",
+   "group": "B",
+   "lang": "en",
+   "text": "Celeriac (30%), carrots, albumen, cream of tartar, salt",
+   "expected_contains": [
+    "Celery",
+    "Eggs"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Eggs",
+     "Celery"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "albumen",
+      "term": "albumen",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "Celeriac",
+      "term": "celeriac",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Celery",
+     "Eggs"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Celeriac (30%), carrots, albumen, cream of tartar, salt",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 320.7,
+    "contrast": 92.0,
+    "rms_contrast": 45.8,
+    "brightness": 210.7,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Eggs",
+     "Celery"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "albumen",
+      "term": "albumen",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "Celeriac",
+      "term": "celeriac",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Celery",
+     "Eggs"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 31.9,
+   "ocr_text_hard": "Celeriac (30%), carrots, albumen, cream of tartar, salt",
+   "ai_ocr_hard": {
+    "contains": [
+     "Eggs",
+     "Celery"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "albumen",
+      "term": "albumen",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "Celeriac",
+      "term": "celeriac",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "C1",
+   "group": "C",
+   "lang": "es",
+   "text": "Chocolate negro, almendras. Puede contener trazas de cacahuete, leche y sésamo.",
+   "expected_contains": [
+    "Nuts"
+   ],
+   "expected_may_contain": [
+    "Milk",
+    "Peanuts",
+    "Sesame"
+   ],
+   "ai": {
+    "contains": [
+     "Nuts"
+    ],
+    "may_contain": [
+     "Peanuts",
+     "Milk",
+     "Sesame"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "cacahuete",
+      "term": "cacahuete",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "almendras",
+      "term": "almendras",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sésamo",
+      "term": "sésamo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Milk",
+     "Peanuts",
+     "Sesame"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 3,
+    "expected": 4,
+    "fp": 0,
+    "raised": 3,
+    "missed": [
+     "Nuts"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Chocolate negro, almendras. Puede contener trazas de cacahuete, leche y sésamo.",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 199.8,
+    "contrast": 138.0,
+    "rms_contrast": 67.2,
+    "brightness": 183.1,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Nuts"
+    ],
+    "may_contain": [
+     "Peanuts",
+     "Milk",
+     "Sesame"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "cacahuete",
+      "term": "cacahuete",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "almendras",
+      "term": "almendras",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sésamo",
+      "term": "sésamo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 3,
+    "expected": 4,
+    "fp": 0,
+    "raised": 3,
+    "missed": [
+     "Nuts"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 52.0,
+   "ocr_text_hard": "Chocolate negro, almendras. Puede contener trazas de cacahuete, leche y sésamo.",
+   "ai_ocr_hard": {
+    "contains": [
+     "Nuts"
+    ],
+    "may_contain": [
+     "Peanuts",
+     "Milk",
+     "Sesame"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "cacahuete",
+      "term": "cacahuete",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "almendras",
+      "term": "almendras",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sésamo",
+      "term": "sésamo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "C2",
+   "group": "C",
+   "lang": "en",
+   "text": "Oat flakes, sugar, sunflower oil. May contain traces of nuts and soy.",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": [
+    "Nuts",
+    "Soy"
+   ],
+   "ai": {
+    "contains": [
+     "Gluten"
+    ],
+    "may_contain": [
+     "Soy",
+     "Nuts"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Oat flakes",
+      "term": "oat flakes",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Soy",
+      "span": "soy",
+      "term": "soy",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "nuts",
+      "term": "nut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Nuts",
+     "Soy"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 2,
+    "expected": 3,
+    "fp": 0,
+    "raised": 2,
+    "missed": [
+     "Gluten"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Oat flakes, sugar, sunflower oil. May contain traces of nuts and soy.",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 198.1,
+    "contrast": 124.0,
+    "rms_contrast": 60.3,
+    "brightness": 201.2,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Gluten"
+    ],
+    "may_contain": [
+     "Soy",
+     "Nuts"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Oat flakes",
+      "term": "oat flakes",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Soy",
+      "span": "soy",
+      "term": "soy",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "nuts",
+      "term": "nut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 2,
+    "expected": 3,
+    "fp": 0,
+    "raised": 2,
+    "missed": [
+     "Gluten"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 27.0,
+   "ocr_text_hard": "contain traces of nuts and soy.",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [
+     "Soy",
+     "Nuts"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Soy",
+      "span": "soy",
+      "term": "soy",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "nuts",
+      "term": "nut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 3,
+    "fp": 0,
+    "raised": 2,
+    "missed": [
+     "Gluten"
+    ],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": false
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "C3",
+   "group": "C",
+   "lang": "es",
+   "text": "Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo.",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Eggs",
+    "Milk"
+   ],
+   "ai": {
+    "contains": [],
+    "may_contain": [
+     "Eggs",
+     "Milk"
+    ],
+    "flags": [
+     {
+      "kind": "unparsed",
+      "span": "Arroz inflado",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "huevo",
+      "term": "huevo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Eggs",
+     "Milk"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo.",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 280.8,
+    "contrast": 114.0,
+    "rms_contrast": 48.2,
+    "brightness": 203.0,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [
+     "Eggs",
+     "Milk"
+    ],
+    "flags": [
+     {
+      "kind": "unparsed",
+      "span": "Arroz inflado",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "huevo",
+      "term": "huevo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 57.4,
+   "ocr_text_hard": "Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo.",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [
+     "Eggs",
+     "Milk"
+    ],
+    "flags": [
+     {
+      "kind": "unparsed",
+      "span": "Arroz inflado",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Eggs",
+      "span": "huevo",
+      "term": "huevo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "C4",
+   "group": "C",
+   "lang": "en",
+   "text": "Maize, sunflower oil, salt. Produced in a factory that also handles peanuts, sesame and mustard.",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Mustard",
+    "Peanuts",
+    "Sesame"
+   ],
+   "ai": {
+    "contains": [],
+    "may_contain": [
+     "Peanuts",
+     "Mustard",
+     "Sesame"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "peanuts",
+      "term": "peanut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mustard",
+      "term": "mustard",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sesame",
+      "term": "sesame",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Mustard",
+     "Nuts",
+     "Peanuts",
+     "Sesame"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 1,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Maize, sunflower oil, salt. Produced in a factory that also handles peanuts, sesame and mustard.",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 425.3,
+    "contrast": 122.0,
+    "rms_contrast": 36.7,
+    "brightness": 211.7,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [
+     "Peanuts",
+     "Mustard",
+     "Sesame"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "peanuts",
+      "term": "peanut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mustard",
+      "term": "mustard",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sesame",
+      "term": "sesame",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 1,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 49.4,
+   "ocr_text_hard": "Maize, sunflower oil, salt. Produced in a factory that also handles peanuts, sesame and mustard.",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [
+     "Peanuts",
+     "Mustard",
+     "Sesame"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Peanuts",
+      "span": "peanuts",
+      "term": "peanut",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mustard",
+      "term": "mustard",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Sesame",
+      "span": "sesame",
+      "term": "sesame",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "C5",
+   "group": "C",
+   "lang": "es",
+   "text": "Harina de maíz, azúcar, leche en polvo. Puede contener trazas de gluten y frutos de cáscara.",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": [
+    "Gluten",
+    "Nuts"
+   ],
+   "ai": {
+    "contains": [
+     "Milk"
+    ],
+    "may_contain": [
+     "Gluten",
+     "Nuts"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "gluten",
+      "term": "gluten",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche en polvo",
+      "term": "leche en polvo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Nuts",
+      "span": "frutos de cáscara",
+      "term": "frutos de cáscara",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Gluten",
+     "Milk",
+     "Nuts"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "ocr_text": "Harina de maíz, azúcar, leche en polvo. Puede contener trazas de gluten y frutos de cáscara.",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 258.1,
+    "contrast": 117.0,
+    "rms_contrast": 48.7,
+    "brightness": 204.5,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Milk"
+    ],
+    "may_contain": [
+     "Gluten",
+     "Nuts"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "gluten",
+      "term": "gluten",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche en polvo",
+      "term": "leche en polvo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Nuts",
+      "span": "frutos de cáscara",
+      "term": "frutos de cáscara",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 35.3,
+   "ocr_text_hard": "Harina de maíz, azúcar, leche en polvo. Puede contener trazas de gluten y frutos de cáscara.",
+   "ai_ocr_hard": {
+    "contains": [
+     "Milk"
+    ],
+    "may_contain": [
+     "Gluten",
+     "Nuts"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "gluten",
+      "term": "gluten",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche en polvo",
+      "term": "leche en polvo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Nuts",
+      "span": "frutos de cáscara",
+      "term": "frutos de cáscara",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "C6",
+   "group": "C",
+   "lang": "en",
+   "text": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat.",
+   "expected_contains": [
+    "Soy"
+   ],
+   "expected_may_contain": [
+    "Gluten",
+    "Milk",
+    "Nuts"
+   ],
+   "ai": {
+    "contains": [
+     "Soy"
+    ],
+    "may_contain": [
+     "Gluten",
+     "Milk",
+     "Nuts"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "wheat",
+      "term": "wheat",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Soy",
+      "span": "soy lecithin",
+      "term": "soy lecithin",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "milk",
+      "term": "milk",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "hazelnuts",
+      "term": "hazelnut",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Gluten",
+     "Milk",
+     "Nuts",
+     "Soy"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "ocr_text": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat.",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 234.2,
+    "contrast": 156.0,
+    "rms_contrast": 75.8,
+    "brightness": 181.9,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Soy"
+    ],
+    "may_contain": [
+     "Gluten",
+     "Milk",
+     "Nuts"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "wheat",
+      "term": "wheat",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Soy",
+      "span": "soy lecithin",
+      "term": "soy lecithin",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "milk",
+      "term": "milk",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "hazelnuts",
+      "term": "hazelnut",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 40.2,
+   "ocr_text_hard": "Dark chocolate (cocoa mass, sugar, cocoa contain milk, hazelnuts and wheat.",
+   "ai_ocr_hard": {
+    "contains": [
+     "Gluten",
+     "Milk",
+     "Nuts"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "wheat",
+      "term": "wheat",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "cocoa contain milk",
+      "term": "milk",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Nuts",
+      "span": "hazelnuts",
+      "term": "hazelnut",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 3,
+    "expected": 4,
+    "fp": 0,
+    "raised": 3,
+    "missed": [
+     "Soy"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_incomplete_flagged": false,
+   "off_check": {
+    "fixture_kind": "synthetic-stale-record",
+    "status": "disagree",
+    "record_disagrees_with_truth": true,
+    "detected": true,
+    "off_allergens": [
+     "Soy"
+    ],
+    "message": "The label and Open Food Facts disagree: the label lists Gluten, Milk, Nuts but the database record does not. The recipe may have changed. Trust the physical label."
+   }
+  },
+  {
+   "id": "C7",
+   "group": "C",
+   "lang": "es",
+   "text": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza.",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Celery",
+    "Mustard"
+   ],
+   "ai": {
+    "contains": [],
+    "may_contain": [
+     "Celery",
+     "Mustard"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Celery",
+      "span": "apio",
+      "term": "apio",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Celery",
+     "Mustard"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza.",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 446.9,
+    "contrast": 170.0,
+    "rms_contrast": 81.8,
+    "brightness": 176.9,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [
+     "Celery",
+     "Mustard"
+    ],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Celery",
+      "span": "apio",
+      "term": "apio",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 28.5,
+   "ocr_text_hard": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza. preferentemente antes de: 12/2027",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [
+     "Celery",
+     "Mustard"
+    ],
+    "flags": [
+     {
+      "kind": "unparsed",
+      "span": "sal. . preferentemente antes de",
+      "possible": []
+     }
+    ],
+    "evidence": [
+     {
+      "allergen": "Celery",
+      "span": "apio",
+      "term": "apio",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "D1",
+   "group": "D",
+   "lang": "es",
+   "text": "Arroz, agua, aceite de oliva virgen extra, sal",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "ocr_text": "Arroz, agua, aceite de oliva virgen extra, sal",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 207.0,
+    "contrast": 103.0,
+    "rms_contrast": 50.4,
+    "brightness": 200.6,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 35.7,
+   "ocr_text_hard": "Arroz, agua, aceite de oliva virgen extra, sal",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "D2",
+   "group": "D",
+   "lang": "en",
+   "text": "Tomatoes (98%), salt, acidity regulator (citric acid)",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "ocr_text": "Tomatoes (98%), salt, acidity regulator (citric acid)",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 224.4,
+    "contrast": 130.0,
+    "rms_contrast": 63.5,
+    "brightness": 191.0,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 27.0,
+   "ocr_text_hard": "Tomatoes (98%), salt, acidity regulator (citric acid)",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "D3",
+   "group": "D",
+   "lang": "es",
+   "text": "Maíz (88%), quinoa (9%), sal marina, aceite de oliva virgen extra y emulgente (lecitina de girasol)",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "ocr_text": "Maíz (88%), quinoa (9%), sal marina, aceite de oliva virgen extra y emulgente (lecitina de girasol)",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 308.8,
+    "contrast": 122.0,
+    "rms_contrast": 43.5,
+    "brightness": 205.0,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 32.9,
+   "ocr_text_hard": "Maíz (88%), quinoa (9%), sal marina, aceite de oliva virgen extra y emulgente (lecitina de girasol)",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false,
+   "off_check": {
+    "fixture_kind": "real-snapshot",
+    "status": "agree",
+    "record_disagrees_with_truth": false,
+    "detected": true,
+    "off_allergens": [],
+    "message": "The label photo and the Open Food Facts record list the same allergens."
+   }
+  },
+  {
+   "id": "D4",
+   "group": "D",
+   "lang": "en",
+   "text": "Apple, banana, strawberry, lemon juice concentrate",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "ocr_text": "Apple, banana, strawberry, lemon juice concentrate",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 233.9,
+    "contrast": 135.0,
+    "rms_contrast": 65.9,
+    "brightness": 189.1,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 26.7,
+   "ocr_text_hard": "Apple, banana, strawberry, lemon juice concentrate",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "D5",
+   "group": "D",
+   "lang": "es",
+   "text": "Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico)",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "ocr_text": "Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico)",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 391.1,
+    "contrast": 163.0,
+    "rms_contrast": 78.8,
+    "brightness": 176.4,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 33.6,
+   "ocr_text_hard": "Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico)",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "D6",
+   "group": "D",
+   "lang": "en",
+   "text": "Corn, sunflower oil, sea salt, paprika",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "ocr_text": "Corn, sunflower oil, sea salt, paprika",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 146.4,
+    "contrast": 146.0,
+    "rms_contrast": 70.9,
+    "brightness": 188.2,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 25.4,
+   "ocr_text_hard": "Com, sunflower oil, sea salt, paprika",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "E1",
+   "group": "E",
+   "lang": "en",
+   "text": "Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [
+     "Gluten",
+     "Milk",
+     "Nuts"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 3,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [
+     "Gluten",
+     "Milk",
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 179.6,
+    "contrast": 161.0,
+    "rms_contrast": 78.1,
+    "brightness": 179.0,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 3,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [
+     "Gluten",
+     "Milk",
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 27.9,
+   "ocr_text_hard": "Buckwheat flour, coconut milk, cocoa butter,",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "E2",
+   "group": "E",
+   "lang": "es",
+   "text": "Harina de trigo sarraceno, leche de coco, manteca de cacao, ácido láctico, nuez moscada",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [
+     "Gluten",
+     "Milk"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 2,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [
+     "Gluten",
+     "Milk"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Harina de trigo sarraceno, leche de coco, manteca de cacao, ácido láctico, nuez moscada",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 453.0,
+    "contrast": 127.0,
+    "rms_contrast": 51.9,
+    "brightness": 204.3,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 2,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [
+     "Gluten",
+     "Milk"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 43.0,
+   "ocr_text_hard": "Harina de trigo sarraceno, leche de coco, manteca de cacao, ácido láctico, nuez moscada",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "E3",
+   "group": "E",
+   "lang": "en",
+   "text": "Water chestnuts, butternut squash, cream of tartar, calcium lactate",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [
+     "Nuts"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 1,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Water chestnuts, butternut squash, cream of tartar, calcium lactate",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 163.8,
+    "contrast": 100.0,
+    "rms_contrast": 49.0,
+    "brightness": 201.5,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 1,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 25.8,
+   "ocr_text_hard": "Water chestnuts, butternut squash, cream of tartar, calcium lactate",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "E4",
+   "group": "E",
+   "lang": "es",
+   "text": "Bebida de arroz (agua, arroz 14%, aceite de girasol, sal), lactato cálcico",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "fuzzy_candidate",
+      "span": "Bebida de arroz",
+      "possible": [
+       "Gluten"
+      ]
+     }
+    ],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "ocr_text": "Bebida de arroz (agua, arroz 14%, aceite de girasol, sal), lactato cálcico",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 336.4,
+    "contrast": 136.0,
+    "rms_contrast": 66.1,
+    "brightness": 186.5,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "fuzzy_candidate",
+      "span": "Bebida de arroz",
+      "possible": [
+       "Gluten"
+      ]
+     }
+    ],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 39.6,
+   "ocr_text_hard": "Bebida de arroz (agua, arroz 14%, aceite de girasol, sal), lactato cálcico",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "fuzzy_candidate",
+      "span": "Bebida de arroz",
+      "possible": [
+       "Gluten"
+      ]
+     }
+    ],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "E5",
+   "group": "E",
+   "lang": "en",
+   "text": "Coconut cream, rice flour, sugar, sodium lactate, cocoa butter",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [
+     "Nuts"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 1,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Coconut cream, rice flour, sugar, sodium lactate, cocoa butter",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 176.2,
+    "contrast": 165.0,
+    "rms_contrast": 80.0,
+    "brightness": 175.5,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 1,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 25.7,
+   "ocr_text_hard": "Coconut cream, rice flour, sugar, sodium lactate, cocoa butter",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "E6",
+   "group": "E",
+   "lang": "es",
+   "text": "Copos de trigo sarraceno, coco rallado, azúcar de caña, sal",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [
+     "Gluten"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 1,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [
+     "Gluten"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Copos de trigo sarraceno, coco rallado, azúcar de caña, sal",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 285.2,
+    "contrast": 103.0,
+    "rms_contrast": 50.3,
+    "brightness": 204.6,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 1,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [
+     "Gluten"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 31.4,
+   "ocr_text_hard": "Copos de trigo sarraceno, coco rallado, azúcar de caña, sal",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "E7",
+   "group": "E",
+   "lang": "en",
+   "text": "Cocoa, nutmeg, cinnamon, coconut sugar, buckwheat groats",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "baseline": {
+    "contains": [
+     "Gluten",
+     "Nuts"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 2,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [
+     "Gluten",
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Cocoa, nutmeg, cinnamon, coconut sugar, buckwheat groats",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 212.2,
+    "contrast": 115.0,
+    "rms_contrast": 56.1,
+    "brightness": 200.9,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 2,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [
+     "Gluten",
+     "Nuts"
+    ],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 21.3,
+   "ocr_text_hard": "buckwheat groats",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 0,
+    "fp": 0,
+    "raised": 0,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "F1",
+   "group": "F",
+   "lang": "es",
+   "text": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza)",
+   "expected_contains": [
+    "Crustaceans",
+    "Eggs",
+    "Fish",
+    "Gluten",
+    "Molluscs",
+    "Mustard"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Gluten",
+     "Crustaceans",
+     "Eggs",
+     "Fish",
+     "Mustard",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "almidón de trigo",
+      "term": "almidón de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Crustaceans",
+      "span": "gambas",
+      "term": "gambas",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "clara de huevo",
+      "term": "clara de huevo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "Surimi",
+      "term": "surimi",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "pescado blanco",
+      "term": "pescado",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "mejillones",
+      "term": "mejillones",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Eggs",
+     "Fish",
+     "Gluten",
+     "Mustard"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 6,
+    "expected": 6,
+    "fp": 0,
+    "raised": 6,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 6,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 4,
+    "expected": 6,
+    "fp": 0,
+    "raised": 4,
+    "missed": [
+     "Crustaceans",
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": false
+   },
+   "ocr_text": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza)",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 277.8,
+    "contrast": 131.0,
+    "rms_contrast": 63.2,
+    "brightness": 186.3,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Gluten",
+     "Crustaceans",
+     "Eggs",
+     "Fish",
+     "Mustard",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "almidón de trigo",
+      "term": "almidón de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Crustaceans",
+      "span": "gambas",
+      "term": "gambas",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "clara de huevo",
+      "term": "clara de huevo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "Surimi",
+      "term": "surimi",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "pescado blanco",
+      "term": "pescado",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "mejillones",
+      "term": "mejillones",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 6,
+    "expected": 6,
+    "fp": 0,
+    "raised": 6,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 6,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 4,
+    "expected": 6,
+    "fp": 0,
+    "raised": 4,
+    "missed": [
+     "Crustaceans",
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 33.1,
+   "ocr_text_hard": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza)",
+   "ai_ocr_hard": {
+    "contains": [
+     "Gluten",
+     "Crustaceans",
+     "Eggs",
+     "Fish",
+     "Mustard",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "almidón de trigo",
+      "term": "almidón de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Crustaceans",
+      "span": "gambas",
+      "term": "gambas",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "clara de huevo",
+      "term": "clara de huevo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "Surimi",
+      "term": "surimi",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Fish",
+      "span": "pescado blanco",
+      "term": "pescado",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Mustard",
+      "span": "mostaza",
+      "term": "mostaza",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "mejillones",
+      "term": "mejillones",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 6,
+    "expected": 6,
+    "fp": 0,
+    "raised": 6,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 6,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "F2",
+   "group": "F",
+   "lang": "en",
+   "text": "Vegetable stock (celeriac), lupin flour, ghee",
+   "expected_contains": [
+    "Celery",
+    "Lupin",
+    "Milk"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Milk",
+     "Celery",
+     "Lupin"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Milk",
+      "span": "ghee",
+      "term": "ghee",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celeriac",
+      "term": "celeriac",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Lupin",
+      "span": "lupin flour",
+      "term": "lupin flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Lupin"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 1,
+    "expected": 3,
+    "fp": 0,
+    "raised": 1,
+    "missed": [
+     "Celery",
+     "Milk"
+    ],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "ocr_text": "Vegetable stock (celeriac), lupin flour, ghee",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 211.9,
+    "contrast": 132.0,
+    "rms_contrast": 64.4,
+    "brightness": 185.4,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Milk",
+     "Celery",
+     "Lupin"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Milk",
+      "span": "ghee",
+      "term": "ghee",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celeriac",
+      "term": "celeriac",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Lupin",
+      "span": "lupin flour",
+      "term": "lupin flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 1,
+    "expected": 3,
+    "fp": 0,
+    "raised": 1,
+    "missed": [
+     "Celery",
+     "Milk"
+    ],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 30.9,
+   "ocr_text_hard": "Vegetable stock (celeriac), lupin flour, ghee",
+   "ai_ocr_hard": {
+    "contains": [
+     "Milk",
+     "Celery",
+     "Lupin"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Milk",
+      "span": "ghee",
+      "term": "ghee",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celeriac",
+      "term": "celeriac",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Lupin",
+      "span": "lupin flour",
+      "term": "lupin flour",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 3,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "F3",
+   "group": "F",
+   "lang": "es",
+   "text": "Harina de altramuz, harina de arroz, agua, sal",
+   "expected_contains": [
+    "Lupin"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Lupin"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Lupin",
+      "span": "Harina de altramuz",
+      "term": "harina de altramuz",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Lupin"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "ocr_text": "Harina de altramuz, harina de arroz, agua, sal",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 344.0,
+    "contrast": 97.0,
+    "rms_contrast": 47.6,
+    "brightness": 209.1,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Lupin"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Lupin",
+      "span": "Harina de altramuz",
+      "term": "harina de altramuz",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 38.8,
+   "ocr_text_hard": "Harina de altramuz, harina de arroz, agua, sal",
+   "ai_ocr_hard": {
+    "contains": [
+     "Lupin"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Lupin",
+      "span": "Harina de altramuz",
+      "term": "harina de altramuz",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 1,
+    "expected": 1,
+    "fp": 0,
+    "raised": 1,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "F4",
+   "group": "F",
+   "lang": "en",
+   "text": "Paella mix: rice, squid, prawns, clams, saffron",
+   "expected_contains": [
+    "Crustaceans",
+    "Molluscs"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Crustaceans",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Crustaceans",
+      "span": "prawns",
+      "term": "prawns",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "squid",
+      "term": "squid",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "clams",
+      "term": "clams",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Crustaceans",
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "ocr_text": "Paella mix: rice, squid, prawns, clams, saffron",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 256.8,
+    "contrast": 137.0,
+    "rms_contrast": 66.9,
+    "brightness": 190.4,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Crustaceans",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Crustaceans",
+      "span": "prawns",
+      "term": "prawns",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "squid",
+      "term": "squid",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "clams",
+      "term": "clams",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Crustaceans",
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 27.7,
+   "ocr_text_hard": "",
+   "ai_ocr_hard": {
+    "contains": [],
+    "may_contain": [],
+    "flags": [],
+    "evidence": []
+   },
+   "ai_ocr_hard_score": {
+    "tp": 0,
+    "expected": 2,
+    "fp": 0,
+    "raised": 0,
+    "missed": [
+     "Crustaceans",
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 0,
+    "exact": false
+   },
+   "hard_incomplete_flagged": true
+  },
+  {
+   "id": "F5",
+   "group": "F",
+   "lang": "es",
+   "text": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos",
+   "expected_contains": [
+    "Molluscs",
+    "Sulphites"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Sulphites",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "sulfitos",
+      "term": "sulfitos",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "Pulpo cocido",
+      "term": "pulpo",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Sulphites"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 1,
+    "expected": 2,
+    "fp": 0,
+    "raised": 1,
+    "missed": [
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "ocr_text": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 283.0,
+    "contrast": 163.0,
+    "rms_contrast": 79.1,
+    "brightness": 174.3,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Sulphites",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "sulfitos",
+      "term": "sulfitos",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "Pulpo cocido",
+      "term": "pulpo",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 1,
+    "expected": 2,
+    "fp": 0,
+    "raised": 1,
+    "missed": [
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 1,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 29.5,
+   "ocr_text_hard": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos",
+   "ai_ocr_hard": {
+    "contains": [
+     "Sulphites",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Sulphites",
+      "span": "sulfitos",
+      "term": "sulfitos",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "Pulpo cocido",
+      "term": "pulpo",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  },
+  {
+   "id": "F6",
+   "group": "F",
+   "lang": "en",
+   "text": "Mussels in sauce: mussels, white wine (contains sulphites), celery, cream",
+   "expected_contains": [
+    "Celery",
+    "Milk",
+    "Molluscs",
+    "Sulphites"
+   ],
+   "expected_may_contain": [],
+   "ai": {
+    "contains": [
+     "Milk",
+     "Celery",
+     "Sulphites",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Milk",
+      "span": "cream",
+      "term": "cream",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celery",
+      "term": "celery",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Sulphites",
+      "span": "contains sulphites",
+      "term": "sulphites",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "Mussels in sauce",
+      "term": "mussels",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "mussels",
+      "term": "mussels",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "baseline": {
+    "contains": [
+     "Celery",
+     "Sulphites"
+    ],
+    "may_contain": []
+   },
+   "ai_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "baseline_score": {
+    "tp": 2,
+    "expected": 4,
+    "fp": 0,
+    "raised": 2,
+    "missed": [
+     "Milk",
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": false
+   },
+   "ocr_text": "Mussels in sauce: mussels, white wine (contains sulphites), celery, cream",
+   "ocr_quality": {
+    "width": 1400,
+    "height": 900,
+    "sharpness": 207.5,
+    "contrast": 142.0,
+    "rms_contrast": 68.2,
+    "brightness": 181.8,
+    "glare_ratio": 0.0
+   },
+   "quality_ok": true,
+   "ai_ocr": {
+    "contains": [
+     "Milk",
+     "Celery",
+     "Sulphites",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Milk",
+      "span": "cream",
+      "term": "cream",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celery",
+      "term": "celery",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Sulphites",
+      "span": "contains sulphites",
+      "term": "sulphites",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "Mussels in sauce",
+      "term": "mussels",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "mussels",
+      "term": "mussels",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "baseline_ocr_score": {
+    "tp": 2,
+    "expected": 4,
+    "fp": 0,
+    "raised": 2,
+    "missed": [
+     "Milk",
+     "Molluscs"
+    ],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": false
+   },
+   "hard_gate_rejected": true,
+   "hard_sharpness": 30.0,
+   "ocr_text_hard": "Mussels in sauce: mussels, white wine (contains sulphites), celery, cream",
+   "ai_ocr_hard": {
+    "contains": [
+     "Milk",
+     "Celery",
+     "Sulphites",
+     "Molluscs"
+    ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Milk",
+      "span": "cream",
+      "term": "cream",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Celery",
+      "span": "celery",
+      "term": "celery",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Sulphites",
+      "span": "contains sulphites",
+      "term": "sulphites",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "Mussels in sauce",
+      "term": "mussels",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "mussels",
+      "term": "mussels",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 4,
+    "expected": 4,
+    "fp": 0,
+    "raised": 4,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 4,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
+  }
+ ],
+ "runtime_s": 52.56,
+ "caveat": "Cases, ontology and thresholds were written by the same team, so this is an in-sample score. Treat it as a regression suite; real-world recall must be measured on unseen label photos."
+}

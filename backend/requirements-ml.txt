@@ -1,0 +1,4 @@
+# Optional: dense multilingual embeddings for the resolver's embedding stage and the
+# alternatives ranker (downloads ~470 MB on first use). Without it, the char n-gram
+# TF-IDF embedder is used.
+sentence-transformers>=3.0

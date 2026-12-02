@@ -1,0 +1,472 @@
+{
+ "description": "40-case allergen benchmark. Groups: A plain names, B hidden derivatives/E-numbers, C may-contain, D allergen-free controls, E false friends, F rare EU allergens in complex dishes. 20 Spanish / 20 English. Ground truth follows Regulation (EU) 1169/2011 Annex II.",
+ "targets": {
+  "pooled_recall": 0.95,
+  "false_alarm_rate": 0.2
+ },
+ "off_fixtures": {
+  "A2": {
+   "barcode": "8400000000017",
+   "product_name": "Bizcocho casero (fixture)",
+   "ingredients_text": "Harina de trigo, leche entera, huevo, azúcar, levadura",
+   "allergens_tags": [
+    "en:gluten",
+    "en:milk",
+    "en:eggs"
+   ],
+   "traces_tags": [],
+   "lang": "es",
+   "kind": "synthetic-agreeing"
+  },
+  "B1": {
+   "barcode": "8400000000024",
+   "product_name": "Preparado lácteo (fixture)",
+   "ingredients_text": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de girasol, aroma de vainilla",
+   "allergens_tags": [
+    "en:milk"
+   ],
+   "traces_tags": [],
+   "lang": "es",
+   "kind": "synthetic-stale-record"
+  },
+  "C6": {
+   "barcode": "8400000000031",
+   "product_name": "Dark chocolate (fixture)",
+   "ingredients_text": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin)",
+   "allergens_tags": [
+    "en:soybeans"
+   ],
+   "traces_tags": [],
+   "lang": "en",
+   "kind": "synthetic-stale-record"
+  }
+ },
+ "cases": [
+  {
+   "id": "A1",
+   "group": "A",
+   "lang": "en",
+   "text": "Wheat flour, whole milk powder, eggs, sugar, salt",
+   "expected_contains": [
+    "Eggs",
+    "Gluten",
+    "Milk"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "A2",
+   "group": "A",
+   "lang": "es",
+   "text": "Harina de trigo, leche entera, huevo, azúcar, levadura",
+   "expected_contains": [
+    "Eggs",
+    "Gluten",
+    "Milk"
+   ],
+   "expected_may_contain": [],
+   "off_fixture": "A2"
+  },
+  {
+   "id": "A3",
+   "group": "A",
+   "lang": "en",
+   "text": "Peanuts (98%), salt, sunflower oil",
+   "expected_contains": [
+    "Peanuts"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "A4",
+   "group": "A",
+   "lang": "es",
+   "text": "Agua, soja (15%), sal, mostaza, vinagre de vino",
+   "expected_contains": [
+    "Mustard",
+    "Soy"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "A5",
+   "group": "A",
+   "lang": "en",
+   "text": "Rice, salmon (20%), sesame seeds, soy sauce (water, soybeans, wheat, salt)",
+   "expected_contains": [
+    "Fish",
+    "Gluten",
+    "Sesame",
+    "Soy"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "A6",
+   "group": "A",
+   "lang": "es",
+   "text": "Pescado (merluza), harina de trigo, aceite de girasol, sal, apio",
+   "expected_contains": [
+    "Celery",
+    "Fish",
+    "Gluten"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "A7",
+   "group": "A",
+   "lang": "en",
+   "text": "Potatoes, celery, mustard, egg yolk, sunflower oil, vinegar",
+   "expected_contains": [
+    "Celery",
+    "Eggs",
+    "Mustard"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "B1",
+   "group": "B",
+   "lang": "es",
+   "text": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla",
+   "expected_contains": [
+    "Milk",
+    "Soy"
+   ],
+   "expected_may_contain": [],
+   "off_fixture": "B1",
+   "note": "OFF record is stale: soy lecithin was replaced in the database text by sunflower lecithin"
+  },
+  {
+   "id": "B2",
+   "group": "B",
+   "lang": "en",
+   "text": "Durum wheat semolina, water, spelt flour",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "B3",
+   "group": "B",
+   "lang": "es",
+   "text": "Orejones de albaricoque, conservante (E-220)",
+   "expected_contains": [
+    "Sulphites"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "B4",
+   "group": "B",
+   "lang": "en",
+   "text": "Tofu, tahini, rice vinegar, salt",
+   "expected_contains": [
+    "Sesame",
+    "Soy"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "B5",
+   "group": "B",
+   "lang": "es",
+   "text": "Cuscús, ghee, garbanzos, comino, sal",
+   "expected_contains": [
+    "Gluten",
+    "Milk"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "B6",
+   "group": "B",
+   "lang": "es",
+   "text": "Vino tinto, azúcar, conservante (metabisulfito potásico)",
+   "expected_contains": [
+    "Sulphites"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "B7",
+   "group": "B",
+   "lang": "en",
+   "text": "Celeriac (30%), carrots, albumen, cream of tartar, salt",
+   "expected_contains": [
+    "Celery",
+    "Eggs"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "C1",
+   "group": "C",
+   "lang": "es",
+   "text": "Chocolate negro, almendras. Puede contener trazas de cacahuete, leche y sésamo.",
+   "expected_contains": [
+    "Nuts"
+   ],
+   "expected_may_contain": [
+    "Milk",
+    "Peanuts",
+    "Sesame"
+   ]
+  },
+  {
+   "id": "C2",
+   "group": "C",
+   "lang": "en",
+   "text": "Oat flakes, sugar, sunflower oil. May contain traces of nuts and soy.",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": [
+    "Nuts",
+    "Soy"
+   ]
+  },
+  {
+   "id": "C3",
+   "group": "C",
+   "lang": "es",
+   "text": "Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo.",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Eggs",
+    "Milk"
+   ]
+  },
+  {
+   "id": "C4",
+   "group": "C",
+   "lang": "en",
+   "text": "Maize, sunflower oil, salt. Produced in a factory that also handles peanuts, sesame and mustard.",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Mustard",
+    "Peanuts",
+    "Sesame"
+   ]
+  },
+  {
+   "id": "C5",
+   "group": "C",
+   "lang": "es",
+   "text": "Harina de maíz, azúcar, leche en polvo. Puede contener trazas de gluten y frutos de cáscara.",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": [
+    "Gluten",
+    "Nuts"
+   ]
+  },
+  {
+   "id": "C6",
+   "group": "C",
+   "lang": "en",
+   "text": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat.",
+   "expected_contains": [
+    "Soy"
+   ],
+   "expected_may_contain": [
+    "Gluten",
+    "Milk",
+    "Nuts"
+   ],
+   "off_fixture": "C6",
+   "note": "OFF record lacks the precautionary statement"
+  },
+  {
+   "id": "C7",
+   "group": "C",
+   "lang": "es",
+   "text": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza.",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Celery",
+    "Mustard"
+   ]
+  },
+  {
+   "id": "D1",
+   "group": "D",
+   "lang": "es",
+   "text": "Arroz, agua, aceite de oliva virgen extra, sal",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "D2",
+   "group": "D",
+   "lang": "en",
+   "text": "Tomatoes (98%), salt, acidity regulator (citric acid)",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "D3",
+   "group": "D",
+   "lang": "es",
+   "text": "Maíz (88%), quinoa (9%), sal marina, aceite de oliva virgen extra y emulgente (lecitina de girasol)",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "off_fixture": "8412224028852"
+  },
+  {
+   "id": "D4",
+   "group": "D",
+   "lang": "en",
+   "text": "Apple, banana, strawberry, lemon juice concentrate",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "D5",
+   "group": "D",
+   "lang": "es",
+   "text": "Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico)",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "D6",
+   "group": "D",
+   "lang": "en",
+   "text": "Corn, sunflower oil, sea salt, paprika",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "E1",
+   "group": "E",
+   "lang": "en",
+   "text": "Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "E2",
+   "group": "E",
+   "lang": "es",
+   "text": "Harina de trigo sarraceno, leche de coco, manteca de cacao, ácido láctico, nuez moscada",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "E3",
+   "group": "E",
+   "lang": "en",
+   "text": "Water chestnuts, butternut squash, cream of tartar, calcium lactate",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "E4",
+   "group": "E",
+   "lang": "es",
+   "text": "Bebida de arroz (agua, arroz 14%, aceite de girasol, sal), lactato cálcico",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "E5",
+   "group": "E",
+   "lang": "en",
+   "text": "Coconut cream, rice flour, sugar, sodium lactate, cocoa butter",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "E6",
+   "group": "E",
+   "lang": "es",
+   "text": "Copos de trigo sarraceno, coco rallado, azúcar de caña, sal",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "E7",
+   "group": "E",
+   "lang": "en",
+   "text": "Cocoa, nutmeg, cinnamon, coconut sugar, buckwheat groats",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "F1",
+   "group": "F",
+   "lang": "es",
+   "text": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza)",
+   "expected_contains": [
+    "Crustaceans",
+    "Eggs",
+    "Fish",
+    "Gluten",
+    "Molluscs",
+    "Mustard"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "F2",
+   "group": "F",
+   "lang": "en",
+   "text": "Vegetable stock (celeriac), lupin flour, ghee",
+   "expected_contains": [
+    "Celery",
+    "Lupin",
+    "Milk"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "F3",
+   "group": "F",
+   "lang": "es",
+   "text": "Harina de altramuz, harina de arroz, agua, sal",
+   "expected_contains": [
+    "Lupin"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "F4",
+   "group": "F",
+   "lang": "en",
+   "text": "Paella mix: rice, squid, prawns, clams, saffron",
+   "expected_contains": [
+    "Crustaceans",
+    "Molluscs"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "F5",
+   "group": "F",
+   "lang": "es",
+   "text": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos",
+   "expected_contains": [
+    "Molluscs",
+    "Sulphites"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "F6",
+   "group": "F",
+   "lang": "en",
+   "text": "Mussels in sauce: mussels, white wine (contains sulphites), celery, cream",
+   "expected_contains": [
+    "Celery",
+    "Milk",
+    "Molluscs",
+    "Sulphites"
+   ],
+   "expected_may_contain": []
+  }
+ ]
+}

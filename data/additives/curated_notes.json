@@ -1,0 +1,276 @@
+{
+ "_doc": "Curated, neutral notes layered on top of the OFF additives taxonomy. Sources: Reg. (EU) 1169/2011 Annex II, Reg. (EC) 1333/2008, Reg. (EU) 2022/63, EFSA opinions.",
+ "notes": {
+  "E220": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E221": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E222": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E223": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E224": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E225": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E226": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E227": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E228": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "is_allergen",
+    "note_en": "Sulphite. One of the 14 EU allergens: must be declared above 10 mg/kg (as SO2).",
+    "note_es": "Sulfito. Uno de los 14 alérgenos de la UE: declaración obligatoria por encima de 10 mg/kg (como SO2)."
+   },
+   "include_subtypes": true
+  },
+  "E102": {
+   "eu_labelling_en": "EU Regulation 1333/2008 Annex V: foods containing this colour must state 'may have an adverse effect on activity and attention in children'.",
+   "eu_labelling_es": "Reglamento (CE) 1333/2008, anexo V: los alimentos con este colorante deben indicar 'puede tener efectos negativos sobre la actividad y la atención de los niños'.",
+   "regulatory_tag": "annex_v_warning",
+   "include_subtypes": true
+  },
+  "E104": {
+   "eu_labelling_en": "EU Regulation 1333/2008 Annex V: foods containing this colour must state 'may have an adverse effect on activity and attention in children'.",
+   "eu_labelling_es": "Reglamento (CE) 1333/2008, anexo V: los alimentos con este colorante deben indicar 'puede tener efectos negativos sobre la actividad y la atención de los niños'.",
+   "regulatory_tag": "annex_v_warning",
+   "include_subtypes": true
+  },
+  "E110": {
+   "eu_labelling_en": "EU Regulation 1333/2008 Annex V: foods containing this colour must state 'may have an adverse effect on activity and attention in children'.",
+   "eu_labelling_es": "Reglamento (CE) 1333/2008, anexo V: los alimentos con este colorante deben indicar 'puede tener efectos negativos sobre la actividad y la atención de los niños'.",
+   "regulatory_tag": "annex_v_warning",
+   "include_subtypes": true
+  },
+  "E122": {
+   "eu_labelling_en": "EU Regulation 1333/2008 Annex V: foods containing this colour must state 'may have an adverse effect on activity and attention in children'.",
+   "eu_labelling_es": "Reglamento (CE) 1333/2008, anexo V: los alimentos con este colorante deben indicar 'puede tener efectos negativos sobre la actividad y la atención de los niños'.",
+   "regulatory_tag": "annex_v_warning",
+   "include_subtypes": true
+  },
+  "E124": {
+   "eu_labelling_en": "EU Regulation 1333/2008 Annex V: foods containing this colour must state 'may have an adverse effect on activity and attention in children'.",
+   "eu_labelling_es": "Reglamento (CE) 1333/2008, anexo V: los alimentos con este colorante deben indicar 'puede tener efectos negativos sobre la actividad y la atención de los niños'.",
+   "regulatory_tag": "annex_v_warning",
+   "include_subtypes": true
+  },
+  "E129": {
+   "eu_labelling_en": "EU Regulation 1333/2008 Annex V: foods containing this colour must state 'may have an adverse effect on activity and attention in children'.",
+   "eu_labelling_es": "Reglamento (CE) 1333/2008, anexo V: los alimentos con este colorante deben indicar 'puede tener efectos negativos sobre la actividad y la atención de los niños'.",
+   "regulatory_tag": "annex_v_warning",
+   "include_subtypes": true
+  },
+  "E420": {
+   "eu_labelling_en": "Polyol. Above 10% of the product the label must state 'excessive consumption may produce laxative effects'.",
+   "eu_labelling_es": "Poliol. Por encima del 10% el envase debe indicar 'un consumo excesivo puede producir efectos laxantes'.",
+   "regulatory_tag": "laxative_warning",
+   "include_subtypes": true
+  },
+  "E421": {
+   "eu_labelling_en": "Polyol. Above 10% of the product the label must state 'excessive consumption may produce laxative effects'.",
+   "eu_labelling_es": "Poliol. Por encima del 10% el envase debe indicar 'un consumo excesivo puede producir efectos laxantes'.",
+   "regulatory_tag": "laxative_warning",
+   "include_subtypes": true
+  },
+  "E953": {
+   "eu_labelling_en": "Polyol. Above 10% of the product the label must state 'excessive consumption may produce laxative effects'.",
+   "eu_labelling_es": "Poliol. Por encima del 10% el envase debe indicar 'un consumo excesivo puede producir efectos laxantes'.",
+   "regulatory_tag": "laxative_warning",
+   "include_subtypes": true
+  },
+  "E965": {
+   "eu_labelling_en": "Polyol. Above 10% of the product the label must state 'excessive consumption may produce laxative effects'.",
+   "eu_labelling_es": "Poliol. Por encima del 10% el envase debe indicar 'un consumo excesivo puede producir efectos laxantes'.",
+   "regulatory_tag": "laxative_warning",
+   "include_subtypes": true
+  },
+  "E966": {
+   "eu_labelling_en": "Polyol. Above 10% of the product the label must state 'excessive consumption may produce laxative effects'.",
+   "eu_labelling_es": "Poliol. Por encima del 10% el envase debe indicar 'un consumo excesivo puede producir efectos laxantes'.",
+   "regulatory_tag": "laxative_warning",
+   "include_subtypes": true,
+   "allergen_link": {
+    "allergen": "Milk",
+    "relation": "derived_from",
+    "note_en": "Lactitol is produced from lactose (milk sugar). Treat as milk-derived unless the label states otherwise.",
+    "note_es": "El lactitol se obtiene de la lactosa. Considérelo derivado de la leche salvo indicación contraria."
+   }
+  },
+  "E967": {
+   "eu_labelling_en": "Polyol. Above 10% of the product the label must state 'excessive consumption may produce laxative effects'.",
+   "eu_labelling_es": "Poliol. Por encima del 10% el envase debe indicar 'un consumo excesivo puede producir efectos laxantes'.",
+   "regulatory_tag": "laxative_warning",
+   "include_subtypes": true
+  },
+  "E968": {
+   "eu_labelling_en": "Polyol. Above 10% of the product the label must state 'excessive consumption may produce laxative effects'.",
+   "eu_labelling_es": "Poliol. Por encima del 10% el envase debe indicar 'un consumo excesivo puede producir efectos laxantes'.",
+   "regulatory_tag": "laxative_warning",
+   "include_subtypes": true
+  },
+  "E322": {
+   "include_subtypes": true,
+   "allergen_link": {
+    "allergen": "Soy",
+    "relation": "may_derive",
+    "note_en": "Lecithins are usually made from soy, sunflower or egg. Soy or egg origin must be declared; check the source on the label.",
+    "note_es": "Las lecitinas suelen proceder de soja, girasol o huevo. El origen soja o huevo debe declararse; compruebe el origen en la etiqueta."
+   }
+  },
+  "E1105": {
+   "allergen_link": {
+    "allergen": "Eggs",
+    "relation": "derived_from",
+    "note_en": "Lysozyme is extracted from egg white and must be declared as egg.",
+    "note_es": "La lisozima se extrae de la clara de huevo y debe declararse como huevo."
+   }
+  },
+  "E150b": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "process_residue",
+    "note_en": "Caustic sulphite caramel: made using sulphite compounds. Residual sulphite is normally below the 10 mg/kg declaration threshold.",
+    "note_es": "Caramelo de sulfito cáustico: se elabora con compuestos de sulfito. El sulfito residual suele quedar por debajo del umbral de 10 mg/kg."
+   }
+  },
+  "E150d": {
+   "allergen_link": {
+    "allergen": "Sulphites",
+    "relation": "process_residue",
+    "note_en": "Sulphite ammonia caramel: made using sulphite compounds. Residual sulphite is normally below the 10 mg/kg declaration threshold.",
+    "note_es": "Caramelo de sulfito amónico: se elabora con compuestos de sulfito. El sulfito residual suele quedar por debajo del umbral de 10 mg/kg."
+   }
+  },
+  "E270": {
+   "include_subtypes": true,
+   "allergen_link": {
+    "allergen": "Milk",
+    "relation": "not_allergen",
+    "note_en": "Despite the name, lactic acid and lactates are produced by fermentation and are not milk.",
+    "note_es": "Pese al nombre, el ácido láctico y los lactatos se obtienen por fermentación y no son leche."
+   }
+  },
+  "E325": {
+   "include_subtypes": true,
+   "allergen_link": {
+    "allergen": "Milk",
+    "relation": "not_allergen",
+    "note_en": "Despite the name, lactic acid and lactates are produced by fermentation and are not milk.",
+    "note_es": "Pese al nombre, el ácido láctico y los lactatos se obtienen por fermentación y no son leche."
+   }
+  },
+  "E326": {
+   "include_subtypes": true,
+   "allergen_link": {
+    "allergen": "Milk",
+    "relation": "not_allergen",
+    "note_en": "Despite the name, lactic acid and lactates are produced by fermentation and are not milk.",
+    "note_es": "Pese al nombre, el ácido láctico y los lactatos se obtienen por fermentación y no son leche."
+   }
+  },
+  "E327": {
+   "include_subtypes": true,
+   "allergen_link": {
+    "allergen": "Milk",
+    "relation": "not_allergen",
+    "note_en": "Despite the name, lactic acid and lactates are produced by fermentation and are not milk.",
+    "note_es": "Pese al nombre, el ácido láctico y los lactatos se obtienen por fermentación y no son leche."
+   }
+  },
+  "E471": {
+   "origin_note_en": "Can be of plant or animal origin; the label does not have to say which.",
+   "origin_note_es": "Puede ser de origen vegetal o animal; la etiqueta no tiene por qué indicarlo."
+  },
+  "E120": {
+   "origin_note_en": "Carmine is made from cochineal insects. Rare allergic reactions are documented.",
+   "origin_note_es": "El carmín procede de la cochinilla (insecto). Hay reacciones alérgicas raras documentadas."
+  },
+  "E904": {
+   "origin_note_en": "Shellac is an insect-derived resin.",
+   "origin_note_es": "La goma laca es una resina de origen insecto."
+  },
+  "E171": {
+   "regulatory_tag": "not_authorised_eu",
+   "eu_labelling_en": "No longer authorised as a food additive in the EU since 7 August 2022 (Regulation (EU) 2022/63). May still appear on imported products.",
+   "eu_labelling_es": "No autorizado como aditivo alimentario en la UE desde el 7 de agosto de 2022 (Reglamento (UE) 2022/63). Puede aparecer en productos importados."
+  },
+  "E951": {
+   "eu_labelling_en": "Must be labelled 'contains a source of phenylalanine' (relevant for phenylketonuria). Classified by IARC in 2023 as 'possibly carcinogenic' (group 2B); JECFA kept the acceptable daily intake at 40 mg/kg bw.",
+   "eu_labelling_es": "Debe indicar 'contiene una fuente de fenilalanina' (relevante en fenilcetonuria). La IARC lo clasificó en 2023 como 'posiblemente carcinógeno' (grupo 2B); el JECFA mantuvo la IDA en 40 mg/kg pc.",
+   "regulatory_tag": "phenylalanine_warning"
+  },
+  "E962": {
+   "eu_labelling_en": "Must be labelled 'contains a source of phenylalanine'.",
+   "eu_labelling_es": "Debe indicar 'contiene una fuente de fenilalanina'.",
+   "regulatory_tag": "phenylalanine_warning"
+  },
+  "E249": {
+   "include_subtypes": true,
+   "origin_note_en": "Nitrites can form nitrosamines during cooking; EFSA (2017) set an ADI and noted exposure from all sources should be kept low.",
+   "origin_note_es": "Los nitritos pueden formar nitrosaminas al cocinar; la EFSA (2017) fijó una IDA y recomendó limitar la exposición total."
+  },
+  "E250": {
+   "include_subtypes": true,
+   "origin_note_en": "Nitrites can form nitrosamines during cooking; EFSA (2017) set an ADI and noted exposure from all sources should be kept low.",
+   "origin_note_es": "Los nitritos pueden formar nitrosaminas al cocinar; la EFSA (2017) fijó una IDA y recomendó limitar la exposición total."
+  }
+ }
+}

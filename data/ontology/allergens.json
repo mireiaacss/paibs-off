@@ -1,0 +1,904 @@
+{
+ "version": "2.0",
+ "source": "Regulation (EU) No 1169/2011 Annex II; curated EN/ES derivative lexicon (+partial FR/CA)",
+ "allergens": {
+  "Gluten": {
+   "label_en": "Cereals containing gluten",
+   "label_es": "Gluten",
+   "off_tag": "en:gluten",
+   "description_en": "Wheat, rye, barley, oats, spelt, kamut and their hybrids and derivatives.",
+   "plain": [
+    "gluten",
+    "wheat",
+    "trigo",
+    "barley",
+    "cebada",
+    "rye",
+    "centeno",
+    "oats",
+    "oat",
+    "avena",
+    "blé",
+    "froment",
+    "orge",
+    "seigle",
+    "blat"
+   ],
+   "derivatives": [
+    "durum wheat semolina",
+    "durum",
+    "semolina",
+    "sémola",
+    "semoule",
+    "spelt",
+    "espelta",
+    "escanda",
+    "épeautre",
+    "kamut",
+    "triticale",
+    "seitan",
+    "couscous",
+    "cuscús",
+    "bulgur",
+    "malt",
+    "malta",
+    "malte",
+    "almidón de trigo",
+    "wheat starch",
+    "amidon de blé",
+    "farro",
+    "einkorn",
+    "graham",
+    "salvado de trigo",
+    "wheat bran",
+    "wheat flour",
+    "harina de trigo",
+    "trigo duro",
+    "sémola de trigo duro",
+    "extracto de malta",
+    "malt extract",
+    "barley malt",
+    "cebada malteada",
+    "gluten de trigo",
+    "wheat gluten",
+    "spelt flour",
+    "rye flour",
+    "oat flakes",
+    "copos de avena",
+    "panko",
+    "pan rallado",
+    "breadcrumbs",
+    "seitán"
+   ],
+   "regex": []
+  },
+  "Crustaceans": {
+   "label_en": "Crustaceans",
+   "label_es": "Crustáceos",
+   "off_tag": "en:crustaceans",
+   "description_en": "Shrimp, prawns, crab, lobster, crayfish and products thereof.",
+   "plain": [
+    "crustacean",
+    "crustáceo",
+    "crustacé"
+   ],
+   "derivatives": [
+    "shrimp",
+    "prawn",
+    "gamba",
+    "langostino",
+    "crab",
+    "cangrejo",
+    "lobster",
+    "langosta",
+    "bogavante",
+    "cigala",
+    "krill",
+    "camarón",
+    "camarones",
+    "crayfish",
+    "cigalas",
+    "crevette",
+    "langostinos",
+    "gambas",
+    "prawns",
+    "shrimps",
+    "crab sticks",
+    "nécoras",
+    "buey de mar"
+   ],
+   "regex": []
+  },
+  "Eggs": {
+   "label_en": "Eggs",
+   "label_es": "Huevo",
+   "off_tag": "en:eggs",
+   "description_en": "Eggs and products thereof, including albumin and lysozyme.",
+   "plain": [
+    "egg",
+    "huevo",
+    "œuf",
+    "oeuf",
+    "ou"
+   ],
+   "derivatives": [
+    "albumin",
+    "albúmina",
+    "ovoalbúmina",
+    "ovalbumin",
+    "clara de huevo",
+    "yema",
+    "egg white",
+    "egg yolk",
+    "lysozyme",
+    "lisozima",
+    "ovomucoid",
+    "mayonnaise",
+    "mayonesa",
+    "meringue",
+    "merengue",
+    "albumen",
+    "huevo líquido",
+    "egg powder",
+    "huevo en polvo",
+    "ovoproductos",
+    "lisozima de huevo",
+    "e1105",
+    "eggs",
+    "huevos",
+    "yolk",
+    "yema de huevo",
+    "egg wash",
+    "aioli",
+    "alioli",
+    "pasta al huevo"
+   ],
+   "regex": []
+  },
+  "Fish": {
+   "label_en": "Fish",
+   "label_es": "Pescado",
+   "off_tag": "en:fish",
+   "description_en": "Fish and products thereof, including fish sauce and fish gelatine.",
+   "plain": [
+    "fish",
+    "pescado",
+    "poisson",
+    "peix"
+   ],
+   "derivatives": [
+    "anchovy",
+    "anchovies",
+    "anchoa",
+    "boquerón",
+    "tuna",
+    "atún",
+    "salmon",
+    "salmón",
+    "cod",
+    "bacalao",
+    "hake",
+    "merluza",
+    "sardine",
+    "sardina",
+    "surimi",
+    "fish sauce",
+    "gelatina de pescado",
+    "fish gelatin",
+    "abadejo",
+    "pollock",
+    "caballa",
+    "mackerel",
+    "anchovy paste",
+    "worcestershire",
+    "bonito",
+    "dashi",
+    "fish oil",
+    "aceite de pescado",
+    "colágeno de pescado"
+   ],
+   "regex": []
+  },
+  "Peanuts": {
+   "label_en": "Peanuts",
+   "label_es": "Cacahuetes",
+   "off_tag": "en:peanuts",
+   "description_en": "Peanuts (groundnuts) and products thereof.",
+   "plain": [
+    "peanut",
+    "cacahuete",
+    "cacahuate",
+    "maní",
+    "arachide",
+    "cacauet"
+   ],
+   "derivatives": [
+    "groundnut",
+    "arachis",
+    "aceite de cacahuete",
+    "peanut butter",
+    "cacahuetes",
+    "peanut oil",
+    "arachis oil",
+    "manteca de cacahuete",
+    "crema de cacahuete"
+   ],
+   "regex": []
+  },
+  "Soy": {
+   "label_en": "Soybeans",
+   "label_es": "Soja",
+   "off_tag": "en:soybeans",
+   "description_en": "Soybeans and products thereof, including soy lecithin.",
+   "plain": [
+    "soy",
+    "soya",
+    "soja",
+    "soybean"
+   ],
+   "derivatives": [
+    "tofu",
+    "edamame",
+    "tempeh",
+    "miso",
+    "lecitina de soja",
+    "soy lecithin",
+    "tamari",
+    "shoyu",
+    "proteína de soja",
+    "soybeans",
+    "habas de soja",
+    "salsa de soja",
+    "soy sauce",
+    "soy protein",
+    "soya lecithin",
+    "lecitina de soya",
+    "proteína de soya",
+    "natto",
+    "okara",
+    "yuba"
+   ],
+   "regex": []
+  },
+  "Milk": {
+   "label_en": "Milk (including lactose)",
+   "label_es": "Leche",
+   "off_tag": "en:milk",
+   "description_en": "Milk and products thereof, including lactose, casein and whey.",
+   "plain": [
+    "milk",
+    "leche",
+    "lait",
+    "llet",
+    "dairy",
+    "lácteo"
+   ],
+   "derivatives": [
+    "casein",
+    "caseína",
+    "caseinato",
+    "caseinato sódico",
+    "caseinate",
+    "whey",
+    "suero lácteo",
+    "suero lácteo en polvo",
+    "suero de leche",
+    "lactosuero",
+    "lactosérum",
+    "lactose",
+    "lactosa",
+    "lactoglobulin",
+    "lactoglobulina",
+    "lactalbumin",
+    "lactoalbúmina",
+    "ghee",
+    "butter",
+    "mantequilla",
+    "beurre",
+    "buttermilk",
+    "cream",
+    "nata",
+    "crema de leche",
+    "cheese",
+    "queso",
+    "fromage",
+    "yogurt",
+    "yoghurt",
+    "yogur",
+    "requesón",
+    "kefir",
+    "cuajada",
+    "curd",
+    "milk powder",
+    "leche en polvo",
+    "whey powder",
+    "whey protein",
+    "proteína de leche",
+    "proteínas de la leche",
+    "milk protein",
+    "milk solids",
+    "sólidos lácteos",
+    "mantequilla clarificada",
+    "butterfat",
+    "grasa láctea",
+    "milk fat",
+    "nata líquida",
+    "caseinato cálcico",
+    "calcium caseinate",
+    "sodium caseinate",
+    "paneer",
+    "mozzarella",
+    "parmesano",
+    "parmesan",
+    "ricotta",
+    "mascarpone",
+    "skyr",
+    "quark",
+    "lactitol",
+    "e966",
+    "cheddar",
+    "gouda",
+    "emmental",
+    "brie",
+    "camembert",
+    "feta",
+    "manchego",
+    "edam",
+    "gruyère",
+    "roquefort",
+    "provolone",
+    "halloumi",
+    "requesón",
+    "mató",
+    "leche condensada",
+    "condensed milk",
+    "evaporated milk",
+    "dulce de leche",
+    "nata montada",
+    "crème fraîche",
+    "custard",
+    "natillas",
+    "bechamel",
+    "bechamel sauce",
+    "besamel",
+    "milk chocolate",
+    "chocolate con leche"
+   ],
+   "regex": []
+  },
+  "Nuts": {
+   "label_en": "Tree nuts",
+   "label_es": "Frutos de cáscara",
+   "off_tag": "en:nuts",
+   "description_en": "Almonds, hazelnuts, walnuts, cashews, pecans, Brazil nuts, pistachios, macadamia.",
+   "plain": [
+    "nut",
+    "tree nut",
+    "frutos de cáscara",
+    "frutos secos",
+    "fruits à coque"
+   ],
+   "derivatives": [
+    "almond",
+    "almendra",
+    "amande",
+    "ametlla",
+    "hazelnut",
+    "avellana",
+    "noisette",
+    "walnut",
+    "nuez",
+    "nueces",
+    "noix",
+    "cashew",
+    "anacardo",
+    "pecan",
+    "pecana",
+    "pacana",
+    "brazil nut",
+    "pistachio",
+    "pistacho",
+    "macadamia",
+    "praline",
+    "praliné",
+    "marzipan",
+    "mazapán",
+    "gianduja",
+    "almendras",
+    "avellanas",
+    "pistachos",
+    "anacardos",
+    "nueces de macadamia",
+    "nuez de pecán",
+    "nuez de brasil",
+    "pine nut"
+   ],
+   "regex": []
+  },
+  "Celery": {
+   "label_en": "Celery",
+   "label_es": "Apio",
+   "off_tag": "en:celery",
+   "description_en": "Celery and celeriac, including celery salt and seed.",
+   "plain": [
+    "celery",
+    "apio",
+    "céleri",
+    "api"
+   ],
+   "derivatives": [
+    "celeriac",
+    "apionabo",
+    "celery salt",
+    "sal de apio",
+    "celery seed",
+    "celery root",
+    "raíz de apio",
+    "apio nabo",
+    "celery powder",
+    "apio en polvo",
+    "celery extract"
+   ],
+   "regex": []
+  },
+  "Mustard": {
+   "label_en": "Mustard",
+   "label_es": "Mostaza",
+   "off_tag": "en:mustard",
+   "description_en": "Mustard seed, flour and oil.",
+   "plain": [
+    "mustard",
+    "mostaza",
+    "moutarde",
+    "mostassa"
+   ],
+   "derivatives": [
+    "sinapis",
+    "mustard seed",
+    "semillas de mostaza",
+    "dijon",
+    "mostaza de dijon",
+    "mustard flour",
+    "mustard oil",
+    "harina de mostaza"
+   ],
+   "regex": []
+  },
+  "Sesame": {
+   "label_en": "Sesame seeds",
+   "label_es": "Sésamo",
+   "off_tag": "en:sesame-seeds",
+   "description_en": "Sesame seeds and products thereof, including tahini.",
+   "plain": [
+    "sesame",
+    "sésamo",
+    "sésame",
+    "sèsam"
+   ],
+   "derivatives": [
+    "tahini",
+    "tahina",
+    "tahin",
+    "ajonjolí",
+    "gomasio",
+    "benne",
+    "sesame oil",
+    "aceite de sésamo",
+    "semillas de sésamo",
+    "sesame seeds",
+    "halva",
+    "halvah"
+   ],
+   "regex": []
+  },
+  "Sulphites": {
+   "label_en": "Sulphur dioxide and sulphites",
+   "label_es": "Sulfitos",
+   "off_tag": "en:sulphur-dioxide-and-sulphites",
+   "description_en": "Sulphur dioxide and sulphites above 10 mg/kg (E220-E228).",
+   "plain": [
+    "sulphite",
+    "sulfite",
+    "sulfito",
+    "sulphur dioxide",
+    "sulfur dioxide",
+    "dióxido de azufre",
+    "diòxid de sofre",
+    "anhídrido sulfuroso"
+   ],
+   "derivatives": [
+    "metabisulfito",
+    "metabisulphite",
+    "metabisulfite",
+    "bisulfito",
+    "bisulphite",
+    "bisulfite",
+    "e-220",
+    "sulfitos",
+    "sulphites",
+    "sulfites",
+    "metabisulfito potásico",
+    "metabisulfito sódico",
+    "potassium metabisulphite",
+    "sodium metabisulphite",
+    "sodium sulphite",
+    "sulfito sódico"
+   ],
+   "regex": [
+    "\\be[\\s\\-]?22[0-8]\\b"
+   ]
+  },
+  "Lupin": {
+   "label_en": "Lupin",
+   "label_es": "Altramuces",
+   "off_tag": "en:lupin",
+   "description_en": "Lupin seeds, flour and products thereof.",
+   "plain": [
+    "lupin",
+    "lupine",
+    "altramuz",
+    "altramuces",
+    "lupino",
+    "tramús"
+   ],
+   "derivatives": [
+    "lupin flour",
+    "harina de altramuz",
+    "lupin seeds",
+    "lupin protein",
+    "proteína de altramuz"
+   ],
+   "regex": []
+  },
+  "Molluscs": {
+   "label_en": "Molluscs",
+   "label_es": "Moluscos",
+   "off_tag": "en:molluscs",
+   "description_en": "Mussels, clams, oysters, squid, octopus, snails and products thereof.",
+   "plain": [
+    "mollusc",
+    "mollusk",
+    "molusco"
+   ],
+   "derivatives": [
+    "mussel",
+    "mejillón",
+    "mejillones",
+    "clam",
+    "almeja",
+    "oyster",
+    "ostra",
+    "squid",
+    "calamar",
+    "octopus",
+    "pulpo",
+    "cuttlefish",
+    "sepia",
+    "scallop",
+    "vieira",
+    "snail",
+    "caracol",
+    "berberecho",
+    "cockle",
+    "navaja",
+    "chipirón",
+    "moule",
+    "mussels",
+    "clams",
+    "calamares",
+    "almejas",
+    "oyster sauce",
+    "salsa de ostras",
+    "pota",
+    "abalone"
+   ],
+   "regex": []
+  }
+ },
+ "whole_item_only_terms": [
+  "api",
+  "ou"
+ ],
+ "false_friends": {
+  "coconut milk": [
+   "Milk",
+   "Nuts"
+  ],
+  "coconut": [
+   "Nuts"
+  ],
+  "leche de coco": [
+   "Milk",
+   "Nuts"
+  ],
+  "coco": [
+   "Nuts"
+  ],
+  "buckwheat": [
+   "Gluten"
+  ],
+  "trigo sarraceno": [
+   "Gluten"
+  ],
+  "alforfón": [
+   "Gluten"
+  ],
+  "sarrasin": [
+   "Gluten"
+  ],
+  "cocoa butter": [
+   "Milk"
+  ],
+  "cacao butter": [
+   "Milk"
+  ],
+  "manteca de cacao": [
+   "Milk"
+  ],
+  "beurre de cacao": [
+   "Milk"
+  ],
+  "shea butter": [
+   "Milk"
+  ],
+  "peanut butter": [
+   "Milk"
+  ],
+  "nut butter": [
+   "Milk"
+  ],
+  "cream of tartar": [
+   "Milk"
+  ],
+  "crémor tártaro": [
+   "Milk"
+  ],
+  "lactic acid": [
+   "Milk"
+  ],
+  "ácido láctico": [
+   "Milk"
+  ],
+  "acide lactique": [
+   "Milk"
+  ],
+  "lactato": [
+   "Milk"
+  ],
+  "lactate": [
+   "Milk"
+  ],
+  "nutmeg": [
+   "Nuts"
+  ],
+  "nuez moscada": [
+   "Nuts"
+  ],
+  "noix de muscade": [
+   "Nuts"
+  ],
+  "almond milk": [
+   "Milk"
+  ],
+  "oat milk": [
+   "Milk"
+  ],
+  "rice milk": [
+   "Milk"
+  ],
+  "soy milk": [
+   "Milk"
+  ],
+  "leche de almendra": [
+   "Milk"
+  ],
+  "leche de avena": [
+   "Milk"
+  ],
+  "leche de arroz": [
+   "Milk"
+  ],
+  "leche de soja": [
+   "Milk"
+  ],
+  "water chestnut": [
+   "Nuts"
+  ],
+  "butternut": [
+   "Nuts"
+  ],
+  "sin gluten": [
+   "Gluten"
+  ],
+  "gluten free": [
+   "Gluten"
+  ],
+  "gluten-free": [
+   "Gluten"
+  ],
+  "sans gluten": [
+   "Gluten"
+  ],
+  "sin lactosa": [
+   "Milk"
+  ],
+  "lactose free": [
+   "Milk"
+  ],
+  "lactose-free": [
+   "Milk"
+  ],
+  "coco rallado": [
+   "Nuts"
+  ],
+  "coconut cream": [
+   "Milk",
+   "Nuts"
+  ],
+  "crema de coco": [
+   "Milk",
+   "Nuts"
+  ],
+  "coconut sugar": [
+   "Nuts"
+  ],
+  "azúcar de coco": [
+   "Nuts"
+  ],
+  "water chestnuts": [
+   "Nuts"
+  ],
+  "castaña de agua": [
+   "Nuts"
+  ],
+  "lactato cálcico": [
+   "Milk"
+  ],
+  "calcium lactate": [
+   "Milk"
+  ],
+  "sodium lactate": [
+   "Milk"
+  ],
+  "lactato sódico": [
+   "Milk"
+  ],
+  "buckwheat groats": [
+   "Gluten"
+  ],
+  "nut-free": [
+   "Nuts",
+   "Peanuts"
+  ],
+  "sin frutos de cáscara": [
+   "Nuts"
+  ],
+  "dairy-free": [
+   "Milk"
+  ],
+  "sin leche": [
+   "Milk"
+  ],
+  "egg-free": [
+   "Eggs"
+  ],
+  "sin huevo": [
+   "Eggs"
+  ],
+  "milk thistle": [
+   "Milk"
+  ],
+  "cardo mariano": [
+   "Milk"
+  ],
+  "fermentos lácticos": [
+   "Milk"
+  ],
+  "lactic cultures": [
+   "Milk"
+  ],
+  "lactic ferments": [
+   "Milk"
+  ],
+  "bifidobacterias": [
+   "Milk"
+  ],
+  "tiger nut": [
+   "Nuts"
+  ],
+  "chufa": [
+   "Nuts"
+  ],
+  "horchata de chufa": [
+   "Milk",
+   "Nuts"
+  ],
+  "sesame-free": [
+   "Sesame"
+  ]
+ },
+ "may_contain_triggers": [
+  "puede contener(?: trazas)?(?: de)?",
+  "contiene trazas de",
+  "trazas de",
+  "trazas",
+  "may contain(?: traces)?(?: of)?",
+  "may also contain",
+  "contains traces of",
+  "traces of",
+  "traces",
+  "produced in a (?:factory|facility) (?:that|which) (?:also )?(?:handles|uses|processes)",
+  "made in a (?:factory|facility) (?:that|which) (?:also )?(?:handles|uses|processes)",
+  "elaborado en (?:una )?(?:fabrica|planta) que (?:tambien )?(?:utiliza|procesa|manipula|elabora)",
+  "peut contenir(?: des traces)?(?: de)?",
+  "traces eventuelles de",
+  "pot contenir(?: traces)?(?: de)?",
+  "may also contain",
+  "puede contener",
+  "can contain",
+  "not suitable for (?:people|those) with (?:an )?allerg(?:y|ies) to"
+ ],
+ "ambiguous_terms": [
+  {
+   "pattern": "\\b(?:aromas?|saborizantes?|natural flavou?r(?:ing)?s?|flavou?rings?|aromes?)\\b",
+   "message": "Unspecified flavourings can contain milk, celery or mustard derivatives.",
+   "possible_allergens": [
+    "Milk",
+    "Celery",
+    "Mustard"
+   ]
+  },
+  {
+   "pattern": "\\b(?:especias|spices?|epices)\\b",
+   "message": "Unspecified spice mixes can contain celery, mustard or sesame.",
+   "possible_allergens": [
+    "Celery",
+    "Mustard",
+    "Sesame"
+   ]
+  },
+  {
+   "pattern": "\\b(?:proteina vegetal|vegetable protein|proteina hidrolizada|hydroly[sz]ed (?:vegetable )?protein)\\b",
+   "message": "Vegetable / hydrolysed protein of unspecified source is often soy or wheat.",
+   "possible_allergens": [
+    "Soy",
+    "Gluten"
+   ]
+  },
+  {
+   "pattern": "(?<!soy )(?<!soya )(?<!sunflower )(?<!rapeseed )\\b(?:lecitinas?|lecithins?|e[\\s\\-]?322)\\b(?!\\s*(?:\\(|:|\\[)?\\s*(?:de\\s+)?(?:soja|soy|soya|girasol|sunflower|tournesol|colza|rapeseed))",
+   "message": "Lecithin of unspecified source is frequently soy lecithin.",
+   "possible_allergens": [
+    "Soy"
+   ]
+  },
+  {
+   "pattern": "\\b(?:almidon|amidon)\\b(?!\\s+(?:de\\s+)?(?:trigo|ble|maiz|patata|arroz|tapioca|guisante|mais|pomme))|(?<!wheat )(?<!maize )(?<!corn )(?<!potato )(?<!rice )(?<!tapioca )(?<!pea )\\bstarch\\b",
+   "message": "Starch of unspecified source may be wheat starch.",
+   "possible_allergens": [
+    "Gluten"
+   ]
+  },
+  {
+   "pattern": "\\b(?:aceite vegetal|aceites vegetales|vegetable oils?|huiles? vegetales?)\\b(?!\\s*\\()",
+   "message": "Vegetable oil of unspecified source may include peanut oil.",
+   "possible_allergens": [
+    "Peanuts"
+   ]
+  },
+  {
+   "pattern": "\\bharina\\b(?!\\s+(?:de\\s+)?[a-z])",
+   "message": "Flour of unspecified source is usually wheat.",
+   "possible_allergens": [
+    "Gluten"
+   ]
+  },
+  {
+   "pattern": "\\b(?:caldo|stock|broth|bouillon)\\b",
+   "message": "Stocks and broths often contain celery.",
+   "possible_allergens": [
+    "Celery"
+   ]
+  }
+ ]
+}

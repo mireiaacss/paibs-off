@@ -5,6 +5,8 @@
 **Status:** Level 2, walking skeleton running end to end
 **Report date:** 9 November 2026
 
+> **Superseded (2 December 2026):** this report describes the Level 2 Streamlit skeleton. The current architecture, benchmark (40 cases) and real-vs-not-verified audit are in [README.md](README.md); decisions are logged in [LOG.md](LOG.md).
+
 ---
 
 ## Contents
