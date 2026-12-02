@@ -21,5 +21,7 @@ COPY data/ data/
 COPY eval/ eval/
 COPY --from=frontend /app/frontend/dist frontend/dist
 ENV PYTHONUNBUFFERED=1 PAIBS_DB_PATH=/app/data/paibs.sqlite3
-# Render sets $PORT; default to 8000 locally
-CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
+# Render sets $PORT; default to 8000 locally. `exec` makes uvicorn PID 1 so it receives
+# Render's SIGTERM on redeploy and shuts down gracefully.
+EXPOSE 8000
+CMD ["sh", "-c", "exec uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
