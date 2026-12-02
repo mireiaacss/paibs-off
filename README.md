@@ -30,8 +30,22 @@ cd frontend && npm install && npm run dev
 Open http://localhost:5173 and tap **Turn on camera**; the browser then asks for permission. Browsers only allow the camera on `localhost` or `https://` pages, and on macOS the browser itself must be allowed in System Settings › Privacy & Security › Camera. To test on a phone on the same Wi-Fi,
 run `HTTPS=1 npm run dev -- --host` and accept the self-signed certificate.
 
-**Single-port mode:** `cd frontend && npm run build`, then `uvicorn backend.app.main:app --port 8000`
-serves the built app and the API together at http://localhost:8000.
+**Single-port mode:** `python -m backend.app.main build` (runs `npm ci` and `npm run build`), then
+`uvicorn backend.app.main:app --port 8000` serves the app and the API together at http://localhost:8000.
+The API is under `/api`; any other path serves `frontend/dist`, and unknown routes fall back to `index.html`.
+
+### Deploy to Render (one Web Service)
+
+The repo includes a `Dockerfile` and a `render.yaml` Blueprint. The image builds the frontend with
+Node, installs Tesseract (English + Spanish), and runs uvicorn on Render's `$PORT`.
+
+1. Push to GitHub, then in Render choose **New › Blueprint** and select the repo (or **New › Web Service** with runtime **Docker**).
+2. Optional: set `OPENROUTER_API_KEY` in the service's environment to enable vision OCR and the LLM reasoner.
+3. Health check: `/api/health`.
+
+The free plan has no persistent disk, so the SQLite profiles reset to the seed family on every
+redeploy or restart. Attach a Render disk and point `PAIBS_DB_PATH` at it to keep them.
+The phone camera works on Render because the service is served over `https://`.
 
 ### Optional AI back-ends
 

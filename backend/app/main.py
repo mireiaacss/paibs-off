@@ -1,17 +1,25 @@
-"""FastAPI REST API for the allergen label scanner.
+"""FastAPI REST API for the allergen label scanner, also serving the built React app.
 
-Run:  uvicorn backend.app.main:app --reload --port 8000
+Development:  uvicorn backend.app.main:app --reload --port 8000   (plus `npm run dev` in frontend/)
+Single service (e.g. Render):
+    python -m backend.app.main build            # npm ci + npm run build -> frontend/dist
+    uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+The API lives under /api; every other path serves frontend/dist, falling back to index.html.
 """
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import subprocess
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, PlainTextResponse
 
 from . import additives, db, llm, ocr, off_client, photo_quality, pipeline, settings
 from .embeddings import get_dense_embedder
@@ -26,7 +34,9 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="PAIBS Allergen Label Scanner API", version="1.0.0", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# Frontend and API share one origin, so CORS is off unless a separate frontend origin is listed
+if _origins := [o.strip() for o in os.environ.get("PAIBS_CORS_ORIGINS", "").split(",") if o.strip()]:
+    app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["*"], allow_headers=["*"])
 
 
 def _profiles(ids: list[str]) -> list[dict]:
@@ -144,12 +154,44 @@ async def eval_run(ocr_mode: bool = False):
     return await run_in_threadpool(run_and_save, with_ocr=ocr_mode)
 
 
-# ---- Serve the built frontend (production) --------------------------------------
-_dist = settings.ROOT / "frontend" / "dist"
-if _dist.exists():
-    app.mount("/assets", StaticFiles(directory=_dist / "assets"), name="assets")
+# ---- Built frontend (single-service deployment) -----------------------------------
+# Registered last, so every /api route above takes precedence over the catch-all.
+FRONTEND_DIR = settings.ROOT / "frontend"
+DIST = Path(os.environ.get("PAIBS_FRONTEND_DIST", FRONTEND_DIR / "dist")).resolve()
+_IMMUTABLE = {"Cache-Control": "public, max-age=31536000, immutable"}   # Vite hashes asset names
+_NO_CACHE = {"Cache-Control": "no-cache"}                              # so new deploys are picked up
 
-    @app.get("/{path:path}", include_in_schema=False)
-    def spa(path: str):
-        f = _dist / path
-        return FileResponse(f if path and f.is_file() else _dist / "index.html")
+
+def build_frontend() -> None:
+    """Install frontend dependencies and build frontend/dist (needs Node 20+ and npm)."""
+    npm = shutil.which("npm")
+    if npm is None:
+        sys.exit("npm not found: install Node.js 20+ to build the frontend.")
+    install = "ci" if (FRONTEND_DIR / "package-lock.json").exists() else "install"
+    subprocess.run([npm, install, "--include=dev"], cwd=FRONTEND_DIR, check=True)
+    subprocess.run([npm, "run", "build"], cwd=FRONTEND_DIR, check=True)
+    print(f"Frontend built into {DIST}")
+
+
+@app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
+def frontend(path: str):
+    if path == "api" or path.startswith("api/"):
+        raise HTTPException(404, f"Unknown API route: /{path}")
+    index = DIST / "index.html"
+    if not index.is_file():
+        return PlainTextResponse("Frontend not built. Run: python -m backend.app.main build", status_code=503)
+    if path:
+        f = (DIST / path).resolve()
+        if f.is_relative_to(DIST) and f.is_file():
+            return FileResponse(f, headers=_IMMUTABLE if path.startswith("assets/") else _NO_CACHE)
+        if "." in path.rsplit("/", 1)[-1]:
+            # A missing file (old asset hash, typo) must 404, not return HTML with a 200
+            raise HTTPException(404, "File not found")
+    return FileResponse(index, headers=_NO_CACHE)   # client-side route: let React handle it
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["build"]:
+        build_frontend()
+    else:
+        sys.exit("Usage: python -m backend.app.main build")

@@ -1,0 +1,13 @@
+# Render Blueprint: one Docker Web Service serving the API and the React app.
+services:
+  - type: web
+    name: label-check
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Optional: vision OCR + LLM reasoner. Set the value in the Render dashboard.
+      - key: OPENROUTER_API_KEY
+        sync: false

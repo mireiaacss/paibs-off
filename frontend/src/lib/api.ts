@@ -1,6 +1,6 @@
 import type { AllergenMeta, Health, Product, Profile, Quality, ScanResult } from "../types";
 
-const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? "";
+// Same-origin, relative paths: FastAPI serves this app and /api together (Vite proxies /api in dev).
 
 export class ApiError extends Error {
   status: number;
@@ -13,7 +13,7 @@ export class ApiError extends Error {
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(BASE + path, init);
+    res = await fetch(path, init);
   } catch {
     throw new ApiError(0, "Can't reach the scanner service. Check your connection.");
   }
