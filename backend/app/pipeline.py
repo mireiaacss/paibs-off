@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import time
 
-from . import additives, alternatives, off_client, ocr, photo_quality, settings
+from . import additives, alternatives, explanations, off_client, ocr, photo_quality, settings
 from .crosscheck import crosscheck
 from .matcher import match
 from .nova import estimate_nova
@@ -107,8 +107,9 @@ def scan(*, profiles: list[dict], barcode: str | None = None, image_bytes: bytes
     return {
         "status": "ok", "input_mode": input_mode, "product": product, "quality": quality, "ocr": ocr_out,
         "ingredient_text": primary_text, "label_text": label_text, "off_text": off_text,
-        "report": final.model_dump(), "label_report": label_report.model_dump() if label_report else None,
-        "off_report": off_report.model_dump() if off_report else None, "crosscheck": cross,
+        "report": explanations.annotate(final.model_dump()),
+        "label_report": explanations.annotate(label_report.model_dump()) if label_report else None,
+        "off_report": explanations.annotate(off_report.model_dump()) if off_report else None, "crosscheck": cross,
         "verdict": verdict, "additives": adds, "nova": nova, "alternatives": alts, "timings": timings,
         "safety_banner": settings.SAFETY_BANNER,
     }
