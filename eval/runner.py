@@ -3,6 +3,7 @@
 
     python -m eval.runner            # text path (ingredient text -> resolver) + baseline
     python -m eval.runner --ocr      # also the end-to-end photo path: render -> quality gate -> OCR -> resolver
+    python -m eval.runner --real-photos   # real phone photos in eval/real_photos/ (see its HOWTO.md)
 
 Metrics (pooled over all cases):
   recall            = expected allergens detected (either section) / expected allergens       target >= 95%
@@ -231,7 +232,12 @@ def _pct(x: float) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ocr", action="store_true", help="also run the rendered-photo OCR path")
+    ap.add_argument("--real-photos", action="store_true", help="run the real-photo benchmark (eval/real_photos/)")
+    ap.add_argument("--live", action="store_true", help="with --real-photos: allow live Open Food Facts lookups")
     args = ap.parse_args()
+    if args.real_photos:
+        from eval.real_photos.run import main as real_main
+        return real_main(["--live"] if args.live else [])
     res = run_and_save(with_ocr=args.ocr)
     print(f"40-case benchmark  ({res['runtime_s']} s)\n")
     print(f"{'Path':<22}{'Recall':>9}{'FalseAlarm':>12}{'Section':>9}{'Exact':>8}")

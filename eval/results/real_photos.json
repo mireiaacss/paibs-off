@@ -1,0 +1,37 @@
+{
+ "generated_at": "2026-12-19T16:49:41+00:00",
+ "n_photos": 0,
+ "invalid_rows": [],
+ "live_off": false,
+ "summary": {
+  "final_path": {
+   "n_cases": 0,
+   "expected": 0,
+   "caught": 0,
+   "false_alarms": 0,
+   "alerts_raised": 0,
+   "recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "cases_with_false_alarm": 0,
+   "section_accuracy": 1.0,
+   "case_accuracy": 0.0
+  },
+  "label_only_ocr": {
+   "n_cases": 0,
+   "expected": 0,
+   "caught": 0,
+   "false_alarms": 0,
+   "alerts_raised": 0,
+   "recall": 1.0,
+   "false_alarm_rate": 0.0,
+   "cases_with_false_alarm": 0,
+   "section_accuracy": 1.0,
+   "case_accuracy": 0.0
+  },
+  "gate_rejected": 0,
+  "unreadable": 0
+ },
+ "photos": [],
+ "runtime_s": 0.0,
+ "note": "final_path = what the app shows (gate, OCR, resolver, plus the OFF record when a barcode is given). A gate rejection counts as zero detections, because the app shows no verdict and asks for a retake. label_only_ocr = OCR text alone with the gate bypassed."
+}
