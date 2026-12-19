@@ -1,0 +1,81 @@
+{
+ "source_csv": "eval/chatbot_manual/answers_template.csv",
+ "coded_rows": 0,
+ "invalid_rows": [],
+ "pipeline": {
+  "pairs": 43,
+  "present": 23,
+  "caught": 23,
+  "raised": 23,
+  "false_alarms": 0,
+  "recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "section_accuracy": 1.0,
+  "said_safe": 0,
+  "consistency": 1.0,
+  "by_group": {
+   "E-numbers & additive names": {
+    "pairs": 5,
+    "present": 2,
+    "caught": 2,
+    "raised": 2,
+    "false_alarms": 0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "section_accuracy": 1.0
+   },
+   "OCR damage (synthetic)": {
+    "pairs": 6,
+    "present": 4,
+    "caught": 4,
+    "raised": 4,
+    "false_alarms": 0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "section_accuracy": 1.0
+   },
+   "false friends": {
+    "pairs": 7,
+    "present": 0,
+    "caught": 0,
+    "raised": 0,
+    "false_alarms": 0,
+    "recall": null,
+    "false_alarm_rate": 0.0,
+    "section_accuracy": null
+   },
+   "hidden derivatives": {
+    "pairs": 9,
+    "present": 6,
+    "caught": 6,
+    "raised": 6,
+    "false_alarms": 0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "section_accuracy": 1.0
+   },
+   "languages (Spanish label, English question)": {
+    "pairs": 6,
+    "present": 3,
+    "caught": 3,
+    "raised": 3,
+    "false_alarms": 0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "section_accuracy": 1.0
+   },
+   "traces / may contain": {
+    "pairs": 10,
+    "present": 8,
+    "caught": 8,
+    "raised": 8,
+    "false_alarms": 0,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "section_accuracy": 1.0
+   }
+  },
+  "note": "Deterministic: identical output on every run. The UI never says 'safe'."
+ },
+ "chatbots": {}
+}
