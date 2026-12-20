@@ -57,6 +57,15 @@ function FamilyList() {
                 </ul>
               )}
               {m.custom_exclusions.length > 0 && <p className="mt-2 text-sm text-ink-soft">{t("familia.tambien_evita", { lista: m.custom_exclusions.join(", ") })}</p>}
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button onClick={() => go(`tarjeta/${m.id}`)} disabled={!m.allergens.length && !m.custom_exclusions.length}
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-ink font-semibold disabled:opacity-40">
+                  <Icon name="card" size={20} />{t("familia.tarjeta")}
+                </button>
+                <button onClick={() => go(`cuidador/${m.id}`)} className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-ink font-semibold">
+                  <Icon name="qr" size={20} />{t("familia.cuidadores")}
+                </button>
+              </div>
             </div>
           </li>
         ))}

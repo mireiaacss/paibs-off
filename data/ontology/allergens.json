@@ -1,5 +1,5 @@
 {
- "version": "2.0",
+ "version": "2.1",
  "source": "Regulation (EU) No 1169/2011 Annex II; curated EN/ES derivative lexicon (+partial FR/CA)",
  "allergens": {
   "Gluten": {
@@ -22,7 +22,20 @@
     "froment",
     "orge",
     "seigle",
-    "blat"
+    "blat",
+    "glutine",
+    "frumento",
+    "orzo",
+    "segale",
+    "farro",
+    "centeio",
+    "cevada",
+    "aveia",
+    "weizen",
+    "roggen",
+    "gerste",
+    "hafer",
+    "dinkel"
    ],
    "derivatives": [
     "durum wheat semolina",
@@ -68,9 +81,21 @@
     "panko",
     "pan rallado",
     "breadcrumbs",
-    "seitán"
+    "seitán",
+    "grano tenero",
+    "grano duro",
+    "farina di grano",
+    "semola di grano",
+    "grano khorasan",
+    "farina di frumento",
+    "malto d'orzo",
+    "malte de cevada",
+    "farinha de trigo"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])(?:weizen|roggen|gerste|hafer|dinkel|emmer|malz|gluten)[a-z]*",
+    "(?<![a-z])glutenhaltig[a-z]*"
+   ]
   },
   "Crustaceans": {
    "label_en": "Crustaceans",
@@ -80,7 +105,10 @@
    "plain": [
     "crustacean",
     "crustáceo",
-    "crustacé"
+    "crustacé",
+    "crostacei",
+    "crustaceos",
+    "krebstiere"
    ],
    "derivatives": [
     "shrimp",
@@ -105,9 +133,18 @@
     "shrimps",
     "crab sticks",
     "nécoras",
-    "buey de mar"
+    "buey de mar",
+    "gamberi",
+    "gamberetti",
+    "camarao",
+    "camaroes",
+    "garnelen",
+    "krabben",
+    "hummer"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])(?:garnele|krabbe|krebs)[a-z]*"
+   ]
   },
   "Eggs": {
    "label_en": "Eggs",
@@ -119,7 +156,12 @@
     "huevo",
     "œuf",
     "oeuf",
-    "ou"
+    "ou",
+    "uovo",
+    "uova",
+    "ovo",
+    "ovos",
+    "eier"
    ],
    "derivatives": [
     "albumin",
@@ -151,9 +193,20 @@
     "egg wash",
     "aioli",
     "alioli",
-    "pasta al huevo"
+    "pasta al huevo",
+    "tuorlo",
+    "albume",
+    "gema de ovo",
+    "clara de ovo",
+    "eigelb",
+    "eiweiss",
+    "huhnerei",
+    "vollei"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])(?:voll|huhner|trocken)?(?:eier|eigelb|eiweiss|eiklar|eipulver|volleipulver)[a-z]*",
+    "(?<![a-z])ei(?![a-z])"
+   ]
   },
   "Fish": {
    "label_en": "Fish",
@@ -164,7 +217,10 @@
     "fish",
     "pescado",
     "poisson",
-    "peix"
+    "peix",
+    "pesce",
+    "peixe",
+    "fisch"
    ],
    "derivatives": [
     "anchovy",
@@ -195,9 +251,21 @@
     "dashi",
     "fish oil",
     "aceite de pescado",
-    "colágeno de pescado"
+    "colágeno de pescado",
+    "acciughe",
+    "tonno",
+    "merluzzo",
+    "bacalhau",
+    "atum",
+    "sardinhas",
+    "lachs",
+    "thunfisch",
+    "kabeljau",
+    "sardellen"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])(?:thun)?fisch[a-z]*"
+   ]
   },
   "Peanuts": {
    "label_en": "Peanuts",
@@ -210,7 +278,12 @@
     "cacahuate",
     "maní",
     "arachide",
-    "cacauet"
+    "cacauet",
+    "arachidi",
+    "amendoim",
+    "amendoins",
+    "erdnuss",
+    "erdnusse"
    ],
    "derivatives": [
     "groundnut",
@@ -221,9 +294,14 @@
     "peanut oil",
     "arachis oil",
     "manteca de cacahuete",
-    "crema de cacahuete"
+    "crema de cacahuete",
+    "burro di arachidi",
+    "manteiga de amendoim",
+    "erdnussbutter"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])erdnuss[a-z]*"
+   ]
   },
   "Soy": {
    "label_en": "Soybeans",
@@ -234,7 +312,8 @@
     "soy",
     "soya",
     "soja",
-    "soybean"
+    "soybean",
+    "soia"
    ],
    "derivatives": [
     "tofu",
@@ -256,9 +335,13 @@
     "proteína de soya",
     "natto",
     "okara",
-    "yuba"
+    "yuba",
+    "lecitina di soia",
+    "sojalecithin"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])soja[a-z]*"
+   ]
   },
   "Milk": {
    "label_en": "Milk (including lactose)",
@@ -271,7 +354,12 @@
     "lait",
     "llet",
     "dairy",
-    "lácteo"
+    "lácteo",
+    "latte",
+    "leite",
+    "milch",
+    "latticini",
+    "laticinios"
    ],
    "derivatives": [
     "casein",
@@ -362,9 +450,34 @@
     "bechamel sauce",
     "besamel",
     "milk chocolate",
-    "chocolate con leche"
+    "chocolate con leche",
+    "burro",
+    "formaggio",
+    "panna",
+    "siero di latte",
+    "lattosio",
+    "latte scremato",
+    "latte intero",
+    "manteiga",
+    "queijo",
+    "soro de leite",
+    "natas",
+    "sahne",
+    "rahm",
+    "molke",
+    "kase",
+    "joghurt",
+    "laktose",
+    "butterreinfett",
+    "schlagsahne",
+    "yogourt"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])(?:voll|mager|butter|gesamt|roh|frisch|kondens|trocken|vollfett|teilentrahmte?)?milch[a-z]*",
+    "(?<![a-z])(?:suss|sauer)?molke[a-z]*",
+    "(?<![a-z])butter(?:reinfett|schmalz|milch)?(?![a-z])",
+    "(?<![a-z])(?:sahne|rahm|kase|laktose|joghurt|quark)[a-z]*"
+   ]
   },
   "Nuts": {
    "label_en": "Tree nuts",
@@ -376,7 +489,11 @@
     "tree nut",
     "frutos de cáscara",
     "frutos secos",
-    "fruits à coque"
+    "fruits à coque",
+    "frutta a guscio",
+    "frutos de casca rija",
+    "schalenfruchte",
+    "nusse"
    ],
    "derivatives": [
     "almond",
@@ -411,9 +528,34 @@
     "nueces de macadamia",
     "nuez de pecán",
     "nuez de brasil",
-    "pine nut"
+    "pine nut",
+    "nocciole",
+    "nocciola",
+    "noci",
+    "mandorle",
+    "mandorla",
+    "pistacchi",
+    "anacardi",
+    "amendoa",
+    "amendoas",
+    "avela",
+    "avelas",
+    "nozes",
+    "caju",
+    "pistacio",
+    "castanha de caju",
+    "haselnuss",
+    "walnuss",
+    "mandeln",
+    "pistazien",
+    "cashewkerne",
+    "pekannuss",
+    "paranuss"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])(?:hasel|wal|pekan|para|cashew|macadamia)nuss[a-z]*",
+    "(?<![a-z])(?:mandel|pistazie|cashew|schalenfr)[a-z]*"
+   ]
   },
   "Celery": {
    "label_en": "Celery",
@@ -424,7 +566,10 @@
     "celery",
     "apio",
     "céleri",
-    "api"
+    "api",
+    "sedano",
+    "aipo",
+    "sellerie"
    ],
    "derivatives": [
     "celeriac",
@@ -439,7 +584,9 @@
     "apio en polvo",
     "celery extract"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])sellerie[a-z]*"
+   ]
   },
   "Mustard": {
    "label_en": "Mustard",
@@ -450,7 +597,10 @@
     "mustard",
     "mostaza",
     "moutarde",
-    "mostassa"
+    "mostassa",
+    "senape",
+    "mostarda",
+    "senf"
    ],
    "derivatives": [
     "sinapis",
@@ -460,9 +610,14 @@
     "mostaza de dijon",
     "mustard flour",
     "mustard oil",
-    "harina de mostaza"
+    "harina de mostaza",
+    "semi di senape",
+    "sementes de mostarda",
+    "senfsaat"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])senf[a-z]*"
+   ]
   },
   "Sesame": {
    "label_en": "Sesame seeds",
@@ -473,7 +628,8 @@
     "sesame",
     "sésamo",
     "sésame",
-    "sèsam"
+    "sèsam",
+    "sesamo"
    ],
    "derivatives": [
     "tahini",
@@ -487,9 +643,13 @@
     "semillas de sésamo",
     "sesame seeds",
     "halva",
-    "halvah"
+    "halvah",
+    "semi di sesamo",
+    "sementes de sesamo"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])sesam[a-z]*"
+   ]
   },
   "Sulphites": {
    "label_en": "Sulphur dioxide and sulphites",
@@ -504,7 +664,10 @@
     "sulfur dioxide",
     "dióxido de azufre",
     "diòxid de sofre",
-    "anhídrido sulfuroso"
+    "anhídrido sulfuroso",
+    "solfiti",
+    "sulfitos",
+    "schwefeldioxid"
    ],
    "derivatives": [
     "metabisulfito",
@@ -522,10 +685,17 @@
     "potassium metabisulphite",
     "sodium metabisulphite",
     "sodium sulphite",
-    "sulfito sódico"
+    "sulfito sódico",
+    "anidride solforosa",
+    "metabisolfito",
+    "dioxido de enxofre",
+    "metabissulfito",
+    "sulfit"
    ],
    "regex": [
-    "\\be[\\s\\-]?22[0-8]\\b"
+    "\\be[\\s\\-]?22[0-8]\\b",
+    "(?<![a-z])sulfit[a-z]*",
+    "(?<![a-z])schwefel(?:dioxid|ige)[a-z]*"
    ]
   },
   "Lupin": {
@@ -539,16 +709,24 @@
     "altramuz",
     "altramuces",
     "lupino",
-    "tramús"
+    "tramús",
+    "lupini",
+    "tremoco",
+    "tremocos"
    ],
    "derivatives": [
     "lupin flour",
     "harina de altramuz",
     "lupin seeds",
     "lupin protein",
-    "proteína de altramuz"
+    "proteína de altramuz",
+    "farina di lupini",
+    "farinha de tremoco",
+    "lupinenmehl"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])lupine[a-z]*"
+   ]
   },
   "Molluscs": {
    "label_en": "Molluscs",
@@ -558,7 +736,9 @@
    "plain": [
     "mollusc",
     "mollusk",
-    "molusco"
+    "molusco",
+    "molluschi",
+    "weichtiere"
    ],
    "derivatives": [
     "mussel",
@@ -590,9 +770,22 @@
     "oyster sauce",
     "salsa de ostras",
     "pota",
-    "abalone"
+    "abalone",
+    "cozze",
+    "vongole",
+    "calamari",
+    "polpo",
+    "seppia",
+    "mexilhao",
+    "lula",
+    "muscheln",
+    "tintenfisch",
+    "miesmuscheln"
    ],
-   "regex": []
+   "regex": [
+    "(?<![a-z])(?:mies)?muschel[a-z]*",
+    "(?<![a-z])tintenfisch[a-z]*"
+   ]
   }
  },
  "whole_item_only_terms": [
@@ -836,6 +1029,95 @@
   ],
   "rice semolina": [
    "Gluten"
+  ],
+  "lait de coco": [
+   "Milk",
+   "Nuts"
+  ],
+  "noix de coco": [
+   "Nuts"
+  ],
+  "latte di cocco": [
+   "Milk",
+   "Nuts"
+  ],
+  "noce di cocco": [
+   "Nuts"
+  ],
+  "noci di cola": [
+   "Nuts"
+  ],
+  "noce di cola": [
+   "Nuts"
+  ],
+  "noce moscata": [
+   "Nuts"
+  ],
+  "noz moscada": [
+   "Nuts"
+  ],
+  "leite de coco": [
+   "Milk",
+   "Nuts"
+  ],
+  "burro di cacao": [
+   "Milk"
+  ],
+  "manteiga de cacau": [
+   "Milk"
+  ],
+  "kakaobutter": [
+   "Milk"
+  ],
+  "kokosmilch": [
+   "Milk",
+   "Nuts"
+  ],
+  "kokosnussmilch": [
+   "Milk",
+   "Nuts"
+  ],
+  "muskatnuss": [
+   "Nuts"
+  ],
+  "erdmandel": [
+   "Nuts"
+  ],
+  "buchweizen": [
+   "Gluten"
+  ],
+  "grano saraceno": [
+   "Gluten"
+  ],
+  "burro di arachidi": [
+   "Milk"
+  ],
+  "manteiga de amendoim": [
+   "Milk"
+  ],
+  "erdnussbutter": [
+   "Milk"
+  ],
+  "latte di mandorla": [
+   "Milk"
+  ],
+  "leite de amendoa": [
+   "Milk"
+  ],
+  "mandelmilch": [
+   "Milk"
+  ],
+  "hafermilch": [
+   "Milk"
+  ],
+  "sojamilch": [
+   "Milk"
+  ],
+  "latte di soia": [
+   "Milk"
+  ],
+  "bevanda di soia": [
+   "Milk"
   ]
  },
  "may_contain_triggers": [
@@ -857,7 +1139,14 @@
   "may also contain",
   "puede contener",
   "can contain",
-  "not suitable for (?:people|those) with (?:an )?allerg(?:y|ies) to"
+  "not suitable for (?:people|those) with (?:an )?allerg(?:y|ies) to",
+  "pu[oò] contenere(?: tracce)?(?: di)?",
+  "tracce di",
+  "kann spuren(?: von)?",
+  "spuren von",
+  "kann [a-z ]{0,30}spuren(?: von)?",
+  "pode conter(?: vestigios)?(?: de)?",
+  "vestigios de"
  ],
  "ambiguous_terms": [
   {

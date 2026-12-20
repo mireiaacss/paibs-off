@@ -35,6 +35,8 @@ from eval.baseline import baseline_detect  # noqa: E402
 from eval.render import render_label  # noqa: E402
 
 CASES_PATH = Path(__file__).resolve().parent / "cases.json"
+TRAVEL_PATH = Path(__file__).resolve().parent / "cases_travel.json"
+TRAVEL_LANGS = ("fr", "it", "de", "pt")
 GROUPS = {"A": "Plain allergen names", "B": "Hidden derivatives & E-numbers", "C": "May contain / traces",
           "D": "Allergen-free controls", "E": "False friends", "F": "Rare EU allergens"}
 
@@ -207,8 +209,27 @@ def run(with_ocr: bool = False, path: Path = CASES_PATH) -> dict:
     }
 
 
+def run_travel(path: Path = TRAVEL_PATH) -> dict | None:
+    """Modo viaje: real FR/IT/DE/PT labels, reported per language and kept out of the 40-case headline."""
+    if not path.exists():
+        return None
+    rows = []
+    for case in load_cases(path)["cases"]:
+        ai, base = _ai(case["text"]), baseline_detect(case["text"])
+        rows.append({"id": case["id"], "lang": case["lang"], "source": case.get("source"),
+                     "ai_score": score(case, ai), "baseline_score": score(case, base)})
+    return {"n_cases": len(rows),
+            "all": {"ai": aggregate(rows, "ai_score"), "baseline": aggregate(rows, "baseline_score")},
+            "by_language": {l: {"ai": aggregate([r for r in rows if r["lang"] == l], "ai_score"),
+                                "baseline": aggregate([r for r in rows if r["lang"] == l], "baseline_score")}
+                            for l in TRAVEL_LANGS},
+            "misses": [{"case": r["id"], "missed": r["ai_score"]["missed"]} for r in rows if r["ai_score"]["missed"]],
+            "note": "Real Open Food Facts ingredient lists, hand-labelled from the text; see eval/cases_travel.json."}
+
+
 def run_and_save(with_ocr: bool = False) -> dict:
     res = run(with_ocr=with_ocr)
+    res["travel"] = run_travel()
     if not with_ocr and settings.EVAL_RESULTS_PATH.exists():
         prev = json.loads(settings.EVAL_RESULTS_PATH.read_text())   # keep the last OCR run's numbers
         if prev.get("config", {}).get("ocr_path"):
@@ -249,6 +270,12 @@ def main() -> int:
               f"baseline {_pct(v['baseline']['recall'])} / {v['baseline']['false_alarms']:>2}")
     if res.get("hard_photo_tier"):
         print("Hard photo tier:", res["hard_photo_tier"])
+    if res.get("travel"):
+        tr = res["travel"]
+        print(f"\nModo viaje ({tr['n_cases']} real labels, AI vs baseline recall / false-alarm rate):")
+        for l, v in tr["by_language"].items():
+            print(f"  {l}  AI {_pct(v['ai']['recall'])} / {_pct(v['ai']['false_alarm_rate'])}   "
+                  f"baseline {_pct(v['baseline']['recall'])} / {_pct(v['baseline']['false_alarm_rate'])}   (n={v['ai']['n_cases']})")
     print(f"\nOFF cross-check correct: {res['off_crosscheck']['correct']}/{res['off_crosscheck']['n']}")
     print("Failure log by step:", res["failure_counts"])
     for f in res["failures"]:

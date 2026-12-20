@@ -56,6 +56,37 @@ export const SHOTS = [
       await p.getByRole("switch").click({ force: true });
       await p.waitForTimeout(800);
   } },
+  { name: "12-tarjeta", hash: "inicio", action: toHash(() => "tarjeta/demo-lucia?lang=fr") },
+  { name: "12-tarjeta-full", hash: "inicio", full: true, only: "phone", action: toHash(() => "tarjeta/demo-lucia?lang=de") },
+  { name: "12-tarjeta-qr", hash: "inicio", only: "phone", action: async (p) => {
+      await toHash(() => "tarjeta/demo-mateo?lang=it")(p);
+      await p.getByRole("button", { name: "QR", exact: true }).click();
+      await p.waitForTimeout(500);
+  } },
+  { name: "13-receta-carta", hash: "receta", full: true, only: "phone", action: async (p) => {
+      await p.getByRole("button", { name: "Probar con un ejemplo" }).click();
+      await p.waitForTimeout(1200);
+  } },
+  { name: "13-receta-carta-vista", hash: "receta", action: async (p) => {
+      await p.getByRole("button", { name: "Probar con un ejemplo" }).click();
+      await p.waitForTimeout(1200);
+  } },
+  { name: "13-receta-receta", hash: "receta", full: true, only: "phone", action: async (p) => {
+      await p.getByRole("button", { name: "Receta", exact: true }).click();
+      await p.getByRole("button", { name: "Probar con un ejemplo" }).click();
+      await p.waitForTimeout(1200);
+  } },
+  { name: "14-cuidador-compartir", hash: "inicio", full: true, only: "phone", action: toHash(() => "cuidador/demo-mateo") },
+  { name: "14-cuidador-vista", hash: "inicio", full: true, only: "phone", action: async (p) => {
+      await toHash(() => "cuidador/demo-lucia")(p);
+      await p.getByRole("button", { name: "Ver como cuidador" }).click();
+      await p.waitForTimeout(600);
+  } },
+  { name: "14-cuidador-vista-arriba", hash: "inicio", action: async (p) => {
+      await toHash(() => "cuidador/demo-lucia")(p);
+      await p.getByRole("button", { name: "Ver como cuidador" }).click();
+      await p.waitForTimeout(600);
+  } },
   { name: "04-inicio-oscuro", hash: "inicio", dark: true },
   { name: "00-vacio", hash: "inicio", query: "?" },
 ];

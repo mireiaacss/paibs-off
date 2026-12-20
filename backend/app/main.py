@@ -20,9 +20,9 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
-from pydantic import Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
-from . import additives, aesan, db, explore, freshness, llm, ocr, off_client, photo_quality, pipeline, priors, settings
+from . import additives, aesan, db, explore, menu, freshness, llm, ocr, off_client, photo_quality, pipeline, priors, settings
 from .embeddings import get_dense_embedder
 from .ontology import get_ontology
 from .schemas import Profile, ProfileIn, TextScanRequest
@@ -173,6 +173,17 @@ def demo():
 def category_priors():
     """The whole n>=30 prior table (234 kB), cached by the PWA so hints work offline."""
     return priors.load()
+
+
+class CheckTextRequest(BaseModel):
+    text: str = Field(..., max_length=12000)
+    mode: str = Field("menu", pattern="^(menu|recipe)$")
+
+
+@app.post("/api/check-text")
+def check_text(req: CheckTextRequest):
+    """Comprobar receta o menú: parse pasted text; menus are checked line by line plus typical recipes."""
+    return menu.check(req.text, req.mode)
 
 
 @app.get("/api/explore/categories")
