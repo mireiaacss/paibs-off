@@ -29,12 +29,12 @@ CATEGORIES = [
 ]
 PROFILES = [
     {"id": "demo-lucia", "name": "Lucía", "role": "child", "allergens": ["Milk", "Nuts"], "custom_exclusions": [],
-     "notes": "", "color": "#E4572E", "age": 7,
+     "notes": "", "color": "#C2410C", "age": 7,
      "severity": {"Milk": "allergy", "Nuts": "anaphylaxis"},
      "contacts": [{"name": "Mamá (Elena)", "phone": "600 000 000"}],
      "caregiver_notes": "Lleva un autoinyector de adrenalina en la mochila (bolsillo delantero)."},
     {"id": "demo-mateo", "name": "Mateo", "role": "child", "allergens": ["Eggs", "Peanuts"], "custom_exclusions": [],
-     "notes": "", "color": "#2E86AB", "age": 4,
+     "notes": "", "color": "#1D6A96", "age": 4,
      "severity": {"Eggs": "allergy", "Peanuts": "anaphylaxis"},
      "contacts": [{"name": "Papá (Jorge)", "phone": "600 000 001"}],
      "caregiver_notes": ""},
