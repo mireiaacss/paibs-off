@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import time
 
-from . import additives, alternatives, explanations, off_client, ocr, photo_quality, settings
+from . import additives, alternatives, explanations, grounding, off_client, ocr, photo_quality, settings
 from .crosscheck import crosscheck
 from .matcher import match
 from .nova import estimate_nova
@@ -104,11 +104,17 @@ def scan(*, profiles: list[dict], barcode: str | None = None, image_bytes: bytes
     timings["alternatives_ms"] = round((time.perf_counter() - t) * 1000)
     timings["total_ms"] = round((time.perf_counter() - t0) * 1000)
 
+    label_dump = explanations.annotate(label_report.model_dump()) if label_report else None
+    highlights = grounding.ground((ocr_out or {}).get("words"), label_dump, adds) if input_mode == "photo" else []
+    if ocr_out:
+        ocr_out = {k: v for k, v in ocr_out.items() if k != "words"}   # highlights carry what the UI needs
+
     return {
         "status": "ok", "input_mode": input_mode, "product": product, "quality": quality, "ocr": ocr_out,
+        "highlights": highlights,
         "ingredient_text": primary_text, "label_text": label_text, "off_text": off_text,
         "report": explanations.annotate(final.model_dump()),
-        "label_report": explanations.annotate(label_report.model_dump()) if label_report else None,
+        "label_report": label_dump,
         "off_report": explanations.annotate(off_report.model_dump()) if off_report else None, "crosscheck": cross,
         "verdict": verdict, "additives": adds, "nova": nova, "alternatives": alts, "timings": timings,
         "safety_banner": settings.SAFETY_BANNER,
