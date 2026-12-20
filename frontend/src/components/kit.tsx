@@ -224,16 +224,21 @@ export function PageHeader({ title, sub, action }: { title: string; sub?: ReactN
 }
 
 /** Small avatars ringed in each member's verdict colour, with a screen-reader sentence. */
-export function MemberVerdicts({ members, size = 26 }: { members: { profile_id: string; name: string; color: string; verdict: Verdict }[]; size?: number }) {
+const WORST: Record<Verdict, number> = { CONTAINS: 0, MAY_CONTAIN: 1, UNCERTAIN: 2, NO_DETECTED_TRIGGERS: 3 };
+/** Avatars with a verdict dot; past `max`, the most serious first and "+N" for the rest. */
+export function MemberVerdicts({ members, size = 26, max = 99 }: { members: { profile_id: string; name: string; color: string; verdict: Verdict }[]; size?: number; max?: number }) {
+  const list = members.length > max ? [...members].sort((a, b) => WORST[a.verdict] - WORST[b.verdict]) : members;
   return (
-    <span className="flex gap-1">
-      {members.map((m) => (
+    <span className="flex items-center gap-1">
+      {members.length > max && <span className="sr-only">{members.map((m) => `${m.name}: ${verdictLabel(m.verdict)}`).join(". ")}</span>}
+      {list.slice(0, max).map((m) => (
         <span key={m.profile_id} className="relative rounded-full" title={`${m.name}: ${verdictLabel(m.verdict)}`}>
           <Avatar m={m} size={size} />
           <span aria-hidden className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface ${TONE[m.verdict].bg}`} />
-          <span className="sr-only">{`${m.name}: ${verdictLabel(m.verdict)}`}</span>
+          {members.length <= max && <span className="sr-only">{`${m.name}: ${verdictLabel(m.verdict)}`}</span>}
         </span>
       ))}
+      {members.length > max && <span aria-hidden className="text-sm font-bold text-ink-soft">+{members.length - max}</span>}
     </span>
   );
 }

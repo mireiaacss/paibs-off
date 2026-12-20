@@ -87,6 +87,13 @@ export function familyVerdicts(result: ScanResult, members: Member[], sensitivit
   return members.map((m) => verdictFor(result, m, sensitivity));
 }
 
+/** The family's verdicts for one saved result, and the worst of them (the server's when nobody is set up). */
+export function recordVerdict(result: ScanResult, members: Member[], sensitivity: "maximum" | "standard" = "maximum"): { members: MemberVerdict[]; overall: Verdict } {
+  if (!members.length) return { members: result.verdict?.members ?? [], overall: result.verdict?.overall ?? "UNCERTAIN" };
+  const vs = familyVerdicts(result, members, sensitivity);
+  return { members: vs, overall: overall(vs) };
+}
+
 export function overall(vs: MemberVerdict[]): Verdict {
   return vs.reduce<Verdict>((w, v) => (LEVEL[v.verdict] > LEVEL[w] ? v.verdict : w), "NO_DETECTED_TRIGGERS");
 }
@@ -115,10 +122,42 @@ export function dedupeMembers(members: Member[]): { members: Member[]; merged: R
       ...first,
       allergens: [...new Set([...first.allergens, ...m.allergens])],
       custom_exclusions: [...new Set([...first.custom_exclusions, ...m.custom_exclusions])],
-      severity, contacts,
+      severity, contacts, groups: [...new Set([...(first.groups ?? []), ...(m.groups ?? [])])],
       caregiver_notes: [first.caregiver_notes, m.caregiver_notes].filter((x) => x?.trim()).filter((x, i, a) => a.indexOf(x) === i).join("\n"),
       notes: [first.notes, m.notes].filter((x) => x?.trim()).filter((x, i, a) => a.indexOf(x) === i).join("\n"),
     });
   }
   return { members: [...byKey.values()], merged };
 }
+
+// ---------- who can eat it ----------
+export type Bucket = "contains" | "check" | "clear";
+export const bucketOf = (v: Verdict): Bucket => (v === "CONTAINS" ? "contains" : v === "NO_DETECTED_TRIGGERS" ? "clear" : "check");
+
+export interface WhoRow { m: Member; v: MemberVerdict; bucket: Bucket }
+export interface WhoCanEat { total: number; contains: WhoRow[]; check: WhoRow[]; clear: WhoRow[] }
+export type WhoSort = "status" | "name" | "group";
+
+const collator = () => new Intl.Collator("es", { sensitivity: "base" });
+
+/** Splits the people eating into contains / check before / nothing detected, each sorted by name or group. */
+export function whoCanEat(result: ScanResult, members: Member[], sensitivity: "maximum" | "standard" = "maximum", sort: WhoSort = "status"): WhoCanEat {
+  const rows = members.map((m) => { const v = verdictFor(result, m, sensitivity); return { m, v, bucket: bucketOf(v.verdict) }; });
+  const c = collator();
+  const byName = (a: WhoRow, b: WhoRow) => c.compare(a.m.name, b.m.name);
+  const byGroup = (a: WhoRow, b: WhoRow) => c.compare(a.m.groups?.[0] ?? "\uffff", b.m.groups?.[0] ?? "\uffff") || byName(a, b);
+  // "status": most serious first inside each bucket (anaphylaxis before allergy), then name
+  const sev = (r: WhoRow) => Math.max(0, ...[...r.v.contains, ...r.v.may_contain].map((a) => (r.m.severity?.[a] === "anaphylaxis" ? 2 : 1)));
+  const byStatus = (a: WhoRow, b: WhoRow) => sev(b) - sev(a) || byName(a, b);
+  const order = sort === "name" ? byName : sort === "group" ? byGroup : byStatus;
+  const pick = (b: Bucket) => rows.filter((r) => r.bucket === b).sort(order);
+  return { total: rows.length, contains: pick("contains"), check: pick("check"), clear: pick("clear") };
+}
+
+/** All group names used in the family, in first-seen order. */
+export function groupsOf(members: Member[]): string[] {
+  const seen: string[] = [];
+  for (const m of members) for (const g of m.groups ?? []) if (g.trim() && !seen.some((x) => personKey(x) === personKey(g))) seen.push(g.trim());
+  return seen;
+}
+export const inGroup = (m: Member, g: string) => (m.groups ?? []).some((x) => personKey(x) === personKey(g));

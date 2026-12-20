@@ -48,12 +48,15 @@ class InlineProfile(ProfileIn):
     id: str = Field(min_length=1, max_length=64)
 
 
+MAX_PROFILES = 40   # classes, birthday parties: the UI is designed for 2–30 people
+
+
 def _inline_profiles(raw: str) -> list[dict]:
     """Profiles sent with the scan (the PWA keeps the family on the device). Validated like stored ones."""
     try:
         items = json.loads(raw)
-        if not isinstance(items, list) or len(items) > 12:
-            raise ValueError("expected a list of up to 12 profiles")
+        if not isinstance(items, list) or len(items) > MAX_PROFILES:
+            raise ValueError(f"expected a list of up to {MAX_PROFILES} profiles")
         return [InlineProfile(**x).model_dump() for x in items]
     except (ValueError, TypeError, ValidationError) as exc:
         raise HTTPException(422, f"Invalid profiles: {exc}") from exc

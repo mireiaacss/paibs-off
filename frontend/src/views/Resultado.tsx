@@ -14,6 +14,8 @@ import { SafetyBar } from "../App";
 import { api } from "../lib/api";
 import { useAlerts } from "../lib/alerts";
 import { AlertItem } from "../components/AlertItem";
+import { AvatarStack, QuienCome, QuienPuede, useEaters } from "../components/Quien";
+import { familyVerdicts, LEVEL, overall, whoCanEat, type WhoSort } from "../lib/family";
 
 export function Resultado({ id, reveal }: { id?: string; reveal: boolean }) {
   useLang();
@@ -31,14 +33,18 @@ export function Resultado({ id, reveal }: { id?: string; reveal: boolean }) {
 
 function ResultScreen({ rec, reveal }: { rec: ScanRecord; reveal: boolean }) {
   const r = rec.result;
-  const v = r.verdict!;
+  const eaters = useEaters();
+  const sensitivity = useStore((s) => s.settings.sensitivity);
+  // one verdict per person eating today, computed on the device for anyone the server didn't check
+  const people = useMemo(() => familyVerdicts(r, eaters, sensitivity), [r, eaters, sensitivity]);
+  const v = { ...r.verdict!, members: eaters.length ? people : r.verdict!.members, overall: eaters.length ? overall(people) : r.verdict!.overall };
   const tone = TONE[v.overall];
-  const h = headline(r);
+  const h = headline(r, eaters.length ? people : undefined);
   const fired = useRef(false);
   const [speaking, setSpeaking] = useState(false);
   useEffect(() => {
     if (reveal && !fired.current) { fired.current = true; verdictFeedback(v.overall); }
-    if (useStoreVoice() && reveal) speak(speech(r));
+    if (useStoreVoice() && reveal) speak(speech(r, people));
     return () => { stopSpeaking(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -56,7 +62,7 @@ function ResultScreen({ rec, reveal }: { rec: ScanRecord; reveal: boolean }) {
             </button>
             <div className="flex gap-2">
               {canSpeak() && (
-                <button onClick={() => { if (speaking) { stopSpeaking(); setSpeaking(false); } else { speak(speech(r)); setSpeaking(true); } }}
+                <button onClick={() => { if (speaking) { stopSpeaking(); setSpeaking(false); } else { speak(speech(r, people)); setSpeaking(true); } }}
                   aria-label={speaking ? t("resultado.parar_voz") : t("resultado.leer_voz")} aria-pressed={speaking}
                   className="grid h-11 w-11 place-items-center rounded-full bg-black/15"><Icon name="speaker" /></button>
               )}
@@ -68,15 +74,17 @@ function ResultScreen({ rec, reveal }: { rec: ScanRecord; reveal: boolean }) {
               className={`pointer-events-none absolute -right-10 top-16 opacity-20 ${reveal ? "draw" : ""}`} />
           )}
           <p className={`display mt-9 ${bigSize} ${reveal ? "rise" : ""}`}>{h.big}</p>
-          <p className={`mt-3 max-w-[18ch] font-display text-[27px] font-bold leading-[1.08] tracking-tight ${reveal ? "rise-2" : ""}`}>{h.sub}</p>
-          <ul className={`mt-6 flex flex-wrap gap-2 ${reveal ? "rise-3" : ""}`}>
+          <p className={`mt-3 max-w-[18ch] text-balance font-display text-[27px] font-bold leading-[1.08] tracking-tight ${reveal ? "rise-2" : ""}`}>{h.sub}</p>
+          {v.members.length > 4 ? (
+            <p className={`mt-6 flex items-center gap-3 ${reveal ? "rise-3" : ""}`}><AvatarStack people={[...v.members].sort((a, b) => LEVEL[b.verdict] - LEVEL[a.verdict]).map((m) => ({ id: m.profile_id, name: m.name, color: m.color }))} max={8} size={34} /></p>
+          ) : <ul className={`mt-6 flex flex-wrap gap-2 ${reveal ? "rise-3" : ""}`}>
             {v.members.map((m) => (
               <li key={m.profile_id} className="flex items-center gap-2 rounded-full bg-black/15 py-1 pl-1 pr-3 text-[15px] font-semibold">
                 <Avatar m={{ name: m.name, color: m.color }} size={30} inverse />{m.name}
                 <span className="opacity-90">· {verdictLabel(m.verdict).toLocaleLowerCase()}</span>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
       </section>
 
@@ -84,6 +92,20 @@ function ResultScreen({ rec, reveal }: { rec: ScanRecord; reveal: boolean }) {
         <div aria-hidden className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
         <Detail rec={rec} />
       </div>
+    </div>
+  );
+}
+
+function Who({ rec }: { rec: ScanRecord }) {
+  const eaters = useEaters();
+  const sensitivity = useStore((s) => s.settings.sensitivity);
+  const [sort, setSort] = useState<WhoSort>("status");
+  const who = useMemo(() => whoCanEat(rec.result, eaters, sensitivity, sort), [rec.result, eaters, sensitivity, sort]);
+  if (!eaters.length) return null;
+  return (
+    <div className="space-y-3">
+      <QuienCome />
+      <QuienPuede who={who} sort={sort} onSort={setSort} />
     </div>
   );
 }
@@ -119,6 +141,7 @@ function Detail({ rec }: { rec: ScanRecord }) {
 
   return (
     <div className="space-y-7">
+      <Who rec={rec} />
       {recAlerts.length > 0 && <ul className="space-y-3">{recAlerts.map((a) => <AlertItem key={a.id} a={a} />)}</ul>}
       {p ? (
         <div>

@@ -12,6 +12,8 @@ export interface Member {
   id: string; name: string; role: "child" | "adult"; allergens: string[]; custom_exclusions: string[];
   notes: string; color: string; age?: number | null;
   severity: Record<string, Severity>; contacts: Contact[]; caregiver_notes: string;
+  /** Tags such as «Casa», «Cumple de Lucía», «Clase 3ºB», to pick who's eating in one tap. */
+  groups?: string[];
 }
 export interface ScanRecord {
   id: string; at: number; result: ScanResult; memberIds: string[]; mode: "barcode" | "photo" | "text";
@@ -117,6 +119,8 @@ export function toggleActive(id: string) {
   setState((s) => ({ ...s, activeIds: s.activeIds.includes(id) ? s.activeIds.filter((x) => x !== id) : [...s.activeIds, id] }));
 }
 export const activeMembers = (s: State) => s.members.filter((m) => s.activeIds.includes(m.id));
+/** «¿Quién come hoy?»: replace who's being checked (everyone, a group, or a hand-picked set). */
+export function setEating(ids: string[]) { setState((s) => ({ ...s, activeIds: s.members.filter((m) => ids.includes(m.id)).map((m) => m.id) })); }
 /** What the backend needs to know about a member (nothing else leaves the device). */
 export const toProfile = (m: Member) => ({ id: m.id, name: m.name || "?", role: m.role, allergens: m.allergens,
                                             custom_exclusions: m.custom_exclusions, notes: "", color: m.color });

@@ -25,11 +25,20 @@ function what(m: MemberVerdict, section: "contains" | "may_contain"): string {
 }
 
 /** Big headline + subline for the verdict screen, built from per-member verdicts (never "safe"). */
-export function headline(result: ScanResult): { big: string; sub: string } {
-  const v = result.verdict!;
-  const members = v.members;
+export function headline(result: ScanResult, people?: MemberVerdict[]): { big: string; sub: string } {
+  const members = people ?? result.verdict!.members;
+  const v = { members, overall: people?.length ? worstOf(people) : result.verdict!.overall };
   const big = verdictLabel(v.overall);
   if (!members.length) return { big, sub: t("resultado.sin_familia") };
+  // big families: counts instead of a list of names (the names are in «¿Quién puede comerlo?»)
+  if (members.length > 4) {
+    const n = (f: (x: MemberVerdict) => boolean) => members.filter(f).length;
+    const total = members.length;
+    // the worst news leads: «Contiene algo para 6 de 15», «Revisa antes: 2 de 15», else «Sin alérgenos detectados para 15 de 15»
+    if (v.overall === "CONTAINS") return { big, sub: t("quien.hero_contiene", { n: n((m) => m.verdict === "CONTAINS"), total }) };
+    if (v.overall !== "NO_DETECTED_TRIGGERS") return { big, sub: t("quien.hero_revisa", { n: n((m) => m.verdict !== "NO_DETECTED_TRIGGERS"), total }) };
+    return { big, sub: t("quien.resumen", { n: total, total }) };
+  }
   const parts: string[] = [];
   if (v.overall === "CONTAINS" || v.overall === "MAY_CONTAIN") {
     const section = v.overall === "CONTAINS" ? "contains" : "may_contain";
@@ -58,11 +67,14 @@ export function memberLine(m: MemberVerdict): string {
 }
 
 /** What the read-aloud voice says. */
-export function speech(result: ScanResult): string {
-  const h = headline(result);
+export function speech(result: ScanResult, people?: MemberVerdict[]): string {
+  const h = headline(result, people);
   const name = result.product?.found ? `${result.product.product_name}. ` : "";
   return `${name}${h.big}. ${h.sub}. ${t("voz.revisa")}`;
 }
 
 export const memberVerdictFor = (result: ScanResult, memberId: string) =>
   result.verdict?.members.find((m) => m.profile_id === memberId);
+
+const RANK: Record<string, number> = { CONTAINS: 3, MAY_CONTAIN: 2, UNCERTAIN: 1, NO_DETECTED_TRIGGERS: 0 };
+const worstOf = (vs: MemberVerdict[]) => vs.reduce((w, x) => (RANK[x.verdict] > RANK[w] ? x.verdict : w), "NO_DETECTED_TRIGGERS" as MemberVerdict["verdict"]);

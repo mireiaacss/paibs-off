@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dedupeMembers, editSimilarity, overall, personKey, verdictFor } from "./family";
+import { dedupeMembers, editSimilarity, groupsOf, overall, personKey, recordVerdict, verdictFor, whoCanEat } from "./family";
 import type { Member } from "./store";
 import type { ScanResult } from "../types";
 
@@ -60,5 +60,43 @@ describe("people are unique", () => {
     expect(members[0].allergens.sort()).toEqual(["Gluten", "Milk"]);
     expect(members[0].severity.Milk).toBe("anaphylaxis");
     expect(merged).toEqual({ b: "a" });
+  });
+});
+
+describe("whoCanEat (¿Quién puede comerlo?)", () => {
+  // 15 people: 2 with milk (contains), 1 with nuts (may contain → check), 12 with nothing found
+  const fifteen = [
+    person("1", "Lucía", ["Milk"], { severity: { Milk: "anaphylaxis" }, groups: ["Casa"] }),
+    person("2", "Bruno", ["Milk"], { groups: ["Clase 3ºB"] }),
+    person("3", "Mateo", ["Nuts"], { groups: ["Casa"] }),
+    ...["Ana", "Carla", "Diego", "Elena", "Fran", "Gala", "Hugo", "Inés", "Jon", "Kira", "Leo", "Marta"]
+      .map((n, i) => person(`c${i}`, n, i % 2 ? ["Eggs"] : [], { groups: i < 6 ? ["Clase 3ºB"] : ["Cumple de Lucía"] })),
+  ];
+  it("splits 15 people into contains / check / nothing detected, with every person in exactly one group", () => {
+    const w = whoCanEat(result(), fifteen);
+    expect(w.total).toBe(15);
+    expect(w.contains.map((r) => r.m.name)).toEqual(["Lucía", "Bruno"]);   // anaphylaxis first
+    expect(w.check.map((r) => r.m.name)).toEqual(["Mateo"]);
+    expect(w.clear).toHaveLength(12);
+    const ids = [...w.contains, ...w.check, ...w.clear].map((r) => r.m.id);
+    expect(new Set(ids).size).toBe(15);
+  });
+  it("sorts by name or by group", () => {
+    expect(whoCanEat(result(), fifteen, "maximum", "name").contains.map((r) => r.m.name)).toEqual(["Bruno", "Lucía"]);
+    const byGroup = whoCanEat(result(), fifteen, "maximum", "group").clear.map((r) => r.m.groups![0]);
+    expect(byGroup).toEqual([...byGroup].sort((a, b) => a.localeCompare(b, "es")));
+  });
+  it("lists groups once, ignoring case and accents", () => {
+    expect(groupsOf([person("a", "A", [], { groups: ["Casa", "Clase 3ºB"] }), person("b", "B", [], { groups: ["casa"] })])).toEqual(["Casa", "Clase 3ºB"]);
+  });
+  it("record verdict for Cesta/Historial is the worst of the people eating", () => {
+    expect(recordVerdict(result(), fifteen.slice(3)).overall).toBe("NO_DETECTED_TRIGGERS");
+    expect(recordVerdict(result(), fifteen).overall).toBe("CONTAINS");
+  });
+  it("keeps working for 30 people", () => {
+    const thirty = Array.from({ length: 30 }, (_, i) => person(`p${i}`, `P${i}`, i % 3 === 0 ? ["Gluten"] : []));
+    const w = whoCanEat(result(), thirty);
+    expect(w.contains).toHaveLength(10);
+    expect(w.clear).toHaveLength(20);
   });
 });

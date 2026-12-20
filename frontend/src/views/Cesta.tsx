@@ -3,10 +3,12 @@ import { go } from "../lib/router";
 import { addToBasket, getState, removeFromBasket, setState, useStore, type BasketItem, type ScanRecord } from "../lib/store";
 import { runScan } from "../lib/scan";
 import { haptic, verdictFeedback } from "../lib/feedback";
+import { recordVerdict } from "../lib/family";
+import { useEaters } from "../components/Quien";
 import { memberLine, TONE, VERDICTS, verdictLabel } from "../lib/verdict";
 import { fmtDate, t, tn } from "../i18n";
 import type { Key } from "../i18n/es";
-import type { Verdict } from "../types";
+import type { MemberVerdict, Verdict } from "../types";
 import { Icon } from "../components/Icons";
 import { Avatar, Btn, Empty, errorText, PageHeader, ProductThumb, Skeleton, SwipeRow, toast, VerdictPill } from "../components/kit";
 import { ArtBasket } from "../components/Art";
@@ -17,20 +19,23 @@ const RISK: Record<Verdict, number> = { CONTAINS: 0, MAY_CONTAIN: 1, UNCERTAIN: 
 export default function Cesta() {
   const basket = useStore((s) => s.basket);
   const history = useStore((s) => s.history);
-  const members = useStore((s) => s.members);
+  const members = useEaters();
+  const sensitivity = useStore((s) => s.settings.sensitivity);
   const [scanning, setScanning] = useState(false);
   const [pending, setPending] = useState<string[]>([]);
   const [riskFirst, setRiskFirst] = useState(false);
 
+  // per-person verdicts for whoever is eating today (same as the result screen)
   const items = useMemo(() => {
     const list = basket.map((b) => ({ b, r: history.find((h) => h.id === b.recordId) }))
-      .filter((x): x is { b: BasketItem; r: ScanRecord } => !!x.r?.result.verdict);
-    return riskFirst ? [...list].sort((a, b) => RISK[a.r.result.verdict!.overall] - RISK[b.r.result.verdict!.overall]) : list;
-  }, [basket, history, riskFirst]);
+      .filter((x): x is { b: BasketItem; r: ScanRecord } => !!x.r?.result.verdict)
+      .map((x) => ({ ...x, v: recordVerdict(x.r.result, members, sensitivity) }));
+    return riskFirst ? [...list].sort((a, b) => RISK[a.v.overall] - RISK[b.v.overall]) : list;
+  }, [basket, history, riskFirst, members, sensitivity]);
 
   const counts = useMemo(() => {
     const c = Object.fromEntries(VERDICTS.map((v) => [v, 0])) as Record<Verdict, number>;
-    items.forEach(({ r }) => c[r.result.verdict!.overall]++);
+    items.forEach(({ v }) => c[v.overall]++);
     return c;
   }, [items]);
 
@@ -44,7 +49,7 @@ export default function Cesta() {
     setPending((p) => p.filter((c) => c !== code));
     if (out.kind === "ok") {
       addToBasket(out.record.id);
-      const v = out.record.result.verdict!.overall;
+      const v = recordVerdict(out.record.result, members, sensitivity).overall;
       verdictFeedback(v);
       const name = out.record.result.product?.product_name || code;
       toast(`${name}: ${verdictLabel(v)}`, v === "CONTAINS" ? "danger" : v === "NO_DETECTED_TRIGGERS" ? "ok" : "warn",
@@ -55,8 +60,7 @@ export default function Cesta() {
   };
 
   const share = async () => {
-    const lines = items.map(({ r }) => {
-      const v = r.result.verdict!;
+    const lines = items.map(({ r, v }) => {
       const who = v.members.filter((m) => m.verdict !== "NO_DETECTED_TRIGGERS").map((m) => `${m.name}: ${memberLine(m).toLocaleLowerCase()}`);
       return `• ${r.result.product?.product_name ?? "?"} — ${verdictLabel(v.overall)}${who.length ? ` (${who.join("; ")})` : ""}`;
     });
@@ -90,8 +94,8 @@ export default function Cesta() {
       {items.length > 0 && members.length > 0 && (
         <ul className="mt-3 space-y-1.5">
           {members.map((m) => {
-            const hits = items.filter(({ r }) => r.result.verdict!.members.find((x) => x.profile_id === m.id)?.verdict === "CONTAINS").length;
-            const check = items.filter(({ r }) => ["MAY_CONTAIN", "UNCERTAIN"].includes(r.result.verdict!.members.find((x) => x.profile_id === m.id)?.verdict ?? "")).length;
+            const hits = items.filter(({ v }) => v.members.find((x) => x.profile_id === m.id)?.verdict === "CONTAINS").length;
+            const check = items.filter(({ v }) => ["MAY_CONTAIN", "UNCERTAIN"].includes(v.members.find((x) => x.profile_id === m.id)?.verdict ?? "")).length;
             return (
               <li key={m.id} className="flex items-center gap-2 text-[15px]">
                 <Avatar m={m} size={26} />
@@ -142,7 +146,7 @@ export default function Cesta() {
             </button>
           </div>
           <ul className="space-y-2">
-            {items.map(({ r }) => <Item key={r.id} r={r} />)}
+            {items.map(({ r, v }) => <Item key={r.id} r={r} v={v} />)}
           </ul>
           <div className="mt-5 grid grid-cols-2 gap-2">
             <Btn icon="share" onClick={share}>{t("cesta.compartir")}</Btn>
@@ -154,9 +158,11 @@ export default function Cesta() {
   );
 }
 
-function Item({ r }: { r: ScanRecord }) {
+function Item({ r, v }: { r: ScanRecord; v: { members: MemberVerdict[]; overall: Verdict } }) {
   const p = r.result.product?.found ? r.result.product : null;
-  const v = r.result.verdict!;
+  const big = v.members.length > 4;
+  const shown = big ? v.members.filter((m) => m.verdict !== "NO_DETECTED_TRIGGERS") : v.members;
+  const clear = v.members.length - v.members.filter((m) => m.verdict !== "NO_DETECTED_TRIGGERS").length;
   const name = p?.product_name ?? t("historial.texto_escrito");
   return (
     <li>
@@ -169,11 +175,12 @@ function Item({ r }: { r: ScanRecord }) {
                 <span className="truncate font-semibold">{name}</span>
               </span>
               <span className="mt-1.5 flex flex-wrap gap-1.5">
-                {v.members.map((m) => (
+                {shown.map((m) => (
                   <span key={m.profile_id} className={`inline-flex items-center gap-1 rounded-full py-0.5 pl-0.5 pr-2 text-[13px] font-bold ${TONE[m.verdict].bg} ${TONE[m.verdict].fg}`}>
                     <Avatar m={m} size={20} inverse />{m.name} · {t(`veredicto.corto.${m.verdict}` as Key)}
                   </span>
                 ))}
+                {big && clear > 0 && <span className="inline-flex items-center rounded-full bg-oliva px-2 py-0.5 text-[13px] font-bold text-white">{t("quien.resumen", { n: clear, total: v.members.length })}</span>}
                 {v.members.length === 0 && <VerdictPill v={v.overall} short />}
               </span>
             </span>

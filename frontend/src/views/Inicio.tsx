@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { go } from "../lib/router";
 import { useStore, type ScanRecord, type State } from "../lib/store";
 import { useAlerts } from "../lib/alerts";
+import { QuienCome } from "../components/Quien";
 import { AlertItem } from "../components/AlertItem";
 import { allergenLower } from "../lib/verdict";
 import { fmtAgo, t, tn } from "../i18n";
@@ -81,6 +82,7 @@ export function Inicio() {
             </button>
           )}
         </div>
+        <div className="mt-4"><QuienCome dark /></div>
       </header>
 
       <div className="px-4">

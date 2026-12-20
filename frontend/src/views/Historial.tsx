@@ -2,10 +2,12 @@ import { useMemo, useState } from "react";
 import { go } from "../lib/router";
 import { removeScan, restoreScan, useStore, type ScanRecord } from "../lib/store";
 import { rescan } from "../lib/scan";
-import { memberVerdictFor, TONE, VERDICTS } from "../lib/verdict";
+import { TONE, VERDICTS } from "../lib/verdict";
+import { recordVerdict, verdictFor } from "../lib/family";
+import { useEaters } from "../components/Quien";
 import { fmtAgo, fmtDate, t, tn } from "../i18n";
 import type { Key } from "../i18n/es";
-import type { Verdict } from "../types";
+import type { MemberVerdict, Verdict } from "../types";
 import { Icon } from "../components/Icons";
 import { Chip, Empty, errorText, MemberVerdicts, PageHeader, ProductThumb, SwipeRow, toast, VerdictPill } from "../components/kit";
 import { ArtHistory } from "../components/Art";
@@ -29,8 +31,13 @@ export default function Historial() {
   const [range, setRange] = useState<Range>("todo");
   const [q, setQ] = useState("");
 
-  const verdictOf = (r: ScanRecord): Verdict =>
-    who === "todos" ? r.result.verdict!.overall : memberVerdictFor(r.result, who)?.verdict ?? r.result.verdict!.overall;
+  const eaters = useEaters();
+  const sensitivity = useStore((s) => s.settings.sensitivity);
+  // same per-person verdicts as the result screen: the person picked, else whoever is eating today
+  const verdictOf = (r: ScanRecord): Verdict => {
+    const m = who !== "todos" ? members.find((x) => x.id === who) : undefined;
+    return m ? verdictFor(r.result, m, sensitivity).verdict : recordVerdict(r.result, eaters, sensitivity).overall;
+  };
 
   const list = useMemo(() => {
     const now = Date.now();
@@ -38,7 +45,6 @@ export default function Historial() {
     const needle = q.trim().toLocaleLowerCase();
     return history.filter((r) => {
       if (!r.result.verdict) return false;
-      if (who !== "todos" && !memberVerdictFor(r.result, who)) return false;
       if (verdict !== "todos" && verdictOf(r) !== verdict) return false;
       if (range === "hoy" ? r.at < startToday : now - r.at > RANGE_MS[range]) return false;
       if (needle) {
@@ -49,7 +55,7 @@ export default function Historial() {
       return true;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [history, who, verdict, range, q]);
+  }, [history, who, verdict, range, q, eaters, sensitivity]);
 
   const groups = useMemo(() => {
     const out: { label: string; items: ScanRecord[] }[] = [];
@@ -120,7 +126,7 @@ export default function Historial() {
             <section key={g.label} aria-label={g.label}>
               <h2 className="mb-2 mt-6 text-lg first-letter:uppercase">{g.label}</h2>
               <ul className="space-y-2">
-                {g.items.map((r) => <Row key={r.id} r={r} v={verdictOf(r)} />)}
+                {g.items.map((r) => <Row key={r.id} r={r} v={verdictOf(r)} people={recordVerdict(r.result, eaters, sensitivity).members} />)}
               </ul>
             </section>
           ))}
@@ -132,7 +138,7 @@ export default function Historial() {
   );
 }
 
-function Row({ r, v }: { r: ScanRecord; v: Verdict }) {
+function Row({ r, v, people }: { r: ScanRecord; v: Verdict; people: MemberVerdict[] }) {
   const [busy, setBusy] = useState(false);
   const p = r.result.product?.found ? r.result.product : null;
   const title = p?.product_name || (r.mode === "photo" ? t("historial.foto_etiqueta") : t("historial.texto_escrito"));
@@ -158,7 +164,7 @@ function Row({ r, v }: { r: ScanRecord; v: Verdict }) {
               <span className="block truncate text-sm text-ink-soft">{[p?.brands?.split(",")[0], fmtAgo(r.at)].filter(Boolean).join(" · ")}</span>
               <span className="mt-1.5 flex items-center gap-2">
                 <VerdictPill v={v} short />
-                <MemberVerdicts members={r.result.verdict!.members} size={22} />
+                <MemberVerdicts members={people} size={22} max={6} />
               </span>
             </span>
           </button>

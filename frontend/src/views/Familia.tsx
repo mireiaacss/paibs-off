@@ -1,3 +1,4 @@
+import { groupsOf, personKey } from "../lib/family";
 import { useState } from "react";
 import { go } from "../lib/router";
 import { MEMBER_COLORS, newMember, removeMember, saveMember, useStore, type Member, type Severity } from "../lib/store";
@@ -206,6 +207,8 @@ function MemberForm({ id }: { id: string }) {
         )}
       </Field>
 
+      <Groups value={m.groups ?? []} onChange={(groups) => set({ groups })} />
+
       <fieldset className="mt-7">
         <legend className="text-[22px] font-extrabold tracking-tight" style={{ fontFamily: "var(--font-display)" }}>{t("familia.contactos")}</legend>
         <p className="mb-3 text-sm text-ink-soft">{t("familia.contactos_texto")}</p>
@@ -255,5 +258,33 @@ function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: str
       {hint && <p className="-mt-1 mb-2 text-sm text-ink-soft">{hint}</p>}
       {children}
     </div>
+  );
+}
+
+/** Tags like «Casa» or «Clase 3ºB»: existing family groups as toggles, plus a field for a new one. */
+function Groups({ value, onChange }: { value: string[]; onChange: (g: string[]) => void }) {
+  const all = groupsOf(useStore((s) => s.members));
+  const [draft, setDraft] = useState("");
+  const options = [...all, ...value.filter((g) => !all.some((x) => personKey(x) === personKey(g)))];
+  const has = (g: string) => value.some((x) => personKey(x) === personKey(g));
+  const add = () => { const g = draft.trim(); if (g && !has(g)) onChange([...value, g]); setDraft(""); };
+  return (
+    <Field label={t("familia.grupos")} htmlFor="m-group" hint={t("familia.grupos_texto")}>
+      {options.length > 0 && (
+        <ul className="mb-2 flex flex-wrap gap-2">
+          {options.map((g) => (
+            <li key={g}><button type="button" aria-pressed={has(g)} onClick={() => onChange(has(g) ? value.filter((x) => personKey(x) !== personKey(g)) : [...value, g])}
+              aria-label={has(g) ? t("familia.quitar_grupo", { grupo: g }) : t("familia.anadir_grupo", { grupo: g })}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-3 font-semibold ${has(g) ? "border-ink bg-ink text-bg" : "border-line bg-surface"}`}>
+              {has(g) && <Icon name="check" size={16} />}{g}</button></li>
+          ))}
+        </ul>
+      )}
+      <div className="flex gap-2">
+        <input id="m-group" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }}
+          placeholder={t("familia.grupo_ejemplo")} className="min-h-12 min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface px-4 placeholder:text-ink-soft" />
+        <Btn kind="secondary" onClick={add}>{t("familia.anadir")}</Btn>
+      </div>
+    </Field>
   );
 }
