@@ -119,7 +119,7 @@ def history(code: str, current: dict, budget_s: float = 20.0) -> dict:
         return {"status": "partial", "retry_after": e.retry_after, "requests_cached": True,
                 "message_en": f"Open Food Facts limits how fast its history can be read. Try again in {e.retry_after} s; "
                               "the versions already read are saved, so the search continues where it stopped.",
-                "message_es": f"Open Food Facts limita la lectura del historial. Vuelva a intentarlo en {e.retry_after} s; "
+                "message_es": f"Open Food Facts limita la lectura del historial. Vuelve a intentarlo en {e.retry_after} s; "
                               "las versiones ya leídas se guardan y la búsqueda continuará."}
 
 

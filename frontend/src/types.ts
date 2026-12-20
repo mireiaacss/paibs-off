@@ -31,7 +31,16 @@ export interface Freshness {
   possibly_outdated: boolean; reasons: { code: string; severity: "high" | "medium" | "low"; en: string; es: string }[];
   last_modified: string | null; age_days: number | null; rev: number | null; history_available: boolean;
 }
-export interface History { status: string; message_en: string; message_es: string; requests?: number }
+export interface History {
+  status: string; message_en: string; message_es: string; requests?: number; date?: string | null;
+  allergens_added?: string[]; allergens_removed?: string[]; traces_added?: string[]; traces_removed?: string[];
+}
+export interface AesanProduct { name: string; brand: string; lot: string; barcodes: string[] }
+export interface AesanAlert {
+  id: string; url: string; date: string | null; title: string; kind: "alert" | "update" | "withdrawn";
+  allergens: string[]; products: AesanProduct[]; ref: string | null;
+}
+export interface AesanFeed { source: "live" | "snapshot"; fetched_at?: string; snapshot_of?: string; list_url: string; alerts: AesanAlert[] }
 export interface PriorItem { allergen: string; may_pct: number; tone: "info"; en: string; es: string }
 export interface CategoryPrior { category: string; name_en: string; name_es: string; n: number; items: PriorItem[]; source: string; note: string }
 export interface TraceHint { allergen: string; score: number; tone: "amber"; precision_on_test: number | null; en: string; es: string }

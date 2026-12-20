@@ -1,0 +1,441 @@
+{
+ "_doc": "Snapshot of AESAN's public allergen-alert list (buscador-alertas, type 'alergias, intolerancias u otros efectos adversos') and each alert page, fetched by backend/app/aesan.py. Served only when the live site can't be reached; the app labels it as a saved copy.",
+ "snapshot_of": "2026-12-20T16:06:47+00:00",
+ "list_url": "https://www.aesan.gob.es/alertas/buscador-alertas?type=8c7503b4-b714-4c08-9d8e-0039a2d03624",
+ "alerts": [
+  {
+   "id": "2026_89",
+   "url": "https://www.aesan.gob.es/alertas/2026_89",
+   "date": "2026-11-27",
+   "title": "Advertencia para personas con alergia a la mostaza: presencia de mostaza en noodles procedentes de Australia (Ref.ES2026/716)",
+   "kind": "alert",
+   "allergens": [
+    "Mustard"
+   ],
+   "products": [
+    {
+     "name": "Organic Soba Noodles",
+     "brand": "Hakubaku",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/716"
+  },
+  {
+   "id": "2026_84",
+   "url": "https://www.aesan.gob.es/alertas/2026_84",
+   "date": "2026-11-20",
+   "title": "Advertencia para personas con alergia a la soja y/o el cachuete e intolerancia a los sulfitos: Presencia de soja, cacahuete y/o sulfitos en helados procedentes de España (Ref.ES2026/710)",
+   "kind": "alert",
+   "allergens": [
+    "Peanuts",
+    "Soy",
+    "Sulphites"
+   ],
+   "products": [
+    {
+     "name": "Helado de chocolate",
+     "brand": "La Quindianita",
+     "lot": "todos en los que no figure la soja en la lista de ingredientes",
+     "barcodes": []
+    },
+    {
+     "name": "Helado yogur maracuyá",
+     "brand": "La Quindianita",
+     "lot": "todos en los que no figure la soja en la lista de ingredientes",
+     "barcodes": []
+    },
+    {
+     "name": "Helado yogur mora",
+     "brand": "La Quindianita",
+     "lot": "todos en los que no figure la soja en la lista de ingredientes",
+     "barcodes": []
+    },
+    {
+     "name": "Helado de maní",
+     "brand": "La Quindianita",
+     "lot": "todos en los que no figure el cacahuete en la lista de ingredientes",
+     "barcodes": []
+    },
+    {
+     "name": "Helado ron con pasas",
+     "brand": "La Quindianita",
+     "lot": "todos en los que no figuren los sulfitos en la lista de ingredientes",
+     "barcodes": []
+    },
+    {
+     "name": "Helado dulce de leche",
+     "brand": "La Quindianita",
+     "lot": "todos en los que no figuren los sulfitos en la lista de ingredientes",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/710"
+  },
+  {
+   "id": "2026_77",
+   "url": "https://www.aesan.gob.es/alertas/2026_77",
+   "date": "2026-10-28",
+   "title": "Advertencia para personas con alergia al huevo: Presencia de huevo no declarado en preparación de surimi con gambas procedente de España. (Ref. ES2026/655)",
+   "kind": "alert",
+   "allergens": [
+    "Crustaceans",
+    "Eggs"
+   ],
+   "products": [
+    {
+     "name": "MeloDIA marinera con gambas al ajillo",
+     "brand": "DIA Mari Marinera",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/655"
+  },
+  {
+   "id": "2026_69",
+   "url": "https://www.aesan.gob.es/alertas/2026_69",
+   "date": "2026-10-05",
+   "title": "Advertencia por presencia de gluten: presencia de gluten en tostadas de trigo sarraceno procedentes de España (Ref ES2026/597)",
+   "kind": "alert",
+   "allergens": [
+    "Gluten"
+   ],
+   "products": [
+    {
+     "name": "Tostadas crujientes sarraceno",
+     "brand": "Santiveri",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/597"
+  },
+  {
+   "id": "2026_65_rev",
+   "url": "https://www.aesan.gob.es/alertas/2026_65_rev",
+   "date": "2026-09-11",
+   "title": "Ampliación de información sobre la alerta por presencia de gluten no declarado en salsas etiquetadas \"sin gluten\" procedentes de España (Ref. ES2026/517)",
+   "kind": "update",
+   "allergens": [
+    "Gluten"
+   ],
+   "products": [
+    {
+     "name": "Salsa chimichurri",
+     "brand": "",
+     "lot": "",
+     "barcodes": [
+      "8437023947920"
+     ]
+    },
+    {
+     "name": "Salsa barbacoa (BBQ)",
+     "brand": "",
+     "lot": "",
+     "barcodes": [
+      "8437023947357"
+     ]
+    },
+    {
+     "name": "Salsa barbacoa (BBQ)",
+     "brand": "",
+     "lot": "",
+     "barcodes": [
+      "8437023947814"
+     ]
+    },
+    {
+     "name": "Salsa chimichurri",
+     "brand": "",
+     "lot": "",
+     "barcodes": [
+      "8437023947906"
+     ]
+    },
+    {
+     "name": "Salsa barbacoa (BBQ)",
+     "brand": "",
+     "lot": "",
+     "barcodes": [
+      "8437023947029"
+     ]
+    }
+   ],
+   "ref": "ES2026/517"
+  },
+  {
+   "id": "2026_65",
+   "url": "https://www.aesan.gob.es/alertas/2026_65",
+   "date": "2026-08-26",
+   "title": "Advertencia por presencia de gluten: gluten no declarado en salsas etiquetadas \"sin gluten\" procedentes de España. (Ref. ES2026/517 )",
+   "kind": "alert",
+   "allergens": [
+    "Gluten"
+   ],
+   "products": [
+    {
+     "name": "Salsa barbacoa (BBQ)",
+     "brand": "",
+     "lot": "",
+     "barcodes": [
+      "8437023947814"
+     ]
+    },
+    {
+     "name": "Salsa chimichurri",
+     "brand": "",
+     "lot": "",
+     "barcodes": [
+      "8437023947906"
+     ]
+    },
+    {
+     "name": "Salsa barbacoa (BBQ)",
+     "brand": "",
+     "lot": "",
+     "barcodes": [
+      "8437023947029"
+     ]
+    }
+   ],
+   "ref": "ES2026/517"
+  },
+  {
+   "id": "2026_63",
+   "url": "https://www.aesan.gob.es/alertas/2026_63",
+   "date": "2026-08-17",
+   "title": "Advertencia para personas con a alergia a la mostaza: Presencia de mostaza no declarada en pasta alimenticia “cabello de ángel” procedente de Marruecos (Ref.ES2026/478)",
+   "kind": "alert",
+   "allergens": [
+    "Mustard"
+   ],
+   "products": [
+    {
+     "name": "Cabello de ángel (cheveux d'ange)",
+     "brand": "TRIA",
+     "lot": "L10/2025SHN",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/478"
+  },
+  {
+   "id": "2026_62",
+   "url": "https://www.aesan.gob.es/alertas/2026_62",
+   "date": "2026-08-10",
+   "title": "Advertencia para personas con alergia o intolerancia a los componentes de la leche: etiquetado incorrecto de alérgeno (leche) en fideos de estilo oriental (Ref ES2026/485)",
+   "kind": "alert",
+   "allergens": [
+    "Milk"
+   ],
+   "products": [
+    {
+     "name": "Kit Ramen Curry (Japanese Style)",
+     "brand": "Kania",
+     "lot": "todos los lotes del producto en los que no figure el alérgeno leche en el etiquetado",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/485"
+  },
+  {
+   "id": "2026_59",
+   "url": "https://www.aesan.gob.es/alertas/2026_59",
+   "date": "2026-08-05",
+   "title": "Advertencia para personas con alergia o intolerancia a los componentes de la leche: Presencia de leche no declarada en el etiquetado de salchichón cular extra procedente de España (Ref: ES2026/481)",
+   "kind": "alert",
+   "allergens": [
+    "Milk"
+   ],
+   "products": [
+    {
+     "name": "Salchichón cular extra",
+     "brand": "Espuña",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/481"
+  },
+  {
+   "id": "2026_54",
+   "url": "https://www.aesan.gob.es/alertas/2026_54",
+   "date": "2026-07-10",
+   "title": "Advertencia por presencia de gluten: presencia de gluten en harina de garbanzo procedente de España. (Ref. ES2026/431)",
+   "kind": "alert",
+   "allergens": [
+    "Gluten"
+   ],
+   "products": [
+    {
+     "name": "Harina de garbanzo",
+     "brand": "Harinas de Mallorca",
+     "lot": "L7261205, con fecha de consumo preferente 31/01/2027 y lote 05270401, con fecha de consumo preferente 30/04/2027",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/431"
+  },
+  {
+   "id": "2026_49_Ampliacion_1",
+   "url": "https://www.aesan.gob.es/alertas/2026_49_Ampliacion_1",
+   "date": "2026-06-26",
+   "title": "Ampliación de información en la advertencia para personas con alergia o intolerancia a los componentes de la leche: Presencia de leche en crema de cacao con avellana ecológica procedente de Italia (Ref. ES2026/358)",
+   "kind": "update",
+   "allergens": [
+    "Milk",
+    "Nuts"
+   ],
+   "products": [
+    {
+     "name": "Bio crema de cacao con avellana",
+     "brand": "Sol natural",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/358"
+  },
+  {
+   "id": "2026_52",
+   "url": "https://www.aesan.gob.es/alertas/2026_52",
+   "date": "2026-06-23",
+   "title": "Advertencia para personas con intolerancia a la lactosa: Lactosa no declarada en etiquetado de producto cárnico procedente de España (Ref ES2026/382)",
+   "kind": "alert",
+   "allergens": [
+    "Milk"
+   ],
+   "products": [
+    {
+     "name": "Cabezada de lomo",
+     "brand": "Jamones Alfredo Monfort",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/382"
+  },
+  {
+   "id": "2026_49",
+   "url": "https://www.aesan.gob.es/alertas/2026_49",
+   "date": "2026-06-17",
+   "title": "Advertencia para personas con alergia o intolerancia a los componentes de la leche: Presencia de leche en crema de cacao con avellana ecológica procedente de Italia (Ref. ES2026/358)",
+   "kind": "alert",
+   "allergens": [
+    "Milk",
+    "Nuts"
+   ],
+   "products": [
+    {
+     "name": "Bio crema de cacao con avellana",
+     "brand": "Sol natural",
+     "lot": "L3165",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/358"
+  },
+  {
+   "id": "2026_46_Ampliacion",
+   "url": "https://www.aesan.gob.es/alertas/2026_46_Ampliacion",
+   "date": "2026-06-05",
+   "title": "Ampliación de información sobre la alerta por presencia de almendra y huevo no declarados en postre procedente de España (Ref ES2026/327)",
+   "kind": "update",
+   "allergens": [
+    "Eggs",
+    "Nuts"
+   ],
+   "products": [
+    {
+     "name": "Delicias de Galleta María",
+     "brand": "La Lechera",
+     "lot": "",
+     "barcodes": [
+      "8435257023144"
+     ]
+    }
+   ],
+   "ref": "ES2026/327"
+  },
+  {
+   "id": "2026_46",
+   "url": "https://www.aesan.gob.es/alertas/2026_46",
+   "date": "2026-06-05",
+   "title": "Advertencia para personas con alergia a las almendras: presencia de almendras en relleno de praliné de avellana procedente de Países Bajos (Ref. ES2026/332)",
+   "kind": "alert",
+   "allergens": [
+    "Nuts"
+   ],
+   "products": [
+    {
+     "name": "Hazelnut praliné, relleno de praliné de avellana",
+     "brand": "Fun Cakes",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/332"
+  },
+  {
+   "id": "2026_Ampliacion_45_2",
+   "url": "https://www.aesan.gob.es/alertas/2026_Ampliacion_45_2",
+   "date": "2026-06-04",
+   "title": "Ampliación de información sobre la alerta por presencia de almendra no declarada en postre procedente de España (Ref. ES2026/327)",
+   "kind": "update",
+   "allergens": [
+    "Nuts"
+   ],
+   "products": [
+    {
+     "name": "Delicias de Galleta María",
+     "brand": "La Lechera",
+     "lot": "",
+     "barcodes": [
+      "8435257023144"
+     ]
+    }
+   ],
+   "ref": "ES2026/327"
+  },
+  {
+   "id": "2026_Ampliacion_45",
+   "url": "https://www.aesan.gob.es/alertas/2026_Ampliacion_45",
+   "date": "2026-06-03",
+   "title": "Ampliación de información sobre la alerta por presencia de almendra no declarada en postre procedente de España (Ref. ES2026/327)",
+   "kind": "update",
+   "allergens": [
+    "Nuts"
+   ],
+   "products": [
+    {
+     "name": "Delicias de galleta María",
+     "brand": "La Lechera",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/327"
+  },
+  {
+   "id": "2026_45",
+   "url": "https://www.aesan.gob.es/alertas/2026_45",
+   "date": "2026-06-02",
+   "title": "Advertencia para personas con alergia a las almendras: presencia de almendras no declaradas en postre procedente de España (Ref. ES2026/327)",
+   "kind": "alert",
+   "allergens": [
+    "Nuts"
+   ],
+   "products": [
+    {
+     "name": "Delicias de galleta María",
+     "brand": "La Lechera",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/327"
+  }
+ ]
+}

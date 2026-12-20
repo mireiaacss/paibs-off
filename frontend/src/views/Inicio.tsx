@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { go } from "../lib/router";
 import { useStore, type ScanRecord, type State } from "../lib/store";
-import { useAlerts, type AppAlert } from "../lib/alerts";
+import { useAlerts } from "../lib/alerts";
+import { AlertItem } from "../components/AlertItem";
 import { allergenLower } from "../lib/verdict";
 import { fmtAgo, t, tn } from "../i18n";
 import { AllergenIcon, Icon, Logo, type IconName } from "../components/Icons";
@@ -31,7 +32,7 @@ export function Inicio() {
   const { alerts } = useAlerts();
   const ins = useMemo(() => weekInsight(s), [s]);
   const recent = s.history.slice(0, 5);
-  const visibleAlerts = alerts.filter((a) => !s.dismissedAlerts.includes(a.id));
+  const visibleAlerts = alerts;
   return (
     <div className="-mx-4">
       <header className="rounded-b-[34px] bg-chrome px-5 pb-6 pt-5 text-white">
@@ -83,7 +84,12 @@ export function Inicio() {
       </header>
 
       <div className="px-4">
-        {visibleAlerts.slice(0, 2).map((a) => <AlertCard key={a.id} a={a} />)}
+        {visibleAlerts.length > 0 && (
+          <ul className="mt-5 space-y-3">
+            {visibleAlerts.slice(0, 2).map((a) => <AlertItem key={a.id} a={a} />)}
+          </ul>
+        )}
+        {visibleAlerts.length > 2 && <div className="mt-2 text-right"><LinkButton onClick={() => go("alertas")}>{t("alertas.ver_todas", { n: visibleAlerts.length })}</LinkButton></div>}
 
         <SectionTitle>{t("inicio.atajos")}</SectionTitle>
         <div className="grid grid-cols-3 gap-2.5">
@@ -157,19 +163,5 @@ export function ScanRow({ r, onClick, right }: { r: ScanRecord; onClick?: () => 
         {right ?? <VerdictPill v={v.overall} short />}
       </button>
     </li>
-  );
-}
-
-export function AlertCard({ a }: { a: AppAlert }) {
-  return (
-    <button onClick={() => go(a.recordId ? `resultado/${a.recordId}` : "alertas")}
-      className="press mt-5 flex w-full items-start gap-3 rounded-[20px] border-[2.5px] border-tinta bg-azafran p-3.5 text-left text-tinta shadow-[4px_4px_0_#24122B]">
-      <Icon name={a.kind === "aesan" ? "alert" : "refresh"} size={26} className="mt-0.5 shrink-0" />
-      <span>
-        <span className="block font-display text-[17px] font-extrabold tracking-tight">{a.title}</span>
-        <span className="block text-[15px] leading-snug">{a.body}</span>
-        {a.snapshot && <span className="mt-1 block text-xs font-semibold">{t("alertas.es_copia")}</span>}
-      </span>
-    </button>
   );
 }

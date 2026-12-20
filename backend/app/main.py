@@ -22,7 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import Field, ValidationError
 
-from . import additives, db, freshness, llm, ocr, off_client, photo_quality, pipeline, priors, settings
+from . import additives, aesan, db, freshness, llm, ocr, off_client, photo_quality, pipeline, priors, settings
 from .embeddings import get_dense_embedder
 from .ontology import get_ontology
 from .schemas import Profile, ProfileIn, TextScanRequest
@@ -173,6 +173,13 @@ def demo():
 def category_priors():
     """The whole n>=30 prior table (234 kB), cached by the PWA so hints work offline."""
     return priors.load()
+
+
+@app.get("/api/alerts/aesan")
+def aesan_alerts():
+    """AESAN allergen alerts: live (cached 6 h) or the committed snapshot, with `source` saying which.
+    Matching against the user's scans is done on the device; the server never sees the history."""
+    return aesan.get()
 
 
 @app.get("/api/additives/{code}")

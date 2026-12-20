@@ -138,7 +138,11 @@ def test_offline_barcode_falls_back_to_local_index(client):
 
 def test_demo_data_is_real_pipeline_output(client):
     d = client.get("/api/demo").json()
-    assert {p["name"] for p in d["profiles"]} == {"Lucía", "Mateo"} and len(d["history"]) == 20
+    assert {p["name"] for p in d["profiles"]} == {"Lucía", "Mateo"} and len(d["history"]) >= 20
+    # real cases pinned for the alerts: an AESAN-alerted product and an OFF edit-history change
+    ids = {s["id"] for s in d["history"]}
+    assert "demo-8435257023144" in ids
+    assert any(s.get("off_history", {}).get("status") == "changed" for s in d["history"] + d["extra_products"])
     for s in d["history"]:
         assert s["result"]["safety_banner"] and s["result"]["verdict"]["overall"] in {
             "CONTAINS", "MAY_CONTAIN", "UNCERTAIN", "NO_DETECTED_TRIGGERS"}

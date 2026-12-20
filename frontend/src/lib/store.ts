@@ -3,7 +3,7 @@
  * localStorage so the PWA works offline. Profiles are sent with each scan (profiles_json).
  */
 import { useSyncExternalStore } from "react";
-import type { ScanResult } from "../types";
+import type { History, ScanResult } from "../types";
 
 export type Severity = "intolerance" | "allergy" | "anaphylaxis";
 export interface Contact { name: string; phone: string }
@@ -14,6 +14,8 @@ export interface Member {
 }
 export interface ScanRecord {
   id: string; at: number; result: ScanResult; memberIds: string[]; mode: "barcode" | "photo" | "text";
+  /** Open Food Facts edit-history check for this product, when the user (or the demo) ran it. */
+  offHistory?: History;
 }
 export interface BasketItem { recordId: string; addedAt: number }
 export interface Settings {
@@ -106,6 +108,9 @@ export function addScan(result: ScanResult, mode: ScanRecord["mode"], memberIds:
   const rec: ScanRecord = { id: uid(), at: Date.now(), result: trimResult(result), memberIds, mode };
   setState((s) => ({ ...s, history: [rec, ...s.history].slice(0, HISTORY_CAP) }));
   return rec;
+}
+export function setOffHistory(id: string, h: History) {
+  setState((s) => ({ ...s, history: s.history.map((r) => (r.id === id ? { ...r, offHistory: h } : r)) }));
 }
 export const findScan = (id: string) => state.history.find((h) => h.id === id);
 export function removeScan(id: string) {

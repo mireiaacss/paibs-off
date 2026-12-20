@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { go, back } from "../lib/router";
-import { addToBasket, togglePantry, useStore, type ScanRecord } from "../lib/store";
+import { addToBasket, setOffHistory, togglePantry, useStore, type ScanRecord } from "../lib/store";
 import { photos, runScan } from "../lib/scan";
 import { canSpeak, speak, stopSpeaking, verdictFeedback } from "../lib/feedback";
 import { TONE, allergenLower, allergenName, headline, speech, verdictLabel } from "../lib/verdict";
@@ -12,6 +12,8 @@ import { AllergenChip, Avatar, Btn, Empty, errorText, NovaBadge, NutriScore, Pro
 import { ArtHistory } from "../components/Art";
 import { SafetyBar } from "../App";
 import { api } from "../lib/api";
+import { useAlerts } from "../lib/alerts";
+import { AlertItem } from "../components/AlertItem";
 
 export function Resultado({ id, reveal }: { id?: string; reveal: boolean }) {
   useLang();
@@ -112,10 +114,12 @@ function Detail({ rec }: { rec: ScanRecord }) {
     report.findings.flatMap((f) => f.evidence).find((e) => e.allergen === tr.allergen && e.span === tr.span)?.explain;
   const flagged = v.members.flatMap((m) => m.uncertain.map((u) => ({ ...u, member: m })));
   const photo = photos.get(rec.id);
+  const recAlerts = useAlerts().alerts.filter((a) => a.recordId === rec.id);
   const memberColor = (id: string) => v.members.find((m) => m.profile_id === id)?.color ?? "#24122B";
 
   return (
     <div className="space-y-7">
+      {recAlerts.length > 0 && <ul className="space-y-3">{recAlerts.map((a) => <AlertItem key={a.id} a={a} />)}</ul>}
       {p ? (
         <div>
           <div className="flex gap-3">
@@ -244,12 +248,16 @@ function Fold({ title, count, children }: { title: string; count?: number; child
 function Freshness({ rec }: { rec: ScanRecord }) {
   const f = rec.result.freshness;
   const p = rec.result.product!;
-  const [hist, setHist] = useState<{ busy: boolean; text?: string }>({ busy: false });
+  const [hist, setHist] = useState<{ busy: boolean; text?: string }>({ busy: false, text: rec.offHistory?.message_es });
   if (!f) return null;
   const shown = f.reasons.filter((x) => x.severity !== "low");
   const load = async () => {
     setHist({ busy: true });
-    try { const h = await api.history(p.barcode); setHist({ busy: false, text: h.message_es }); }
+    try {
+      const h = await api.history(p.barcode);
+      setHist({ busy: false, text: h.message_es });
+      if (h.status === "changed") setOffHistory(rec.id, h);
+    }
     catch (e) { setHist({ busy: false, text: errorText(e) }); }
   };
   return (

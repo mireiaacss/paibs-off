@@ -39,6 +39,11 @@ PROFILES = [
      "contacts": [{"name": "Papá (Jorge)", "phone": "600 000 001"}],
      "caregiver_notes": ""},
 ]
+# Real products pinned into the demo because a feature needs a real case (checked on the build date):
+#  - Delicias de Galleta María (La Lechera): AESAN alert ES2026 for undeclared almonds (Lucía: tree nuts).
+PINNED = [{"code": "8435257023144", "minutes_ago": 6 * 1440 + 200, "pantry": True}]
+#  - Nutella: Open Food Facts edit history shows egg added to the allergen tags (Mateo: eggs).
+HISTORY_CHECK = ["80177173"]
 DROP = ("label_report", "off_report", "ocr", "quality", "label_text")
 
 
@@ -75,12 +80,40 @@ def main() -> int:
     pantry = [s["id"] for s in history if s["result"]["verdict"]["overall"] == "NO_DETECTED_TRIGGERS"][:6] + \
              [s["id"] for s in history if s["result"]["verdict"]["overall"] != "NO_DETECTED_TRIGGERS"][:3]
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"_doc": __doc__.strip().splitlines()[0], "built_at": time.strftime("%Y-%m-%d"),
-                               "profiles": PROFILES, "history": history, "extra_products": extra,
-                               "basket": basket_ids, "pantry": pantry}, ensure_ascii=False) + "\n")
+    data = {"_doc": __doc__.strip().splitlines()[0], "built_at": time.strftime("%Y-%m-%d"),
+            "profiles": PROFILES, "history": history, "extra_products": extra, "basket": basket_ids, "pantry": pantry}
+    pin(data)
     print(f"{len(history)} history, {len(extra)} basket-only -> {OUT} ({OUT.stat().st_size / 1e3:.0f} kB)")
     return 0
 
 
+def pin(data: dict) -> None:
+    """Add PINNED scans and OFF edit-history results (HISTORY_CHECK) to the demo, then write it."""
+    from backend.app import freshness, off_client, pipeline
+    have = {s["id"] for s in data["history"]}
+    for p in PINNED:
+        sid = f"demo-{p['code']}"
+        if sid in have:
+            continue
+        r = pipeline.scan(profiles=PROFILES, barcode=p["code"], use_live_off=True, live_alternatives=False)
+        assert r.get("status") == "ok" and r["product"]["found"], p
+        data["history"].append({"id": sid, "minutes_ago": p["minutes_ago"], "result": trim(r)})
+        if p.get("pantry"):
+            data["pantry"].append(sid)
+        print("pinned", p["code"], r["product"]["product_name"], r["verdict"]["overall"])
+    for s in data["history"] + data["extra_products"]:
+        code = s["result"]["product"]["barcode"]
+        if code in HISTORY_CHECK and not s.get("off_history"):
+            h = freshness.history(code, off_client.get_product(code), budget_s=180)
+            if h.get("status") == "changed":
+                s["off_history"] = h
+            print("history", code, h.get("status"), h.get("message_es"))
+    data["history"].sort(key=lambda s: s["minutes_ago"])
+    OUT.write_text(json.dumps(data, ensure_ascii=False) + "\n")
+
+
 if __name__ == "__main__":
+    if "--pin" in sys.argv:   # add pinned cases to the existing demo without rebuilding it
+        pin(json.loads(OUT.read_text()))
+        raise SystemExit(0)
     sys.exit(main())
