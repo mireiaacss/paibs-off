@@ -27,6 +27,19 @@ CREATE TABLE IF NOT EXISTS off_cache (
     fetched_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+-- Every distinct version of a product we have looked up (A5: spot changed records)
+CREATE TABLE IF NOT EXISTS product_snapshots (
+    barcode TEXT NOT NULL,
+    fetched_at TEXT NOT NULL,
+    rev INTEGER,
+    last_modified_t INTEGER,
+    allergens_tags TEXT NOT NULL,
+    traces_tags TEXT NOT NULL,
+    ingredients_text TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_snap ON product_snapshots(barcode, fetched_at);
+-- Cache of Open Food Facts historical revisions (they never change once written)
+CREATE TABLE IF NOT EXISTS off_revisions (barcode TEXT, rev INTEGER, payload TEXT, PRIMARY KEY (barcode, rev));
 """
 
 
@@ -136,3 +149,33 @@ def cached_product(barcode: str) -> dict | None:
     with connect() as con:
         r = con.execute("SELECT payload FROM off_cache WHERE barcode=?", (barcode,)).fetchone()
         return json.loads(r["payload"]) if r else None
+
+
+def latest_snapshot(barcode: str) -> dict | None:
+    with connect() as con:
+        r = con.execute("SELECT * FROM product_snapshots WHERE barcode=? ORDER BY fetched_at DESC, rowid DESC LIMIT 1",
+                        (barcode,)).fetchone()
+    if not r:
+        return None
+    d = dict(r)
+    d["allergens_tags"], d["traces_tags"] = json.loads(d["allergens_tags"]), json.loads(d["traces_tags"])
+    return d
+
+
+def add_snapshot(barcode: str, prod: dict, fetched_at: str | None = None) -> None:
+    with connect() as con:
+        con.execute("INSERT INTO product_snapshots VALUES (?,?,?,?,?,?,?)",
+                    (barcode, fetched_at or _now(), prod.get("rev"), prod.get("last_modified_t"),
+                     json.dumps(sorted(prod.get("allergens_tags") or [])), json.dumps(sorted(prod.get("traces_tags") or [])),
+                     prod.get("ingredients_text") or ""))
+
+
+def cached_revision(barcode: str, rev: int) -> dict | None:
+    with connect() as con:
+        r = con.execute("SELECT payload FROM off_revisions WHERE barcode=? AND rev=?", (barcode, rev)).fetchone()
+    return json.loads(r["payload"]) if r else None
+
+
+def cache_revision(barcode: str, rev: int, payload: dict) -> None:
+    with connect() as con:
+        con.execute("INSERT OR REPLACE INTO off_revisions VALUES (?,?,?)", (barcode, rev, json.dumps(payload)))

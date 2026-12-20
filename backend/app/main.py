@@ -21,7 +21,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 
-from . import additives, db, llm, ocr, off_client, photo_quality, pipeline, settings
+from . import additives, db, freshness, llm, ocr, off_client, photo_quality, pipeline, settings
 from .embeddings import get_dense_embedder
 from .ontology import get_ontology
 from .schemas import Profile, ProfileIn, TextScanRequest
@@ -105,6 +105,17 @@ def sync_profiles(payload: dict):
 @app.get("/api/barcode/{code}")
 def barcode(code: str, live: bool = True):
     return off_client.get_product(code, use_live=live)
+
+
+@app.get("/api/barcode/{code}/history")
+def barcode_history(code: str):
+    """On demand: when did Open Food Facts last change this product's allergen tags?"""
+    if settings.OFFLINE:
+        raise HTTPException(503, "The edit history needs a connection to Open Food Facts.")
+    p = off_client.get_product(code)
+    if not p.get("found"):
+        raise HTTPException(404, "Product not found")
+    return freshness.history(p["barcode"], p)
 
 
 @app.post("/api/photo/quality")

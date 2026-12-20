@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import time
 
-from . import additives, alternatives, explanations, grounding, off_client, ocr, photo_quality, settings
+from . import additives, alternatives, explanations, freshness, grounding, off_client, ocr, photo_quality, settings
 from .crosscheck import crosscheck
 from .matcher import match
 from .nova import estimate_nova
@@ -45,6 +45,7 @@ def scan(*, profiles: list[dict], barcode: str | None = None, image_bytes: bytes
         t = time.perf_counter()
         product = off_client.get_product(barcode, use_live=use_live_off)
         timings["off_lookup_ms"] = round((time.perf_counter() - t) * 1000)
+    snapshot_change = freshness.snapshot_check(product) if product else None
 
     label_text = ""
     if text and text.strip():
@@ -111,7 +112,7 @@ def scan(*, profiles: list[dict], barcode: str | None = None, image_bytes: bytes
 
     return {
         "status": "ok", "input_mode": input_mode, "product": product, "quality": quality, "ocr": ocr_out,
-        "highlights": highlights,
+        "highlights": highlights, "freshness": freshness.assess(product, cross, snapshot_change),
         "ingredient_text": primary_text, "label_text": label_text, "off_text": off_text,
         "report": explanations.annotate(final.model_dump()),
         "label_report": label_dump,
