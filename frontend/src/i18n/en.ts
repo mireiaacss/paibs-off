@@ -450,4 +450,6 @@ export const en: Record<Key, string> = {
   "receta.desconocido": "We don't recognise this dish: check what's in it.",
   "receta.desconocido_corto": "Dish not recognised",
   "receta.receta_tipica_texto": "Typical recipe for «{plato}»: {receta}.",
+  "familia.duplicado": "There is already someone called {nombre}. Open them to change their allergens, or use another name.",
+  "familia.abrir_existente": "Open {nombre}",
 };

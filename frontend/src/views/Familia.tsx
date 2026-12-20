@@ -35,7 +35,7 @@ function FamilyList() {
             <div className="flex items-center gap-3 p-4 text-white" style={{ background: m.color }}>
               <Avatar m={m} size={52} inverse />
               <div className="min-w-0 flex-1">
-                <p className="font-display text-[26px] font-extrabold leading-none tracking-tight">{m.name}</p>
+                <h2 className="font-display text-[26px] font-extrabold leading-none tracking-tight">{m.name}</h2>
                 <p className="mt-1 text-[15px] text-white/90">{m.age ? t("familia.edad", { n: m.age }) : t(`familia.rol_${m.role}` as Key)}</p>
               </div>
               <button onClick={() => go(`familia/${m.id}`)} className="flex min-h-11 items-center gap-1.5 rounded-full bg-black/20 px-4 font-semibold">
@@ -77,11 +77,13 @@ function FamilyList() {
 }
 
 function MemberForm({ id }: { id: string }) {
-  const existing = useStore((s) => s.members.find((m) => m.id === id));
+  const members = useStore((s) => s.members);
+  const existing = members.find((m) => m.id === id);
   const [m, setM] = useState<Member>(() => existing ?? newMember());
   const [custom, setCustom] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [dup, setDup] = useState<string | null>(null);
   const set = (p: Partial<Member>) => setM((x) => ({ ...x, ...p }));
 
   const toggleAllergen = (a: string) => {
@@ -97,7 +99,8 @@ function MemberForm({ id }: { id: string }) {
   };
   const save = () => {
     if (!m.name.trim()) { setError(t("familia.falta_nombre")); return; }
-    saveMember({ ...m, name: m.name.trim(), contacts: m.contacts.filter((c) => c.name.trim() || c.phone.trim()) });
+    const r = saveMember({ ...m, name: m.name.trim(), contacts: m.contacts.filter((c) => c.name.trim() || c.phone.trim()) });
+    if (!r.ok) { setDup(r.duplicate.id); setError(t("familia.duplicado", { nombre: r.duplicate.name })); return; }
     toast(t("familia.guardado", { nombre: m.name.trim() }));
     go("familia", { replace: true });
   };
@@ -116,6 +119,7 @@ function MemberForm({ id }: { id: string }) {
         <input id="m-name" value={m.name} onChange={(e) => { set({ name: e.target.value }); setError(null); }} autoComplete="off"
           className="min-h-12 w-full rounded-2xl border-2 border-line bg-surface px-4 text-lg" aria-invalid={!!error} />
         {error && <p role="alert" className="mt-1 font-semibold text-tomate">{error}</p>}
+        {dup && <button onClick={() => { setDup(null); setError(null); go(`familia/${dup}`, { replace: true }); }} className="mt-1 min-h-11 font-semibold underline decoration-2 underline-offset-4">{t("familia.abrir_existente", { nombre: members.find((x) => x.id === dup)?.name ?? "" })}</button>}
       </Field>
 
       <div className="mt-5 grid grid-cols-2 gap-3">

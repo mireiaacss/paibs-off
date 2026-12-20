@@ -603,6 +603,8 @@ export const es = {
   "receta.desconocido": "No reconocemos este plato: revisa sus ingredientes.",
   "receta.desconocido_corto": "No reconocemos este plato",
   "receta.receta_tipica_texto": "Receta típica de «{plato}»: {receta}.",
+  "familia.duplicado": "Ya hay una persona llamada {nombre}. Ábrela para cambiar sus alérgenos o usa otro nombre.",
+  "familia.abrir_existente": "Abrir a {nombre}",
 } as const;
 
 export type Key = keyof typeof es;

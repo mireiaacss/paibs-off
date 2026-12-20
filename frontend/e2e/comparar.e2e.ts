@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { addPerson, go, openDemo, serverVerdicts, shot, watchErrors } from "./helpers";
 
 const SHORT: Record<string, RegExp> = {
-  CONTAINS: /Contiene/, MAY_CONTAIN: /Puede contener/, UNCERTAIN: /Revisa/, NO_DETECTED_TRIGGERS: /No vemos/,
+  CONTAINS: /^Contiene$/, MAY_CONTAIN: /^Puede contener$/, UNCERTAIN: /^Revisar$/, NO_DETECTED_TRIGGERS: /^Sin detectar$/,
 };
 
 test("bug 4: 2 products × 3 people, every cell has the right verdict (incl. a person added after scanning)", async ({ page, request }) => {
@@ -28,7 +28,9 @@ test("bug 4: 2 products × 3 people, every cell has the right verdict (incl. a p
       await expect(cell).toHaveText(SHORT[truth.find((t) => t.profile_id === p.id)!.verdict]);
     }
   }
-  await shot(page, "bug4-comparar", true);
+  await expect(page.getByText("Perfil de Pablo guardado")).toHaveCount(0, { timeout: 10_000 });
+  await page.getByTestId(`cmp-${people[2].id}-0`).scrollIntoViewIfNeeded();
+  await shot(page, "bug4-comparar");
   expect(errors).toEqual([]);
 });
 

@@ -4,6 +4,7 @@
  */
 import { useSyncExternalStore } from "react";
 import type { History, ScanResult } from "../types";
+import { dedupeMembers, personKey } from "./family";
 
 export type Severity = "intolerance" | "allergy" | "anaphylaxis";
 export interface Contact { name: string; phone: string }
@@ -43,20 +44,35 @@ function load(): State {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const s = JSON.parse(raw) as State;
-      if (s.v === 2) return { ...initial, ...s, settings: { ...initial.settings, ...s.settings } };
+      if (s.v === 2) return clean({ ...initial, ...s, settings: { ...initial.settings, ...s.settings } });
     }
   } catch { /* corrupted storage: start fresh */ }
   return initial;
 }
 
+/** Repairs saved state: people saved twice under the same name are merged (keeping every allergen). */
+function clean(s: State): State {
+  const { members, merged } = dedupeMembers(s.members ?? []);
+  if (!Object.keys(merged).length) return s;
+  const map = (id: string) => merged[id] ?? id;
+  return { ...s, members, activeIds: [...new Set(s.activeIds.map(map))],
+           history: s.history.map((h) => ({ ...h, memberIds: [...new Set(h.memberIds.map(map))] })) };
+}
+
 let state: State = load();
 const subs = new Set<() => void>();
+let repaired = false;
 function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch {   // quota: drop the oldest scans and try once more
     state = { ...state, history: state.history.slice(0, Math.floor(state.history.length / 2)) };
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* give up silently; state stays in memory */ }
   }
+}
+// write back any repair made while loading (merged duplicates), once
+if (typeof localStorage !== "undefined" && !repaired) {
+  repaired = true;
+  try { const raw = localStorage.getItem(KEY); if (raw && JSON.parse(raw).members?.length !== state.members.length) persist(); } catch { /* ignore */ }
 }
 export function setState(fn: (s: State) => State) {
   state = fn(state);
@@ -78,12 +94,21 @@ export function newMember(partial: Partial<Member> = {}): Member {
            color: MEMBER_COLORS.find((c) => !used.has(c)) ?? MEMBER_COLORS[0], age: null, severity: {},
            contacts: [], caregiver_notes: "", ...partial };
 }
-export function saveMember(m: Member) {
+/** Another person with the same name (accents and case ignored), or null. */
+export function duplicateOf(m: Pick<Member, "id" | "name">): Member | null {
+  const k = personKey(m.name);
+  return (k && state.members.find((x) => x.id !== m.id && personKey(x.name) === k)) || null;
+}
+/** Saves a person. Refuses a second person with the same name: returns the existing one instead. */
+export function saveMember(m: Member): { ok: true } | { ok: false; duplicate: Member } {
+  const dup = duplicateOf(m);
+  if (dup) return { ok: false, duplicate: dup };
   setState((s) => {
     const exists = s.members.some((x) => x.id === m.id);
     return { ...s, members: exists ? s.members.map((x) => (x.id === m.id ? m : x)) : [...s.members, m],
              activeIds: exists ? s.activeIds : [...s.activeIds, m.id] };
   });
+  return { ok: true };
 }
 export function removeMember(id: string) {
   setState((s) => ({ ...s, members: s.members.filter((m) => m.id !== id), activeIds: s.activeIds.filter((x) => x !== id) }));

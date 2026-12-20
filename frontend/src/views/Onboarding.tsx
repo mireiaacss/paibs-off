@@ -22,6 +22,7 @@ export default function Onboarding() {
   const [allergens, setAllergens] = useState<string[]>([]);
   const [severe, setSevere] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
 
   const finish = (to = "inicio") => { setSettings({ onboarded: true, userName: name.trim() }); go(to, { replace: true }); };
   const demo = async () => {
@@ -32,7 +33,8 @@ export default function Onboarding() {
     if (who.trim()) {
       const severity: Record<string, Severity> = {};
       for (const a of allergens) severity[a] = severe.includes(a) ? "anaphylaxis" : "allergy";
-      saveMember(newMember({ name: who.trim(), role, allergens, severity }));
+      const r = saveMember(newMember({ name: who.trim(), role, allergens, severity }));
+      if (!r.ok) { setErr(t("familia.duplicado", { nombre: r.duplicate.name })); return; }
     }
     setStep(3);
   };
@@ -92,8 +94,9 @@ export default function Onboarding() {
             <h1 className="display text-[40px] leading-[0.95]">{t("onb.persona_titulo")}</h1>
             <p className="mt-2 text-white/80">{t("onb.persona_texto")}</p>
             <label htmlFor="onb-quien" className="mt-5 block font-semibold">{t("onb.persona_nombre")}</label>
-            <input id="onb-quien" value={who} onChange={(e) => setWho(e.target.value)}
-              className="mt-2 min-h-12 w-full rounded-2xl border-2 border-white/30 bg-white/10 px-4 text-lg text-white" />
+            <input id="onb-quien" value={who} onChange={(e) => { setWho(e.target.value); setErr(null); }}
+              className="mt-2 min-h-12 w-full rounded-2xl border-2 border-white/30 bg-white/10 px-4 text-lg text-white" aria-invalid={!!err} />
+            {err && <p role="alert" className="mt-2 rounded-xl bg-tomate px-3 py-2 font-semibold">{err}</p>}
             <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label={t("onb.persona_titulo")}>
               {(["child", "adult"] as const).map((r) => (
                 <button key={r} aria-pressed={role === r} onClick={() => setRole(r)}

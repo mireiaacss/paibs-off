@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { go } from "../lib/router";
 import { useStore, type ScanRecord } from "../lib/store";
+import { familyVerdicts, overall, verdictFor } from "../lib/family";
 import { fmtNum, t } from "../i18n";
 import type { Key } from "../i18n/es";
 import { AllergenIcon, Icon } from "../components/Icons";
@@ -10,6 +11,8 @@ import { Avatar, NovaBadge, NutriScore, PageHeader, ProductThumb, Sheet, Verdict
 export default function Comparar({ a, b }: { a?: string; b?: string }) {
   const history = useStore((s) => s.history);
   const members = useStore((s) => s.members);
+  const sensitivity = useStore((s) => s.settings.sensitivity);
+  const worst = (r: ScanRecord) => overall(familyVerdicts(r.result, members, sensitivity));
   const [picking, setPicking] = useState<0 | 1 | null>(null);
   const ids = [a && a !== "-" ? a : undefined, b && b !== "-" ? b : undefined];
   const recs = ids.map((id) => history.find((h) => h.id === id));
@@ -60,19 +63,19 @@ export default function Comparar({ a, b }: { a?: string; b?: string }) {
 
       {both && (
         <div className="mt-6 space-y-5">
-          <Row label={t("comparar.resultado")}>{[ra, rb].map((r) => <VerdictPill key={r.id} v={r.result.verdict!.overall} short />)}</Row>
+          <Row label={t("comparar.resultado")}>{[ra, rb].map((r) => <VerdictPill key={r.id} v={worst(r)} short />)}</Row>
           {members.map((m) => (
             <Row key={m.id} label={<span className="flex items-center gap-2"><Avatar m={m} size={22} />{m.name}</span>}>
-              {[ra, rb].map((r) => {
-                const mv = r.result.verdict!.members.find((x) => x.profile_id === m.id);
-                return mv ? (
+              {[ra, rb].map((r, col) => {
+                const mv = verdictFor(r.result, m, sensitivity);
+                return (
                   <span key={r.id} className="space-y-1">
-                    <VerdictPill v={mv.verdict} short />
+                    <span data-testid={`cmp-${m.id}-${col}`}><VerdictPill v={mv.verdict} short /></span>
                     <span className="flex flex-wrap gap-1">
                       {[...mv.contains, ...mv.may_contain].map((al) => <AllergenIcon key={al} allergen={al} size={20} title={t(`alergeno.${al}` as Key)} />)}
                     </span>
                   </span>
-                ) : <span key={r.id} className="text-sm text-ink-soft">{t("comparar.no_comprobado")}</span>;
+                );
               })}
             </Row>
           ))}
@@ -129,7 +132,7 @@ export default function Comparar({ a, b }: { a?: string; b?: string }) {
                   className="flex w-full items-center gap-3 rounded-[18px] border-2 border-line bg-surface p-2 text-left">
                   <ProductThumb src={r.result.product?.image_url} size={48} />
                   <span className="min-w-0 flex-1 truncate font-semibold">{r.result.product?.product_name}</span>
-                  <VerdictPill v={r.result.verdict!.overall} short />
+                  <VerdictPill v={worst(r)} short />
                 </button>
               </li>
             ))}
