@@ -506,5 +506,22 @@
    }
   }
  },
+ "trace_hints": {
+  "model": "2026-12-20",
+  "fired": {
+   "Milk": 17,
+   "Sesame": 7,
+   "Nuts": 25,
+   "Eggs": 3
+  },
+  "confirmed_by_off_traces": {
+   "Nuts": 12,
+   "Milk": 8,
+   "Sesame": 4,
+   "Eggs": 1
+  },
+  "precision_lower_bound": 0.4808,
+  "note": "B1 hints on the holdout (never used in training). An empty OFF traces field may just mean nobody entered it, so this precision is a lower bound."
+ },
  "note": "Large weak-label evaluation: our resolver vs the 30-keyword baseline on the frozen 300-product holdout."
 }

@@ -1,0 +1,5 @@
+# Offline data/model building only (scripts/). Not needed to run the app or its tests.
+pyarrow==26.0.1
+scikit-learn==1.9.1
+scipy==1.17.1
+duckdb==2.0.1

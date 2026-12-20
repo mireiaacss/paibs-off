@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import time
 
-from . import additives, alternatives, priors, explanations, freshness, grounding, off_client, ocr, photo_quality, settings
+from . import additives, alternatives, priors, trace_model, explanations, freshness, grounding, off_client, ocr, photo_quality, settings
 from .crosscheck import crosscheck
 from .matcher import match
 from .nova import estimate_nova
@@ -109,6 +109,9 @@ def scan(*, profiles: list[dict], barcode: str | None = None, image_bytes: bytes
     # OFF categories run general -> specific; with none, fall back to a category guessed from the text
     cat_tags = (product or {}).get("categories_tags") or alternatives._category_tags(None, primary_text)
     prior = priors.for_scan(cat_tags, restricted, flagged)
+    # B1: amber hints only; computed after the verdict and never fed back into it
+    trace_hints = trace_model.hints(primary_text, (product or {}).get("categories_tags") or [],
+                                    trace_model.brand_tag((product or {}).get("brands", "")), restricted, flagged)
 
     label_dump = explanations.annotate(label_report.model_dump()) if label_report else None
     highlights = grounding.ground((ocr_out or {}).get("words"), label_dump, adds) if input_mode == "photo" else []
@@ -122,7 +125,7 @@ def scan(*, profiles: list[dict], barcode: str | None = None, image_bytes: bytes
         "report": explanations.annotate(final.model_dump()),
         "label_report": label_dump,
         "off_report": explanations.annotate(off_report.model_dump()) if off_report else None, "crosscheck": cross,
-        "verdict": verdict, "additives": adds, "nova": nova, "alternatives": alts, "category_prior": prior,
+        "verdict": verdict, "additives": adds, "nova": nova, "alternatives": alts, "category_prior": prior, "trace_hints": trace_hints,
         "timings": timings,
         "safety_banner": settings.SAFETY_BANNER,
     }

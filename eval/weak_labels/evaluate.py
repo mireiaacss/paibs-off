@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 
-from backend.app import off_index  # noqa: E402
+from backend.app import off_index, trace_model  # noqa: E402
 from backend.app.ontology import get_ontology  # noqa: E402
 from backend.app.resolver import analyze_ingredients  # noqa: E402
 from eval.baseline import baseline_detect  # noqa: E402
@@ -55,7 +55,9 @@ def run() -> dict:
         text, lang = off_index.ingredients(p)
         r = analyze_ingredients(text, use_llm=False, use_dense=False)
         b = baseline_detect(text)
-        rows.append({"code": code, "lang": lang,
+        flagged = set(r.contains) | set(r.may_contain)
+        hints = [h["allergen"] for h in trace_model.hints(text, p["categories"], p["brand_tag"], set(onto.allergens), flagged)]
+        rows.append({"code": code, "lang": lang, "hints": hints,
                      "off_contains": {tm[t] for t in p["allergens_tags"] if t in tm},
                      "off_may": {tm[t] for t in p["traces_tags"] if t in tm},
                      "pipe_contains": set(r.contains), "pipe_may": set(r.may_contain),
@@ -77,6 +79,13 @@ def run() -> dict:
                 tot.update(c)
             res[sysname] = {"pooled": prf(tot["tp"], tot["fp"], tot["fn"]), "per_allergen": per}
         out["views"][view] = {"pipeline": res["pipe"], "keyword_baseline": res["base"]}
+    fired = Counter(a for r in rows for a in r["hints"])
+    confirmed = Counter(a for r in rows for a in r["hints"] if a in r["off_may"])
+    out["trace_hints"] = {"model": (trace_model.info() or {}).get("trained_at"), "fired": dict(fired),
+                          "confirmed_by_off_traces": dict(confirmed),
+                          "precision_lower_bound": round(sum(confirmed.values()) / sum(fired.values()), 4) if fired else None,
+                          "note": "B1 hints on the holdout (never used in training). An empty OFF traces field may just "
+                                  "mean nobody entered it, so this precision is a lower bound."}
     out["note"] = __doc__.strip().splitlines()[0]
     return out
 
@@ -92,6 +101,9 @@ def main() -> int:
             p = s["pooled"]
             print(f"  {view:<9}{name:<18} precision {p['precision']:.3f}  recall {p['recall']:.3f}  F1 {p['f1']:.3f}  "
                   f"(tp {p['tp']}, fp {p['fp']}, fn {p['fn']})")
+    th = res["trace_hints"]
+    print(f"  trace hints fired {sum(th['fired'].values())}, confirmed by OFF traces "
+          f"{sum(th['confirmed_by_off_traces'].values())} (precision >= {th['precision_lower_bound']})")
     return 0
 
 
