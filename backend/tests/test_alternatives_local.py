@@ -31,3 +31,12 @@ def test_stale_precomputed_verdict_is_ignored(monkeypatch):
     assert not ok and "Gluten" in why
     p["resolver_version"] = alternatives.resolver_version()
     assert alternatives._verify(p, {"Gluten"}, [])[0]   # a current precomputation is trusted
+
+
+def test_shipped_index_matches_current_resolver():
+    """If the ontology or resolver changes without rebuilding the shipped index, every Explorar and
+    alternatives query re-reads hundreds of products live (30-60 s on a free host). Rebuild with
+    `python scripts/build_alternatives_index.py`."""
+    from backend.app import off_index
+    shipped = off_index.meta(app=True).get("resolver_version")
+    assert shipped == alternatives.resolver_version(), "shipped OFF index is stale: run scripts/build_alternatives_index.py"

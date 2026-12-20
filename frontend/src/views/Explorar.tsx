@@ -116,7 +116,7 @@ export default function Explorar() {
           </div>
           {!page ? <div className="mt-4"><ListSkeleton rows={6} /></div> : (
             <>
-              <p className="mt-4 text-[15px]" aria-live="polite">
+              <p className="mt-4 text-[15px]" aria-live="polite" data-testid="explore-total" data-n={page.total}>
                 {familyOnly && avoid.length
                   ? <>{t("explorar.resumen_familia", { n: fmtNum(page.total), de: fmtNum(page.pool), quien: names })}{page.hidden_found + page.hidden_unreadable > 0 && <span className="text-ink-soft"> {t("explorar.ocultos", { n: fmtNum(page.hidden_found + page.hidden_unreadable) })}</span>}</>
                   : t("explorar.resumen", { n: fmtNum(page.total) })}
@@ -152,7 +152,7 @@ function ExploreRow({ it, avoid }: { it: Item; avoid: string[] }) {
   const hits = [...it.contains.filter((a) => avoid.includes(a)).map((a) => ({ a, c: true })),
                 ...it.may.filter((a) => avoid.includes(a) && !it.contains.includes(a)).map((a) => ({ a, c: false }))];
   return (
-    <li>
+    <li data-testid="explore-item">
       <button onClick={check} disabled={busy} className="flex w-full items-center gap-3 rounded-[18px] border-2 border-line bg-surface p-2 pr-3 text-left">
         <ProductThumb src={it.image_url} size={60} />
         <span className="min-w-0 flex-1">
