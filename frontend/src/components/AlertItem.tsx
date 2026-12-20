@@ -18,7 +18,7 @@ export function AlertItem({ a, compact = false }: { a: AppAlert; compact?: boole
           {a.who.length > 0 && (
             <p className="mt-2 flex gap-1.5">{a.who.map((m) => <Avatar key={m.name} m={m} size={26} inverse />)}</p>
           )}
-          {a.snapshot && <p className="mt-2 text-xs font-semibold opacity-90">{t("alertas.es_copia")}</p>}
+          {a.snapshot && <p className="mt-2 text-xs font-semibold">{t("alertas.es_copia")}</p>}
         </div>
       </div>
       {!compact && (

@@ -77,6 +77,7 @@ export default function App() {
   return (
     <div className="mx-auto min-h-dvh max-w-xl bg-bg md:border-x-2 md:border-line">
       {!bare && <SafetyBar />}
+      {!bare && <OfflineNote />}
       <main key={name} className={`page-in ${bare ? "" : "px-4 pb-36"}`}>
         <Suspense fallback={<div className="pt-10"><ListSkeleton /></div>}>
           {name === "inicio" && <Inicio />}
@@ -105,6 +106,27 @@ export default function App() {
 }
 const KNOWN = new Set(["inicio", "escanear", "resultado", "historial", "despensa", "cesta", "comparar", "familia", "explorar",
   "alertas", "tarjeta", "cuidador", "receta", "ajustes", "onboarding", "benchmark"]);
+
+function useOnline() {
+  const [online, setOnline] = useState(() => navigator.onLine);
+  useEffect(() => {
+    const on = () => setOnline(true), off = () => setOnline(false);
+    window.addEventListener("online", on); window.addEventListener("offline", off);
+    return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); };
+  }, []);
+  return online;
+}
+
+/** Offline: say what still works, and that scanning needs a connection. */
+function OfflineNote() {
+  const online = useOnline();
+  if (online) return null;
+  return (
+    <p role="status" className="no-print flex items-center gap-2 bg-azafran px-4 py-1.5 text-[13px] font-semibold leading-snug text-tinta">
+      <Icon name="info" size={16} className="shrink-0" />{t("offline.nota")}
+    </p>
+  );
+}
 
 /** Persistent, non-dismissible reminder (safety rule). */
 export function SafetyBar({ overlay = false, fg = "text-white" }: { overlay?: boolean; fg?: string }) {

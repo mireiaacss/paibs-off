@@ -442,4 +442,5 @@ export const en: Record<Key, string> = {
   "onb.ir_inicio": "Go to home",
   "tarjeta.leer": "Read",
   "tarjeta.parar": "Stop",
+  "offline.nota": "Offline. Your family, history, pantry and card work; scanning needs a connection.",
 };

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T18:38:53+00:00",
+ "generated_at": "2026-12-20T21:24:42+00:00",
  "config": {
   "llm_stage": false,
   "dense_embeddings": false,
@@ -865,9 +865,9 @@
      {
       "allergen": "Soy",
       "span": "soja",
-      "term": "soja",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])soja[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Mustard",
@@ -927,9 +927,9 @@
      {
       "allergen": "Soy",
       "span": "soja",
-      "term": "soja",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])soja[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Mustard",
@@ -974,9 +974,9 @@
      {
       "allergen": "Soy",
       "span": "soja",
-      "term": "soja",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])soja[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Mustard",
@@ -1052,9 +1052,9 @@
      {
       "allergen": "Sesame",
       "span": "sesame seeds",
-      "term": "sesame seeds",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -1140,9 +1140,9 @@
      {
       "allergen": "Sesame",
       "span": "sesame seeds",
-      "term": "sesame seeds",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -1212,9 +1212,9 @@
      {
       "allergen": "Sesame",
       "span": "sesame seeds",
-      "term": "sesame seeds",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -1644,9 +1644,9 @@
      {
       "allergen": "Soy",
       "span": "lecitina de soja",
-      "term": "lecitina de soja",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])soja[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Milk",
@@ -1724,9 +1724,9 @@
      {
       "allergen": "Soy",
       "span": "lecitina de soja",
-      "term": "lecitina de soja",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])soja[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Milk",
@@ -1790,9 +1790,9 @@
      {
       "allergen": "Soy",
       "span": "lecitina de soja",
-      "term": "lecitina de soja",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])soja[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Milk",
@@ -2800,9 +2800,9 @@
      {
       "allergen": "Sesame",
       "span": "sésamo",
-      "term": "sésamo",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -2882,9 +2882,9 @@
      {
       "allergen": "Sesame",
       "span": "sésamo",
-      "term": "sésamo",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -2948,9 +2948,9 @@
      {
       "allergen": "Sesame",
       "span": "sésamo",
-      "term": "sésamo",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -3364,9 +3364,9 @@
      {
       "allergen": "Sesame",
       "span": "sesame",
-      "term": "sesame",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -3438,9 +3438,9 @@
      {
       "allergen": "Sesame",
       "span": "sesame",
-      "term": "sesame",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -3503,9 +3503,9 @@
      {
       "allergen": "Sesame",
       "span": "sesame",
-      "term": "sesame",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])sesam[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      }
     ]
    },
@@ -3546,9 +3546,9 @@
      {
       "allergen": "Gluten",
       "span": "gluten",
-      "term": "gluten",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])(?:weizen|roggen|gerste|hafer|dinkel|emmer|malz|gluten)[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Milk",
@@ -3618,9 +3618,9 @@
      {
       "allergen": "Gluten",
       "span": "gluten",
-      "term": "gluten",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])(?:weizen|roggen|gerste|hafer|dinkel|emmer|malz|gluten)[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Milk",
@@ -3674,9 +3674,9 @@
      {
       "allergen": "Gluten",
       "span": "gluten",
-      "term": "gluten",
-      "stage": "lexicon",
-      "confidence": 0.99
+      "term": "(?<![a-z])(?:weizen|roggen|gerste|hafer|dinkel|emmer|malz|gluten)[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Milk",
@@ -5384,6 +5384,13 @@
     "may_contain": [],
     "flags": [
      {
+      "kind": "fuzzy_candidate",
+      "span": "buckwheat groats Best bc*oro",
+      "possible": [
+       "Milk"
+      ]
+     },
+     {
       "kind": "unparsed",
       "span": "buckwheat groats Best bc*oro",
       "possible": []
@@ -6201,9 +6208,9 @@
      {
       "allergen": "Sulphites",
       "span": "sulfitos",
-      "term": "sulfitos",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])sulfit[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Molluscs",
@@ -6264,9 +6271,9 @@
      {
       "allergen": "Sulphites",
       "span": "sulfitos",
-      "term": "sulfitos",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])sulfit[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Molluscs",
@@ -6313,9 +6320,9 @@
      {
       "allergen": "Sulphites",
       "span": "sulfitos",
-      "term": "sulfitos",
-      "stage": "derivative",
-      "confidence": 0.96
+      "term": "(?<![a-z])sulfit[a-z]*",
+      "stage": "e_number",
+      "confidence": 0.98
      },
      {
       "allergen": "Molluscs",
@@ -6571,6 +6578,143 @@
    "hard_incomplete_flagged": false
   }
  ],
- "runtime_s": 116.93,
- "caveat": "Cases, ontology and thresholds were written by the same team, so this is an in-sample score. Treat it as a regression suite; real-world recall must be measured on unseen label photos."
+ "runtime_s": 110.65,
+ "caveat": "Cases, ontology and thresholds were written by the same team, so this is an in-sample score. Treat it as a regression suite; real-world recall must be measured on unseen label photos.",
+ "travel": {
+  "n_cases": 34,
+  "all": {
+   "ai": {
+    "n_cases": 34,
+    "expected": 57,
+    "caught": 57,
+    "false_alarms": 0,
+    "alerts_raised": 57,
+    "recall": 1.0,
+    "false_alarm_rate": 0.0,
+    "cases_with_false_alarm": 0,
+    "section_accuracy": 1.0,
+    "case_accuracy": 1.0
+   },
+   "baseline": {
+    "n_cases": 34,
+    "expected": 57,
+    "caught": 17,
+    "false_alarms": 2,
+    "alerts_raised": 19,
+    "recall": 0.2982,
+    "false_alarm_rate": 0.1053,
+    "cases_with_false_alarm": 2,
+    "section_accuracy": 0.1754,
+    "case_accuracy": 0.1765
+   }
+  },
+  "by_language": {
+   "fr": {
+    "ai": {
+     "n_cases": 8,
+     "expected": 12,
+     "caught": 12,
+     "false_alarms": 0,
+     "alerts_raised": 12,
+     "recall": 1.0,
+     "false_alarm_rate": 0.0,
+     "cases_with_false_alarm": 0,
+     "section_accuracy": 1.0,
+     "case_accuracy": 1.0
+    },
+    "baseline": {
+     "n_cases": 8,
+     "expected": 12,
+     "caught": 2,
+     "false_alarms": 1,
+     "alerts_raised": 3,
+     "recall": 0.1667,
+     "false_alarm_rate": 0.3333,
+     "cases_with_false_alarm": 1,
+     "section_accuracy": 0.0,
+     "case_accuracy": 0.0
+    }
+   },
+   "it": {
+    "ai": {
+     "n_cases": 8,
+     "expected": 9,
+     "caught": 9,
+     "false_alarms": 0,
+     "alerts_raised": 9,
+     "recall": 1.0,
+     "false_alarm_rate": 0.0,
+     "cases_with_false_alarm": 0,
+     "section_accuracy": 1.0,
+     "case_accuracy": 1.0
+    },
+    "baseline": {
+     "n_cases": 8,
+     "expected": 9,
+     "caught": 1,
+     "false_alarms": 0,
+     "alerts_raised": 1,
+     "recall": 0.1111,
+     "false_alarm_rate": 0.0,
+     "cases_with_false_alarm": 0,
+     "section_accuracy": 0.0,
+     "case_accuracy": 0.125
+    }
+   },
+   "de": {
+    "ai": {
+     "n_cases": 9,
+     "expected": 22,
+     "caught": 22,
+     "false_alarms": 0,
+     "alerts_raised": 22,
+     "recall": 1.0,
+     "false_alarm_rate": 0.0,
+     "cases_with_false_alarm": 0,
+     "section_accuracy": 1.0,
+     "case_accuracy": 1.0
+    },
+    "baseline": {
+     "n_cases": 9,
+     "expected": 22,
+     "caught": 5,
+     "false_alarms": 1,
+     "alerts_raised": 6,
+     "recall": 0.2273,
+     "false_alarm_rate": 0.1667,
+     "cases_with_false_alarm": 1,
+     "section_accuracy": 0.0909,
+     "case_accuracy": 0.1111
+    }
+   },
+   "pt": {
+    "ai": {
+     "n_cases": 9,
+     "expected": 14,
+     "caught": 14,
+     "false_alarms": 0,
+     "alerts_raised": 14,
+     "recall": 1.0,
+     "false_alarm_rate": 0.0,
+     "cases_with_false_alarm": 0,
+     "section_accuracy": 1.0,
+     "case_accuracy": 1.0
+    },
+    "baseline": {
+     "n_cases": 9,
+     "expected": 14,
+     "caught": 9,
+     "false_alarms": 0,
+     "alerts_raised": 9,
+     "recall": 0.6429,
+     "false_alarm_rate": 0.0,
+     "cases_with_false_alarm": 0,
+     "section_accuracy": 0.5714,
+     "case_accuracy": 0.4444
+    }
+   }
+  },
+  "misses": [],
+  "note": "Real Open Food Facts ingredient lists, hand-labelled from the text; see eval/cases_travel.json."
+ }
 }

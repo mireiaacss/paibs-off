@@ -9,6 +9,7 @@ The API lives under /api; every other path serves frontend/dist, falling back to
 from __future__ import annotations
 
 import json
+import mimetypes
 import os
 import shutil
 import subprocess
@@ -19,6 +20,7 @@ from pathlib import Path
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field, ValidationError
 
@@ -35,6 +37,8 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="PAIBS Allergen Label Scanner API", version="1.0.0", lifespan=lifespan)
+# Compress JSON and the built JS/CSS (the main bundle is ~365 kB raw); Lighthouse measured 3.5 s FCP without it.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 # Frontend and API share one origin, so CORS is off unless a separate frontend origin is listed
 if _origins := [o.strip() for o in os.environ.get("PAIBS_CORS_ORIGINS", "").split(",") if o.strip()]:
     app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["*"], allow_headers=["*"])
@@ -234,6 +238,7 @@ async def eval_run(ocr_mode: bool = False):
 # Registered last, so every /api route above takes precedence over the catch-all.
 FRONTEND_DIR = settings.ROOT / "frontend"
 DIST = Path(os.environ.get("PAIBS_FRONTEND_DIST", FRONTEND_DIR / "dist")).resolve()
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 _IMMUTABLE = {"Cache-Control": "public, max-age=31536000, immutable"}   # Vite hashes asset names
 _NO_CACHE = {"Cache-Control": "no-cache"}                              # so new deploys are picked up
 

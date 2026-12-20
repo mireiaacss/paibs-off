@@ -595,6 +595,7 @@ export const es = {
   "onb.ir_inicio": "Ir al inicio",
   "tarjeta.leer": "Leer",
   "tarjeta.parar": "Parar",
+  "offline.nota": "Sin conexión. Tu familia, historial, despensa y tarjeta funcionan; para escanear hace falta conexión.",
 } as const;
 
 export type Key = keyof typeof es;
