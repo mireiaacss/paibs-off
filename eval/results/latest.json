@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T21:24:42+00:00",
+ "generated_at": "2026-12-20T21:32:04+00:00",
  "config": {
   "llm_stage": false,
   "dense_embeddings": false,
@@ -6578,7 +6578,7 @@
    "hard_incomplete_flagged": false
   }
  ],
- "runtime_s": 110.65,
+ "runtime_s": 109.4,
  "caveat": "Cases, ontology and thresholds were written by the same team, so this is an in-sample score. Treat it as a regression suite; real-world recall must be measured on unseen label photos.",
  "travel": {
   "n_cases": 34,
