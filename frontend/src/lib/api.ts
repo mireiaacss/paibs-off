@@ -1,4 +1,4 @@
-import type { AllergenMeta, Health, Product, Profile, Quality, ScanResult } from "../types";
+import type { AllergenMeta, Health, History, Product, Profile, Quality, ScanResult } from "../types";
 
 // Same-origin, relative paths: FastAPI serves this app and /api together (Vite proxies /api in dev).
 
@@ -35,6 +35,7 @@ export const api = {
   health: () => call<Health>("/api/health"),
   allergens: () => call<AllergenMeta[]>("/api/allergens"),
   barcode: (code: string) => call<Product>(`/api/barcode/${encodeURIComponent(code)}`),
+  history: (code: string) => call<History>(`/api/barcode/${encodeURIComponent(code)}/history`),
   quality: (image: Blob) => {
     const fd = new FormData();
     fd.append("image", image, "label.jpg");

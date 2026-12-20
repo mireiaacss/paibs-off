@@ -1,19 +1,29 @@
 import { useState } from "react";
-import type { Additive, Alternative, CrossCheck, Finding, ScanResult, Trigger } from "../types";
+import type { Additive, Alternative, CrossCheck, Explain, Finding, ScanResult, Trigger } from "../types";
+import { CheckOnPack, FreshnessNote, PhotoEvidence, type Lang } from "../components/ResultExtras";
 import { STAGE_LABEL, VERDICT, allergenName } from "../lib/labels";
 import { Mono, Section } from "../components/ui";
 
 const NUTRI_BG: Record<string, string> = { a: "#1E7B3A", b: "#7AA834", c: "#E8B520", d: "#E07A1F", e: "#C83A24" };
 
-export function ResultView({ result, onRecheck, onReset }: {
-  result: ScanResult; onRecheck: (text: string) => void; onReset: () => void;
+export function ResultView({ result, photo, onRecheck, onReset }: {
+  result: ScanResult; photo?: Blob | null; onRecheck: (text: string) => void; onReset: () => void;
 }) {
   const v = result.verdict!;
   const r = result.report!;
   const product = result.product?.found ? result.product : null;
+  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("labelcheck.lang") as Lang) || "en");
+  const switchLang = () => { const l = lang === "en" ? "es" : "en"; setLang(l); localStorage.setItem("labelcheck.lang", l); };
+  // explanation for a trigger = the explanation of the evidence it came from
+  const explainFor = (t: Trigger): Explain | null | undefined =>
+    r.findings.flatMap((f) => f.evidence).find((e) => e.allergen === t.allergen && e.span === t.span)?.explain;
   return (
     <div className="space-y-7 pb-6">
-      <DispensingLabel result={result} />
+      <div className="-mb-4 flex justify-end">
+        <button onClick={switchLang} className="min-h-11 text-sm underline underline-offset-2" lang={lang === "en" ? "es" : "en"}>
+          {lang === "en" ? "Ver explicaciones en español" : "Show explanations in English"}</button>
+      </div>
+      <DispensingLabel result={result} lang={lang} />
       {result.crosscheck && result.crosscheck.status !== "unavailable" && <CrossCheckBanner c={result.crosscheck} />}
       {result.crosscheck?.status === "unavailable" && product && (
         <p className="rounded-[3px] border border-rule bg-sheet px-4 py-3 text-sm text-ink-soft">{result.crosscheck.message}</p>
@@ -22,10 +32,12 @@ export function ResultView({ result, onRecheck, onReset }: {
         <p className="rounded-[3px] border-l-4 border-caution bg-caution-tint px-4 py-3 text-sm" role="alert">{r.language.warning}</p>
       )}
 
+      {photo && result.input_mode === "photo" && <PhotoEvidence photo={photo} highlights={result.highlights ?? []} lang={lang} />}
+
       {v.personal_triggers.length > 0 && (
         <Section title="Your family's triggers">
           <ul className="divide-y divide-rule rounded-[3px] border border-rule bg-sheet">
-            {v.personal_triggers.map((t, i) => <TriggerRow key={i} t={t} />)}
+            {v.personal_triggers.map((t, i) => <TriggerRow key={i} t={t} explain={explainFor(t)} lang={lang} />)}
           </ul>
         </Section>
       )}
@@ -55,8 +67,10 @@ export function ResultView({ result, onRecheck, onReset }: {
         </Section>
       )}
 
+      <CheckOnPack hints={result.trace_hints ?? []} prior={result.category_prior} lang={lang} />
+
       <IngredientText result={result} onRecheck={onRecheck} />
-      {result.additives && result.additives.length > 0 && <Additives list={result.additives} />}
+      {result.additives && result.additives.length > 0 && <Additives list={result.additives} lang={lang} />}
 
       <Section title="Processing level">
         <div className="flex flex-wrap items-center gap-4 text-sm">
@@ -95,7 +109,7 @@ export function ResultView({ result, onRecheck, onReset }: {
   );
 }
 
-function DispensingLabel({ result }: { result: ScanResult }) {
+function DispensingLabel({ result, lang }: { result: ScanResult; lang: Lang }) {
   const v = result.verdict!;
   const style = VERDICT[v.overall];
   const p = result.product?.found ? result.product : null;
@@ -116,6 +130,7 @@ function DispensingLabel({ result }: { result: ScanResult }) {
             </div>
           </div>
         )}
+        {p && result.freshness && <FreshnessNote f={result.freshness} barcode={p.barcode} lang={lang} />}
         <h1 className="text-[1.75rem]">{v.headline}</h1>
         <ul className="space-y-1.5">
           {v.members.map((m) => (
@@ -150,7 +165,7 @@ function CrossCheckBanner({ c }: { c: CrossCheck }) {
   );
 }
 
-function TriggerRow({ t }: { t: Trigger }) {
+function TriggerRow({ t, explain, lang }: { t: Trigger; explain?: Explain | null; lang: Lang }) {
   const tone = t.section === "contains" ? "bg-danger text-white" : "bg-caution text-ink";
   return (
     <li className="flex items-start gap-3 px-4 py-3">
@@ -159,6 +174,7 @@ function TriggerRow({ t }: { t: Trigger }) {
         <p><strong className="font-semibold">{t.profile_name}</strong> · {t.kind === "custom" ? `your exclusion "${t.label}"` : allergenName(t.allergen!)}</p>
         <p className="text-ink-soft"><Mono>“{t.span}”</Mono>{t.matched_term.toLowerCase() !== t.span.toLowerCase() && <> → <Mono>{t.matched_term}</Mono></>}
           <span className="text-ink-faint"> · {STAGE_LABEL[t.stage] ?? t.stage} · <Mono>{t.confidence.toFixed(2)}</Mono>{t.uncertain && " · unsure"}</span></p>
+        {explain && <p className="mt-1 text-ink-soft" lang={lang}>{explain[lang]}</p>}
       </div>
     </li>
   );
@@ -213,11 +229,9 @@ function IngredientText({ result, onRecheck }: { result: ScanResult; onRecheck: 
   );
 }
 
-function Additives({ list }: { list: Additive[] }) {
-  const [lang, setLang] = useState<"en" | "es">("en");
+function Additives({ list, lang }: { list: Additive[]; lang: Lang }) {
   return (
-    <Section title="Additives" aside={
-      <button onClick={() => setLang(lang === "en" ? "es" : "en")} className="underline underline-offset-2">{lang === "en" ? "Ver en español" : "Show in English"}</button>}>
+    <Section title="Additives">
       <ul className="divide-y divide-rule rounded-[3px] border border-rule bg-sheet">
         {list.map((a) => (
           <li key={a.code} className="px-4 py-3">
@@ -241,7 +255,8 @@ function Additives({ list }: { list: Additive[] }) {
 
 function Alternatives({ a }: { a: NonNullable<ScanResult["alternatives"]> }) {
   return (
-    <Section title="Alternatives for your family" aside={a.categories[0]?.split(":")[1]?.replace(/-/g, " ")}>
+    <Section title="Alternatives for your family" aside={a.source === "local" ? "From the saved Spain list, works offline"
+      : a.source?.includes("live") ? "Searched Open Food Facts live" : a.categories[0]?.split(":")[1]?.replace(/-/g, " ")}>
       {a.alternatives.length === 0 ? (
         <p className="text-sm text-ink-soft">{a.message}</p>
       ) : (

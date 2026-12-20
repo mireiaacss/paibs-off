@@ -17,7 +17,7 @@ type Step =
   | { s: "photo"; product: Product | null }
   | { s: "retake"; product: Product | null; quality: Quality }
   | { s: "analysing"; label: string }
-  | { s: "result"; result: ScanResult; product: Product | null }
+  | { s: "result"; result: ScanResult; product: Product | null; photo?: Blob | null }
   | { s: "error"; message: string };
 
 const MODES: { id: Mode; label: string }[] = [
@@ -48,7 +48,7 @@ export function ScanView({ store, sensitivity }: { store: ProfilesStore; sensiti
       const result = await api.scan({ ...opts, profileIds: ids, sensitivity });
       if (result.status === "retake") setStep({ s: "retake", product, quality: result.quality! });
       else if (result.status === "unreadable") setStep({ s: "error", message: "We couldn't read any text in that photo. Retake it closer, or type the ingredients." });
-      else setStep({ s: "result", result, product });
+      else setStep({ s: "result", result, product, photo: opts.image ?? null });
     } catch (e) { fail(e); }
   };
 
@@ -65,7 +65,7 @@ export function ScanView({ store, sensitivity }: { store: ProfilesStore; sensiti
   const switchMode = (m: Mode) => { setMode(m); setStep(m === "label" ? { s: "photo", product: null } : { s: "capture" }); };
 
   if (step.s === "result") {
-    return <ResultView result={step.result} onReset={reset}
+    return <ResultView result={step.result} photo={step.photo} onReset={reset}
       onRecheck={(t) => runScan({ text: t, barcode: step.product?.found ? step.product.barcode : undefined }, "Checking your corrected text…", step.product)} />;
   }
 
