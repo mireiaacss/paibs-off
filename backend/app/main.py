@@ -20,6 +20,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
+from pydantic import Field, ValidationError
 
 from . import additives, db, freshness, llm, ocr, off_client, photo_quality, pipeline, priors, settings
 from .embeddings import get_dense_embedder
@@ -37,6 +38,21 @@ app = FastAPI(title="PAIBS Allergen Label Scanner API", version="1.0.0", lifespa
 # Frontend and API share one origin, so CORS is off unless a separate frontend origin is listed
 if _origins := [o.strip() for o in os.environ.get("PAIBS_CORS_ORIGINS", "").split(",") if o.strip()]:
     app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["*"], allow_headers=["*"])
+
+
+class InlineProfile(ProfileIn):
+    id: str = Field(min_length=1, max_length=64)
+
+
+def _inline_profiles(raw: str) -> list[dict]:
+    """Profiles sent with the scan (the PWA keeps the family on the device). Validated like stored ones."""
+    try:
+        items = json.loads(raw)
+        if not isinstance(items, list) or len(items) > 12:
+            raise ValueError("expected a list of up to 12 profiles")
+        return [InlineProfile(**x).model_dump() for x in items]
+    except (ValueError, TypeError, ValidationError) as exc:
+        raise HTTPException(422, f"Invalid profiles: {exc}") from exc
 
 
 def _profiles(ids: list[str]) -> list[dict]:
@@ -125,9 +141,10 @@ async def quality(image: UploadFile = File(...)):
 
 @app.post("/api/scan")
 async def scan(barcode: str | None = Form(None), text: str | None = Form(None), profile_ids: str = Form(""),
+               profiles_json: str = Form(""),
                sensitivity: str = Form("maximum"), live_alternatives: bool = Form(True),
                skip_quality_gate: bool = Form(False), image: UploadFile | None = File(None)):
-    profiles = _profiles([p for p in profile_ids.split(",") if p])
+    profiles = _inline_profiles(profiles_json) if profiles_json else _profiles([p for p in profile_ids.split(",") if p])
     image_bytes = await image.read() if image is not None else None
     if not (barcode or text or image_bytes):
         raise HTTPException(422, "Provide a barcode, a label photo or ingredient text.")
@@ -141,6 +158,15 @@ async def scan(barcode: str | None = Form(None), text: str | None = Form(None), 
 async def scan_text(req: TextScanRequest):
     return await run_in_threadpool(pipeline.scan, profiles=_profiles(req.profile_ids), text=req.text,
                                    sensitivity=req.sensitivity, live_alternatives=req.live_alternatives)
+
+
+@app.get("/api/demo")
+def demo():
+    """Demo family + 20 frozen real scans (scripts/build_demo.py) for ?demo=1 and screenshots."""
+    path = settings.DATA_DIR / "demo" / "demo.json"
+    if not path.exists():
+        raise HTTPException(404, "No demo data: run scripts/build_demo.py")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.get("/api/priors")

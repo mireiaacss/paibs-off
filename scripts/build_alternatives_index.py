@@ -6,7 +6,7 @@ A4: build the trimmed, committed alternatives index the app ships with (Render h
 Keeps OFF Spain products that can be suggested: Spanish/English ingredient text, at least one
 category, and a known Nutri-Score or NOVA group. Per category tag, the PER_CATEGORY most-scanned
 products are kept (union over all tags) for categories with at least MIN_CATEGORY eligible products.
-Holdout products are left out. Image URLs are dropped to keep the file small (the live fallback has them).
+Holdout products are left out. Front-image URLs are kept (images load from the OFF CDN when online).
 
 Each row stores the resolver's verdict on its text (contains, may contain, review flags and the
 allergens they could hide), computed here once, together with a hash of the resolver version.
@@ -94,7 +94,6 @@ def main() -> int:
         # store only the ingredient text the app reads, to keep the file small
         row["text_es"], row["text_en"], row["text_main"] = (text if lang == "es" else ""), (text if lang == "en" else ""), ""
         row["additives_tags"] = "[]"
-        row["image_url"] = ""
         row["categories"] = json.dumps([c for c in json.loads(row["categories"]) if c in by_cat])
         db.execute(f"INSERT INTO products VALUES ({','.join('?' * 22)})", [row[c] for c in cols] + [verdicts[code]])
         db.executemany("INSERT INTO product_categories VALUES (?,?,?)",

@@ -21,8 +21,25 @@ FIELDS = ",".join([
     "code", "product_name", "product_name_es", "product_name_en", "brands", "lang",
     "ingredients_text", "ingredients_text_es", "ingredients_text_en", "allergens_tags", "traces_tags",
     "image_front_url", "image_url", "image_front_small_url", "image_ingredients_url", "nutriscore_grade",
-    "nova_group", "categories_tags", "additives_tags", "quantity", "last_modified_t", "rev",
+    "nova_group", "categories_tags", "additives_tags", "quantity", "last_modified_t", "rev", "nutriments",
 ])
+NUTRIENTS = {"energy_kcal": "energy-kcal_100g", "fat": "fat_100g", "saturated_fat": "saturated-fat_100g",
+             "sugars": "sugars_100g", "salt": "salt_100g", "fiber": "fiber_100g", "proteins": "proteins_100g"}
+
+
+def _nutrition(p: dict) -> dict:
+    """Per-100 g values from OFF nutriments (only those present; never estimated)."""
+    if isinstance(p.get("nutrition"), dict):
+        return p["nutrition"]
+    n = p.get("nutriments") or {}
+    out = {}
+    for k, f in NUTRIENTS.items():
+        try:
+            if n.get(f) is not None:
+                out[k] = round(float(n[f]), 2)
+        except (TypeError, ValueError):
+            pass
+    return out
 SEARCH_FIELDS = ("code,product_name,brands,categories_tags,ingredients_text,nova_group,nutriscore_grade,"
                  "allergens_tags,traces_tags,image_front_small_url,additives_tags")
 
@@ -63,7 +80,27 @@ def normalise_product(code: str, p: dict) -> dict:
         "quantity": p.get("quantity", ""),
         "last_modified_t": p.get("last_modified_t"),
         "rev": p.get("rev"),
+        "nutrition": _nutrition(p),
     }
+
+
+def _from_index(code: str) -> dict | None:
+    """Offline fallback: the local OFF Spain index (full if built, else the shipped trimmed copy)."""
+    from . import off_index
+    try:
+        row = off_index.get(code)
+    except Exception:   # a missing or unreadable index must never break a scan
+        return None
+    if not row:
+        return None
+    text, lang = off_index.ingredients(row)
+    return {"barcode": code, "product_name": row.get("name") or "Unnamed product", "brands": row.get("brand", ""),
+            "ingredients_text": text, "ingredients_lang": lang, "allergens_tags": row.get("allergens_tags", []),
+            "traces_tags": row.get("traces_tags", []), "additives_tags": row.get("additives_tags", []),
+            "image_url": row.get("image_url", ""), "nutriscore_grade": (row.get("nutriscore_grade") or "unknown"),
+            "nova_group": row.get("nova_group"), "categories_tags": row.get("categories", []),
+            "quantity": row.get("quantity", ""), "last_modified_t": row.get("last_modified_t"), "rev": row.get("rev"),
+            "nutrition": {}}
 
 
 def get_product(barcode: str, use_live: bool = True) -> dict:
@@ -107,6 +144,10 @@ def get_product(barcode: str, use_live: bool = True) -> dict:
             prod = normalise_product(code, snap)
             prod["ingredients_text"] = snap.get("ingredients_text", prod["ingredients_text"])
             return {**base, "found": True, "source": "snapshot", "error": error, **prod}
+    for code in candidates:
+        prod = _from_index(code)
+        if prod:
+            return {**base, "found": True, "source": "index", "error": error, **prod}
     return {**base, "found": False, "source": "none", "error": error or "Product not found (offline mode).",
             "barcode": v["normalized"]}
 

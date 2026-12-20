@@ -182,7 +182,7 @@ def assess(product: dict | None, crosscheck: dict | None, snapshot_change: dict 
         reasons.append({"code": "old_record", "severity": "medium",
                         "en": f"The record was last edited {age_days // 365} years ago ({_date(ts)}).",
                         "es": f"La ficha se editó por última vez hace {age_days // 365} años ({_date(ts)})."})
-    if product.get("source") in ("cache", "snapshot"):
+    if product.get("source") in ("cache", "snapshot", "index"):
         reasons.append({"code": "offline_copy", "severity": "low",
                         "en": "Shown from a saved copy, not the live database.",
                         "es": "Se muestra una copia guardada, no la base de datos en vivo."})
