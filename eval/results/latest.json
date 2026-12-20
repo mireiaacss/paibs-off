@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T10:49:24+00:00",
+ "generated_at": "2026-12-19T18:38:53+00:00",
  "config": {
   "llm_stage": false,
   "dense_embeddings": false,
@@ -67,14 +67,14 @@
   "ai_ocr_hard_ungated": {
    "n_cases": 40,
    "expected": 69,
-   "caught": 60,
+   "caught": 69,
    "false_alarms": 0,
-   "alerts_raised": 60,
-   "recall": 0.8696,
+   "alerts_raised": 69,
+   "recall": 1.0,
    "false_alarm_rate": 0.0,
    "cases_with_false_alarm": 0,
-   "section_accuracy": 0.8261,
-   "case_accuracy": 0.875
+   "section_accuracy": 0.9565,
+   "case_accuracy": 0.975
   }
  },
  "by_group": {
@@ -302,48 +302,18 @@
  "hard_photo_tier": {
   "n": 40,
   "gate_rejected": 40,
-  "cases_with_miss": 5,
-  "misses_caught_by_gate_or_guard": 5,
-  "misses_flagged_incomplete": 2,
+  "cases_with_miss": 0,
+  "misses_caught_by_gate_or_guard": 0,
+  "misses_flagged_incomplete": 0,
   "median_sharpness": 30.3
  },
  "failure_counts": {
   "Photo Quality": 0,
-  "OCR": 9,
+  "OCR": 0,
   "Ingredient Parser": 0,
   "OFF Mismatch": 2
  },
  "failures": [
-  {
-   "case": "A2",
-   "group": "A",
-   "lang": "es",
-   "type": "missed",
-   "allergen": "Eggs",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: azúcar, levadura"
-  },
-  {
-   "case": "A2",
-   "group": "A",
-   "lang": "es",
-   "type": "missed",
-   "allergen": "Gluten",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: azúcar, levadura"
-  },
-  {
-   "case": "A2",
-   "group": "A",
-   "lang": "es",
-   "type": "missed",
-   "allergen": "Milk",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: azúcar, levadura"
-  },
   {
    "case": "B1",
    "group": "B",
@@ -355,46 +325,6 @@
    "detail": "Caught by cross-check: The label and Open Food Facts disagree: the label lists Soy but the database record does not. The recipe may have changed. Trust the physical label."
   },
   {
-   "case": "B5",
-   "group": "B",
-   "lang": "es",
-   "type": "missed",
-   "allergen": "Gluten",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate and flagged as incomplete read. OCR text: "
-  },
-  {
-   "case": "B5",
-   "group": "B",
-   "lang": "es",
-   "type": "missed",
-   "allergen": "Milk",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate and flagged as incomplete read. OCR text: "
-  },
-  {
-   "case": "C2",
-   "group": "C",
-   "lang": "en",
-   "type": "missed",
-   "allergen": "Gluten",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: contain traces of nuts and soy."
-  },
-  {
-   "case": "C6",
-   "group": "C",
-   "lang": "en",
-   "type": "missed",
-   "allergen": "Soy",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate, NOT flagged as incomplete. OCR text: Dark chocolate (cocoa mass, sugar, cocoa contain milk, hazelnuts and wheat."
-  },
-  {
    "case": "C6",
    "group": "C",
    "lang": "en",
@@ -403,26 +333,6 @@
    "step": "OFF Mismatch",
    "path": "barcode",
    "detail": "Caught by cross-check: The label and Open Food Facts disagree: the label lists Gluten, Milk, Nuts but the database record does not. The recipe may have changed. Trust the physical label."
-  },
-  {
-   "case": "F4",
-   "group": "F",
-   "lang": "en",
-   "type": "missed",
-   "allergen": "Crustaceans",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate and flagged as incomplete read. OCR text: "
-  },
-  {
-   "case": "F4",
-   "group": "F",
-   "lang": "en",
-   "type": "missed",
-   "allergen": "Molluscs",
-   "step": "OCR",
-   "path": "photo-hard (gate bypassed)",
-   "detail": "Caught by gate and flagged as incomplete read. OCR text: "
   }
  ],
  "cases": [
@@ -743,26 +653,48 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 27.0,
-   "ocr_text_hard": "azúcar, levadura",
+   "ocr_text_hard": "Harina de trigo, leche entera, huevo, azúcar, levadura",
    "ai_ocr_hard": {
-    "contains": [],
-    "may_contain": [],
-    "flags": [],
-    "evidence": []
-   },
-   "ai_ocr_hard_score": {
-    "tp": 0,
-    "expected": 3,
-    "fp": 0,
-    "raised": 0,
-    "missed": [
-     "Eggs",
+    "contains": [
      "Gluten",
+     "Eggs",
      "Milk"
     ],
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Harina de trigo",
+      "term": "harina de trigo",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Eggs",
+      "span": "huevo",
+      "term": "huevo",
+      "stage": "lexicon",
+      "confidence": 0.99
+     },
+     {
+      "allergen": "Milk",
+      "span": "leche entera",
+      "term": "leche",
+      "stage": "lexicon",
+      "confidence": 0.99
+     }
+    ]
+   },
+   "ai_ocr_hard_score": {
+    "tp": 3,
+    "expected": 3,
+    "fp": 0,
+    "raised": 3,
+    "missed": [],
     "false_alarms": [],
-    "section_ok": 0,
-    "exact": false
+    "section_ok": 3,
+    "exact": true
    },
    "hard_incomplete_flagged": false,
    "off_check": {
@@ -1636,7 +1568,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 30.3,
-   "ocr_text_hard": "Potatoes, celery, mustard, egg yolk,",
+   "ocr_text_hard": "Potatoes, celery, mustard, egg yolk, sunflower oil, vinegar",
    "ai_ocr_hard": {
     "contains": [
      "Eggs",
@@ -2478,27 +2410,42 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 21.1,
-   "ocr_text_hard": "",
+   "ocr_text_hard": "Cuscús, ghee, garbanzos, comino, sal",
    "ai_ocr_hard": {
-    "contains": [],
-    "may_contain": [],
-    "flags": [],
-    "evidence": []
-   },
-   "ai_ocr_hard_score": {
-    "tp": 0,
-    "expected": 2,
-    "fp": 0,
-    "raised": 0,
-    "missed": [
+    "contains": [
      "Gluten",
      "Milk"
     ],
-    "false_alarms": [],
-    "section_ok": 0,
-    "exact": false
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Cuscús",
+      "term": "cuscús",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Milk",
+      "span": "ghee",
+      "term": "ghee",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
    },
-   "hard_incomplete_flagged": true
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
   },
   {
    "id": "B6",
@@ -2612,7 +2559,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 23.2,
-   "ocr_text_hard": "Vino tinto, azúcar, conservante (metabisulfito potásico)",
+   "ocr_text_hard": "Vino tinto, azúcar, conservante -— (metabisulfito potásico)",
    "ai_ocr_hard": {
     "contains": [
      "Sulphites"
@@ -2965,7 +2912,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 52.0,
-   "ocr_text_hard": "Chocolate negro, almendras. Puede contener trazas de cacahuete, leche y sésamo.",
+   "ocr_text_hard": "_ Chocolate negro, almendras. Puede contener _ trazas de cacahuete, leche y sésamo.",
    "ai_ocr_hard": {
     "contains": [
      "Nuts"
@@ -2979,7 +2926,7 @@
     "evidence": [
      {
       "allergen": "Peanuts",
-      "span": "cacahuete",
+      "span": "_ trazas de cacahuete",
       "term": "cacahuete",
       "stage": "lexicon",
       "confidence": 0.99
@@ -3161,15 +3108,24 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 27.0,
-   "ocr_text_hard": "contain traces of nuts and soy.",
+   "ocr_text_hard": "Oat flakes, sugar, sunflower oil. May contain traces of nuts and soy. |",
    "ai_ocr_hard": {
-    "contains": [],
+    "contains": [
+     "Gluten"
+    ],
     "may_contain": [
      "Soy",
      "Nuts"
     ],
     "flags": [],
     "evidence": [
+     {
+      "allergen": "Gluten",
+      "span": "Oat flakes",
+      "term": "oat flakes",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
      {
       "allergen": "Soy",
       "span": "soy",
@@ -3187,16 +3143,14 @@
     ]
    },
    "ai_ocr_hard_score": {
-    "tp": 2,
+    "tp": 3,
     "expected": 3,
     "fp": 0,
-    "raised": 2,
-    "missed": [
-     "Gluten"
-    ],
+    "raised": 3,
+    "missed": [],
     "false_alarms": [],
-    "section_ok": 2,
-    "exact": false
+    "section_ok": 3,
+    "exact": true
    },
    "hard_incomplete_flagged": false
   },
@@ -3514,19 +3468,27 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 49.4,
-   "ocr_text_hard": "Maize, sunflower oil, salt. Produced in a factory that also handles peanuts, sesame and mustard.",
+   "ocr_text_hard": "| Maize, sunflower oil, salt. Produced in a _ factory that also handles peanuts, sesame and mustard.",
    "ai_ocr_hard": {
-    "contains": [],
-    "may_contain": [
+    "contains": [
      "Peanuts",
      "Mustard",
      "Sesame"
     ],
-    "flags": [],
+    "may_contain": [],
+    "flags": [
+     {
+      "kind": "fuzzy_candidate",
+      "span": "salt. Produced in a _ factory that also handles peanuts",
+      "possible": [
+       "Gluten"
+      ]
+     }
+    ],
     "evidence": [
      {
       "allergen": "Peanuts",
-      "span": "peanuts",
+      "span": "salt. Produced in a _ factory that also handles peanuts",
       "term": "peanut",
       "stage": "lexicon",
       "confidence": 0.99
@@ -3554,8 +3516,8 @@
     "raised": 3,
     "missed": [],
     "false_alarms": [],
-    "section_ok": 3,
-    "exact": true
+    "section_ok": 0,
+    "exact": false
    },
    "hard_incomplete_flagged": false
   },
@@ -3901,14 +3863,16 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 40.2,
-   "ocr_text_hard": "Dark chocolate (cocoa mass, sugar, cocoa contain milk, hazelnuts and wheat.",
+   "ocr_text_hard": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat. |",
    "ai_ocr_hard": {
     "contains": [
+     "Soy"
+    ],
+    "may_contain": [
      "Gluten",
      "Milk",
      "Nuts"
     ],
-    "may_contain": [],
     "flags": [],
     "evidence": [
      {
@@ -3919,8 +3883,15 @@
       "confidence": 0.99
      },
      {
+      "allergen": "Soy",
+      "span": "soy lecithin",
+      "term": "soy lecithin",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
       "allergen": "Milk",
-      "span": "cocoa contain milk",
+      "span": "milk",
       "term": "milk",
       "stage": "lexicon",
       "confidence": 0.99
@@ -3935,16 +3906,14 @@
     ]
    },
    "ai_ocr_hard_score": {
-    "tp": 3,
+    "tp": 4,
     "expected": 4,
     "fp": 0,
-    "raised": 3,
-    "missed": [
-     "Soy"
-    ],
+    "raised": 4,
+    "missed": [],
     "false_alarms": [],
-    "section_ok": 0,
-    "exact": false
+    "section_ok": 4,
+    "exact": true
    },
    "hard_incomplete_flagged": false,
    "off_check": {
@@ -4076,20 +4045,14 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 28.5,
-   "ocr_text_hard": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza. preferentemente antes de: 12/2027",
+   "ocr_text_hard": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza.",
    "ai_ocr_hard": {
     "contains": [],
     "may_contain": [
      "Celery",
      "Mustard"
     ],
-    "flags": [
-     {
-      "kind": "unparsed",
-      "span": "sal. . preferentemente antes de",
-      "possible": []
-     }
-    ],
+    "flags": [],
     "evidence": [
      {
       "allergen": "Celery",
@@ -4583,7 +4546,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 33.6,
-   "ocr_text_hard": "Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico)",
+   "ocr_text_hard": "- Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico) |",
    "ai_ocr_hard": {
     "contains": [],
     "may_contain": [],
@@ -4785,7 +4748,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 27.9,
-   "ocr_text_hard": "Buckwheat flour, coconut milk, cocoa butter,",
+   "ocr_text_hard": "Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg",
    "ai_ocr_hard": {
     "contains": [],
     "may_contain": [],
@@ -5101,7 +5064,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 39.6,
-   "ocr_text_hard": "Bebida de arroz (agua, arroz 14%, aceite de girasol, sal), lactato cálcico",
+   "ocr_text_hard": "Bebida de arroz (agua, arroz 14%, aceite de - girasol, sal), lactato cálcico |",
    "ai_ocr_hard": {
     "contains": [],
     "may_contain": [],
@@ -5415,11 +5378,17 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 21.3,
-   "ocr_text_hard": "buckwheat groats",
+   "ocr_text_hard": "Cocoa, nutmeg, cinnamon, coconut sugar, buckwheat groats Best bc*oro: 12/2027",
    "ai_ocr_hard": {
     "contains": [],
     "may_contain": [],
-    "flags": [],
+    "flags": [
+     {
+      "kind": "unparsed",
+      "span": "buckwheat groats Best bc*oro",
+      "possible": []
+     }
+    ],
     "evidence": []
    },
    "ai_ocr_hard_score": {
@@ -5543,7 +5512,7 @@
     "section_ok": 4,
     "exact": false
    },
-   "ocr_text": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza)",
+   "ocr_text": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza) |",
    "ocr_quality": {
     "width": 1400,
     "height": 900,
@@ -5642,7 +5611,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 33.1,
-   "ocr_text_hard": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza)",
+   "ocr_text_hard": "Surimi (pescado blanco, almidón de trigo, _ Clara de huevo), gambas, mejillones, salsa (mostaza)",
    "ai_ocr_hard": {
     "contains": [
      "Gluten",
@@ -5671,7 +5640,7 @@
      },
      {
       "allergen": "Eggs",
-      "span": "clara de huevo",
+      "span": "_ Clara de huevo",
       "term": "clara de huevo",
       "stage": "derivative",
       "confidence": 0.96
@@ -5858,7 +5827,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 30.9,
-   "ocr_text_hard": "Vegetable stock (celeriac), lupin flour, ghee",
+   "ocr_text_hard": "Vegetable stock (celeriac), lupin flour, - ghee",
    "ai_ocr_hard": {
     "contains": [
      "Milk",
@@ -6167,27 +6136,49 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 27.7,
-   "ocr_text_hard": "",
+   "ocr_text_hard": "Paella mix: rice, squid, prawns, clams, saffron",
    "ai_ocr_hard": {
-    "contains": [],
-    "may_contain": [],
-    "flags": [],
-    "evidence": []
-   },
-   "ai_ocr_hard_score": {
-    "tp": 0,
-    "expected": 2,
-    "fp": 0,
-    "raised": 0,
-    "missed": [
+    "contains": [
      "Crustaceans",
      "Molluscs"
     ],
-    "false_alarms": [],
-    "section_ok": 0,
-    "exact": false
+    "may_contain": [],
+    "flags": [],
+    "evidence": [
+     {
+      "allergen": "Crustaceans",
+      "span": "prawns",
+      "term": "prawns",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "squid",
+      "term": "squid",
+      "stage": "derivative",
+      "confidence": 0.96
+     },
+     {
+      "allergen": "Molluscs",
+      "span": "clams",
+      "term": "clams",
+      "stage": "derivative",
+      "confidence": 0.96
+     }
+    ]
    },
-   "hard_incomplete_flagged": true
+   "ai_ocr_hard_score": {
+    "tp": 2,
+    "expected": 2,
+    "fp": 0,
+    "raised": 2,
+    "missed": [],
+    "false_alarms": [],
+    "section_ok": 2,
+    "exact": true
+   },
+   "hard_incomplete_flagged": false
   },
   {
    "id": "F5",
@@ -6310,7 +6301,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 29.5,
-   "ocr_text_hard": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos",
+   "ocr_text_hard": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos |",
    "ai_ocr_hard": {
     "contains": [
      "Sulphites",
@@ -6519,7 +6510,7 @@
    },
    "hard_gate_rejected": true,
    "hard_sharpness": 30.0,
-   "ocr_text_hard": "Mussels in sauce: mussels, white wine (contains sulphites), celery, cream",
+   "ocr_text_hard": "| Mussels in sauce: mussels, white wine - (contains sulphites), celery, cream",
    "ai_ocr_hard": {
     "contains": [
      "Milk",
@@ -6580,6 +6571,6 @@
    "hard_incomplete_flagged": false
   }
  ],
- "runtime_s": 52.56,
+ "runtime_s": 116.93,
  "caveat": "Cases, ontology and thresholds were written by the same team, so this is an in-sample score. Treat it as a regression suite; real-world recall must be measured on unseen label photos."
 }

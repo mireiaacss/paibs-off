@@ -1,0 +1,2111 @@
+{
+ "mild": {
+  "n_cases": 40,
+  "expected": 69,
+  "caught": 69,
+  "false_alarms": 0,
+  "alerts_raised": 69,
+  "recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "cases_with_false_alarm": 0,
+  "section_accuracy": 1.0,
+  "case_accuracy": 1.0,
+  "mean_char_similarity": 0.9997,
+  "cases_with_miss": 0,
+  "mean_confidence": 0.9532,
+  "seconds_per_photo": 1.34,
+  "variants_chosen": {
+   "rect-clahe": 13,
+   "rect-sharp": 13,
+   "rect-adaptive": 14
+  },
+  "rows": [
+   {
+    "id": "A1",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9566666666666667,
+    "variant": "rect-clahe",
+    "text": "Wheat flour, whole milk powder, eggs, sugar, salt"
+   },
+   {
+    "id": "A2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-sharp",
+    "text": "Harina de trigo, leche entera, huevo, azúcar, levadura"
+   },
+   {
+    "id": "A3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9566666666666667,
+    "variant": "rect-sharp",
+    "text": "Peanuts (98%), salt, sunflower oil"
+   },
+   {
+    "id": "A4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9564285714285714,
+    "variant": "rect-clahe",
+    "text": "Agua, soja (15%), sal, mostaza, vinagre de vino"
+   },
+   {
+    "id": "A5",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9573333333333334,
+    "variant": "rect-sharp",
+    "text": "Rice, salmon (20%), sesame seeds, soy sauce (water, soybeans, wheat, salt)"
+   },
+   {
+    "id": "A6",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-adaptive",
+    "text": "Pescado (merluza), harina de trigo, aceite de girasol, sal, apio"
+   },
+   {
+    "id": "A7",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9242857142857143,
+    "variant": "rect-adaptive",
+    "text": "Potatoes, celery, mustard, egg yolk, sunflower oil, vinegar"
+   },
+   {
+    "id": "B1",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9563157894736842,
+    "variant": "rect-adaptive",
+    "text": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla"
+   },
+   {
+    "id": "B2",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.953,
+    "variant": "rect-sharp",
+    "text": "Durum wheat semolina, water, spelt flour"
+   },
+   {
+    "id": "B3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9490909090909091,
+    "variant": "rect-sharp",
+    "text": "Orejones de albaricoque, conservante (E-220)"
+   },
+   {
+    "id": "B4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.958,
+    "variant": "rect-sharp",
+    "text": "Tofu, tahini, rice vinegar, salt"
+   },
+   {
+    "id": "B5",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9527272727272726,
+    "variant": "rect-adaptive",
+    "text": "Cuscús, ghee, garbanzos, comino, sal"
+   },
+   {
+    "id": "B6",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.955,
+    "variant": "rect-sharp",
+    "text": "Vino tinto, azúcar, conservante (metabisulfito potásico)"
+   },
+   {
+    "id": "B7",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9566666666666667,
+    "variant": "rect-clahe",
+    "text": "Celeriac (30%), carrots, albumen, cream of tartar, salt"
+   },
+   {
+    "id": "C1",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9594117647058823,
+    "variant": "rect-clahe",
+    "text": "Chocolate negro, almendras. Puede contener trazas de cacahuete, leche y sésamo."
+   },
+   {
+    "id": "C2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.959375,
+    "variant": "rect-clahe",
+    "text": "Oat flakes, sugar, sunflower oil. May contain traces of nuts and soy."
+   },
+   {
+    "id": "C3",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-adaptive",
+    "text": "Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo."
+   },
+   {
+    "id": "C4",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.914,
+    "variant": "rect-adaptive",
+    "text": "Maize, sunflower oil, salt. Produced in a factory that also handles peanuts, sesame and mustard."
+   },
+   {
+    "id": "C5",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9604545454545454,
+    "variant": "rect-adaptive",
+    "text": "Harina de maíz, azúcar, leche en polvo. Puede contener trazas de gluten y frutos de cáscara."
+   },
+   {
+    "id": "C6",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9420000000000001,
+    "variant": "rect-clahe",
+    "text": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat."
+   },
+   {
+    "id": "C7",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-adaptive",
+    "text": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza."
+   },
+   {
+    "id": "D1",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-sharp",
+    "text": "Arroz, agua, aceite de oliva virgen extra, sal"
+   },
+   {
+    "id": "D2",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-clahe",
+    "text": "Tomatoes (98%), salt, acidity regulator (citric acid)"
+   },
+   {
+    "id": "D3",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9536363636363636,
+    "variant": "rect-clahe",
+    "text": "Maíz (88%), quinoa (9%), sal marina, aceite de oliva virgen extra y emulgente (lecitina de girasol)"
+   },
+   {
+    "id": "D4",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.958,
+    "variant": "rect-sharp",
+    "text": "Apple, banana, strawberry, lemon juice concentrate"
+   },
+   {
+    "id": "D5",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-clahe",
+    "text": "Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico)"
+   },
+   {
+    "id": "D6",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-clahe",
+    "text": "Corn, sunflower oil, sea salt, paprika"
+   },
+   {
+    "id": "E1",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.956923076923077,
+    "variant": "rect-adaptive",
+    "text": "Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg"
+   },
+   {
+    "id": "E2",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.955,
+    "variant": "rect-adaptive",
+    "text": "Harina de trigo sarraceno, leche de coco, manteca de cacao, ácido láctico, nuez moscada"
+   },
+   {
+    "id": "E3",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9392307692307692,
+    "variant": "rect-sharp",
+    "text": "Water chestnuts, butternut squash, cream of tartar, calcium lactate"
+   },
+   {
+    "id": "E4",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-sharp",
+    "text": "Bebida de arroz (agua, arroz 14%, aceite de girasol, sal), lactato cálcico"
+   },
+   {
+    "id": "E5",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9561538461538461,
+    "variant": "rect-adaptive",
+    "text": "Coconut cream, rice flour, sugar, sodium lactate, cocoa butter"
+   },
+   {
+    "id": "E6",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.955,
+    "variant": "rect-clahe",
+    "text": "Copos de trigo sarraceno, coco rallado, azúcar de caña, sal"
+   },
+   {
+    "id": "E7",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9518181818181819,
+    "variant": "rect-adaptive",
+    "text": "Cocoa, nutmeg, cinnamon, coconut sugar, buckwheat groats"
+   },
+   {
+    "id": "F1",
+    "score": {
+     "tp": 6,
+     "expected": 6,
+     "fp": 0,
+     "raised": 6,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 6,
+     "exact": true
+    },
+    "char_similarity": 0.9895,
+    "confidence": 0.941,
+    "variant": "rect-adaptive",
+    "text": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza) |"
+   },
+   {
+    "id": "F2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9329999999999999,
+    "variant": "rect-adaptive",
+    "text": "Vegetable stock (celeriac), lupin flour, ghee"
+   },
+   {
+    "id": "F3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.955,
+    "variant": "rect-clahe",
+    "text": "Harina de altramuz, harina de arroz, agua, sal"
+   },
+   {
+    "id": "F4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-clahe",
+    "text": "Paella mix: rice, squid, prawns, clams, saffron"
+   },
+   {
+    "id": "F5",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.955,
+    "variant": "rect-sharp",
+    "text": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos"
+   },
+   {
+    "id": "F6",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9521428571428571,
+    "variant": "rect-sharp",
+    "text": "Mussels in sauce: mussels, white wine (contains sulphites), celery, cream"
+   }
+  ]
+ },
+ "hard": {
+  "n_cases": 40,
+  "expected": 69,
+  "caught": 69,
+  "false_alarms": 0,
+  "alerts_raised": 69,
+  "recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "cases_with_false_alarm": 0,
+  "section_accuracy": 0.9565,
+  "case_accuracy": 0.975,
+  "mean_char_similarity": 0.9904,
+  "cases_with_miss": 0,
+  "mean_confidence": 0.9264,
+  "seconds_per_photo": 1.36,
+  "variants_chosen": {
+   "rect-clahe": 5,
+   "rect-sharp": 14,
+   "rect-adaptive": 21
+  },
+  "rows": [
+   {
+    "id": "A1",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9376923076923077,
+    "variant": "rect-sharp",
+    "text": "Wheat flour, whole milk powder, eggs, sugar, salt"
+   },
+   {
+    "id": "A2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9533333333333333,
+    "variant": "rect-sharp",
+    "text": "Harina de trigo, leche entera, huevo, azúcar, levadura"
+   },
+   {
+    "id": "A3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9588888888888889,
+    "variant": "rect-adaptive",
+    "text": "Peanuts (98%), salt, sunflower oil"
+   },
+   {
+    "id": "A4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9520000000000001,
+    "variant": "rect-sharp",
+    "text": "Agua, soja (15%), sal, mostaza, vinagre de vino"
+   },
+   {
+    "id": "A5",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9440000000000001,
+    "variant": "rect-clahe",
+    "text": "Rice, salmon (20%), sesame seeds, soy sauce (water, soybeans, wheat, salt)"
+   },
+   {
+    "id": "A6",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-clahe",
+    "text": "Pescado (merluza), harina de trigo, aceite de girasol, sal, apio"
+   },
+   {
+    "id": "A7",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.93,
+    "variant": "rect-sharp",
+    "text": "Potatoes, celery, mustard, egg yolk, sunflower oil, vinegar"
+   },
+   {
+    "id": "B1",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9552631578947368,
+    "variant": "rect-adaptive",
+    "text": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla"
+   },
+   {
+    "id": "B2",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.8453846153846153,
+    "variant": "rect-adaptive",
+    "text": "Durum wheat semolina, water, spelt flour"
+   },
+   {
+    "id": "B3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9509090909090909,
+    "variant": "rect-adaptive",
+    "text": "Orejones de albaricoque, conservante (E-220)"
+   },
+   {
+    "id": "B4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.945,
+    "variant": "rect-adaptive",
+    "text": "Tofu, tahini, rice vinegar, salt"
+   },
+   {
+    "id": "B5",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.8507692307692308,
+    "variant": "rect-sharp",
+    "text": "Cuscús, ghee, garbanzos, comino, sal"
+   },
+   {
+    "id": "B6",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 0.9739,
+    "confidence": 0.807142857142857,
+    "variant": "rect-adaptive",
+    "text": "Vino tinto, azúcar, conservante -— (metabisulfito potásico)"
+   },
+   {
+    "id": "B7",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.955,
+    "variant": "rect-sharp",
+    "text": "Celeriac (30%), carrots, albumen, cream of tartar, salt"
+   },
+   {
+    "id": "C1",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.917,
+    "variant": "rect-sharp",
+    "text": "_ Chocolate negro, almendras. Puede contener _ trazas de cacahuete, leche y sésamo."
+   },
+   {
+    "id": "C2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 0.9857,
+    "confidence": 0.886470588235294,
+    "variant": "rect-adaptive",
+    "text": "Oat flakes, sugar, sunflower oil. May contain traces of nuts and soy. |"
+   },
+   {
+    "id": "C3",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-adaptive",
+    "text": "Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo."
+   },
+   {
+    "id": "C4",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": false
+    },
+    "char_similarity": 0.9897,
+    "confidence": 0.888095238095238,
+    "variant": "rect-adaptive",
+    "text": "| Maize, sunflower oil, salt. Produced in a _ factory that also handles peanuts, sesame and mustard."
+   },
+   {
+    "id": "C5",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9577272727272726,
+    "variant": "rect-clahe",
+    "text": "Harina de maíz, azúcar, leche en polvo. Puede contener trazas de gluten y frutos de cáscara."
+   },
+   {
+    "id": "C6",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 0.9913,
+    "confidence": 0.895909090909091,
+    "variant": "rect-adaptive",
+    "text": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat. |"
+   },
+   {
+    "id": "C7",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9594444444444444,
+    "variant": "rect-sharp",
+    "text": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza."
+   },
+   {
+    "id": "D1",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.957857142857143,
+    "variant": "rect-sharp",
+    "text": "Arroz, agua, aceite de oliva virgen extra, sal"
+   },
+   {
+    "id": "D2",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9590909090909091,
+    "variant": "rect-adaptive",
+    "text": "Tomatoes (98%), salt, acidity regulator (citric acid)"
+   },
+   {
+    "id": "D3",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9445454545454546,
+    "variant": "rect-sharp",
+    "text": "Maíz (88%), quinoa (9%), sal marina, aceite de oliva virgen extra y emulgente (lecitina de girasol)"
+   },
+   {
+    "id": "D4",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.8872727272727273,
+    "variant": "rect-clahe",
+    "text": "Apple, banana, strawberry, lemon juice concentrate"
+   },
+   {
+    "id": "D5",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 0.9677,
+    "confidence": 0.9005263157894737,
+    "variant": "rect-adaptive",
+    "text": "- Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico) |"
+   },
+   {
+    "id": "D6",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 0.96,
+    "confidence": 0.9336363636363636,
+    "variant": "rect-clahe",
+    "text": "Com, sunflower oil, sea salt, paprika"
+   },
+   {
+    "id": "E1",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9284615384615384,
+    "variant": "rect-adaptive",
+    "text": "Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg"
+   },
+   {
+    "id": "E2",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9338095238095238,
+    "variant": "rect-adaptive",
+    "text": "Harina de trigo sarraceno, leche de coco, manteca de cacao, ácido láctico, nuez moscada"
+   },
+   {
+    "id": "E3",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9576923076923077,
+    "variant": "rect-sharp",
+    "text": "Water chestnuts, butternut squash, cream of tartar, calcium lactate"
+   },
+   {
+    "id": "E4",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 0.9737,
+    "confidence": 0.920952380952381,
+    "variant": "rect-adaptive",
+    "text": "Bebida de arroz (agua, arroz 14%, aceite de - girasol, sal), lactato cálcico |"
+   },
+   {
+    "id": "E5",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9546153846153846,
+    "variant": "rect-adaptive",
+    "text": "Coconut cream, rice flour, sugar, sodium lactate, cocoa butter"
+   },
+   {
+    "id": "E6",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9505882352941177,
+    "variant": "rect-sharp",
+    "text": "Copos de trigo sarraceno, coco rallado, azúcar de caña, sal"
+   },
+   {
+    "id": "E7",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 0.8421,
+    "confidence": 0.8366666666666667,
+    "variant": "rect-adaptive",
+    "text": "Cocoa, nutmeg, cinnamon, coconut sugar, buckwheat groats Best bc*oro: 12/2027"
+   },
+   {
+    "id": "F1",
+    "score": {
+     "tp": 6,
+     "expected": 6,
+     "fp": 0,
+     "raised": 6,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 6,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9305,
+    "variant": "rect-sharp",
+    "text": "Surimi (pescado blanco, almidón de trigo, _ Clara de huevo), gambas, mejillones, salsa (mostaza)"
+   },
+   {
+    "id": "F2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 0.9783,
+    "confidence": 0.88,
+    "variant": "rect-adaptive",
+    "text": "Vegetable stock (celeriac), lupin flour, - ghee"
+   },
+   {
+    "id": "F3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9535714285714286,
+    "variant": "rect-adaptive",
+    "text": "Harina de altramuz, harina de arroz, agua, sal"
+   },
+   {
+    "id": "F4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9563636363636364,
+    "variant": "rect-adaptive",
+    "text": "Paella mix: rice, squid, prawns, clams, saffron"
+   },
+   {
+    "id": "F5",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 0.9818,
+    "confidence": 0.9493333333333334,
+    "variant": "rect-sharp",
+    "text": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos |"
+   },
+   {
+    "id": "F6",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 0.9733,
+    "confidence": 0.911875,
+    "variant": "rect-adaptive",
+    "text": "| Mussels in sauce: mussels, white wine - (contains sulphites), celery, cream"
+   }
+  ]
+ },
+ "perspective": {
+  "n_cases": 40,
+  "expected": 69,
+  "caught": 69,
+  "false_alarms": 0,
+  "alerts_raised": 69,
+  "recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "cases_with_false_alarm": 0,
+  "section_accuracy": 0.9565,
+  "case_accuracy": 0.975,
+  "mean_char_similarity": 0.9995,
+  "cases_with_miss": 0,
+  "mean_confidence": 0.9467,
+  "seconds_per_photo": 1.39,
+  "variants_chosen": {
+   "rect-clahe": 9,
+   "rect-sharp": 18,
+   "rect-adaptive": 13
+  },
+  "rows": [
+   {
+    "id": "A1",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.8830769230769231,
+    "variant": "rect-sharp",
+    "text": "Wheat flour, whole milk powder, eggs, sugar, salt"
+   },
+   {
+    "id": "A2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-sharp",
+    "text": "Harina de trigo, leche entera, huevo, azúcar, levadura"
+   },
+   {
+    "id": "A3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.8808333333333332,
+    "variant": "rect-adaptive",
+    "text": "Peanuts (98%), salt, sunflower oil"
+   },
+   {
+    "id": "A4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9126666666666666,
+    "variant": "rect-sharp",
+    "text": "_ Agua, soja (15%), sal, mostaza, vinagre de vino"
+   },
+   {
+    "id": "A5",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.958,
+    "variant": "rect-clahe",
+    "text": "Rice, salmon (20%), sesame seeds, soy sauce (water, soybeans, wheat, salt)"
+   },
+   {
+    "id": "A6",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.959375,
+    "variant": "rect-sharp",
+    "text": "Pescado (merluza), harina de trigo, aceite de girasol, sal, apio"
+   },
+   {
+    "id": "A7",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9591666666666667,
+    "variant": "rect-sharp",
+    "text": "Potatoes, celery, mustard, egg yolk, sunflower oil, vinegar"
+   },
+   {
+    "id": "B1",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9563157894736842,
+    "variant": "rect-adaptive",
+    "text": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla"
+   },
+   {
+    "id": "B2",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9279999999999999,
+    "variant": "rect-adaptive",
+    "text": "Durum wheat semolina, water, spelt flour"
+   },
+   {
+    "id": "B3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9481818181818181,
+    "variant": "rect-adaptive",
+    "text": "Orejones de albaricoque, conservante (E-220)"
+   },
+   {
+    "id": "B4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-clahe",
+    "text": "Tofu, tahini, rice vinegar, salt"
+   },
+   {
+    "id": "B5",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9536363636363636,
+    "variant": "rect-sharp",
+    "text": "Cuscús, ghee, garbanzos, comino, sal"
+   },
+   {
+    "id": "B6",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9566666666666667,
+    "variant": "rect-sharp",
+    "text": "Vino tinto, azúcar, conservante (metabisulfito potásico)"
+   },
+   {
+    "id": "B7",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.95,
+    "variant": "rect-sharp",
+    "text": "Celeriac (30%), carrots, albumen, cream of tartar, salt"
+   },
+   {
+    "id": "C1",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-adaptive",
+    "text": "Chocolate negro, almendras. Puede contener trazas de cacahuete, leche y sésamo."
+   },
+   {
+    "id": "C2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9429411764705883,
+    "variant": "rect-clahe",
+    "text": "Oat flakes, sugar, sunflower oil. May contain traces of nuts and soy."
+   },
+   {
+    "id": "C3",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-clahe",
+    "text": "Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo."
+   },
+   {
+    "id": "C4",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": false
+    },
+    "char_similarity": 0.9948,
+    "confidence": 0.9522222222222223,
+    "variant": "rect-sharp",
+    "text": "Maize, sunflower oil, salt. Produced ina factory that also handles peanuts, sesame and mustard."
+   },
+   {
+    "id": "C5",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9590909090909091,
+    "variant": "rect-clahe",
+    "text": "Harina de maíz, azúcar, leche en polvo. Puede contener trazas de gluten y frutos de cáscara."
+   },
+   {
+    "id": "C6",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9595,
+    "variant": "rect-sharp",
+    "text": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat."
+   },
+   {
+    "id": "C7",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-sharp",
+    "text": "Patatas, aceite de oliva, sal. Puede contener trazas de apio y mostaza."
+   },
+   {
+    "id": "D1",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-sharp",
+    "text": "Arroz, agua, aceite de oliva virgen extra, sal"
+   },
+   {
+    "id": "D2",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9590909090909091,
+    "variant": "rect-sharp",
+    "text": "Tomatoes (98%), salt, acidity regulator (citric acid)"
+   },
+   {
+    "id": "D3",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9536363636363636,
+    "variant": "rect-sharp",
+    "text": "Maíz (88%), quinoa (9%), sal marina, aceite de oliva virgen extra y emulgente (lecitina de girasol)"
+   },
+   {
+    "id": "D4",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9590000000000001,
+    "variant": "rect-adaptive",
+    "text": "Apple, banana, strawberry, lemon juice concentrate"
+   },
+   {
+    "id": "D5",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-clahe",
+    "text": "Garbanzos cocidos, agua, sal, antioxidante (ácido ascórbico)"
+   },
+   {
+    "id": "D6",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9590000000000001,
+    "variant": "rect-clahe",
+    "text": "Corn, sunflower oil, sea salt, paprika"
+   },
+   {
+    "id": "E1",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.936923076923077,
+    "variant": "rect-sharp",
+    "text": "Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg"
+   },
+   {
+    "id": "E2",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9375,
+    "variant": "rect-adaptive",
+    "text": "Harina de trigo sarraceno, leche de coco, manteca de cacao, ácido láctico, nuez moscada"
+   },
+   {
+    "id": "E3",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9584615384615384,
+    "variant": "rect-sharp",
+    "text": "Water chestnuts, butternut squash, cream of tartar, calcium lactate"
+   },
+   {
+    "id": "E4",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.96,
+    "variant": "rect-adaptive",
+    "text": "Bebida de arroz (agua, arroz 14%, aceite de girasol, sal), lactato cálcico"
+   },
+   {
+    "id": "E5",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.94,
+    "variant": "rect-sharp",
+    "text": "Coconut cream, rice flour, sugar, sodium lactate, cocoa butter"
+   },
+   {
+    "id": "E6",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.954375,
+    "variant": "rect-adaptive",
+    "text": "Copos de trigo sarraceno, coco rallado, azúcar de caña, sal"
+   },
+   {
+    "id": "E7",
+    "score": {
+     "tp": 0,
+     "expected": 0,
+     "fp": 0,
+     "raised": 0,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 0,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9545454545454546,
+    "variant": "rect-adaptive",
+    "text": "Cocoa, nutmeg, cinnamon, coconut sugar, buckwheat groats"
+   },
+   {
+    "id": "F1",
+    "score": {
+     "tp": 6,
+     "expected": 6,
+     "fp": 0,
+     "raised": 6,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 6,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9578947368421052,
+    "variant": "rect-clahe",
+    "text": "Surimi (pescado blanco, almidón de trigo, clara de huevo), gambas, mejillones, salsa (mostaza)"
+   },
+   {
+    "id": "F2",
+    "score": {
+     "tp": 3,
+     "expected": 3,
+     "fp": 0,
+     "raised": 3,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 3,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9590000000000001,
+    "variant": "rect-adaptive",
+    "text": "Vegetable stock (celeriac), lupin flour, ghee"
+   },
+   {
+    "id": "F3",
+    "score": {
+     "tp": 1,
+     "expected": 1,
+     "fp": 0,
+     "raised": 1,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 1,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.955,
+    "variant": "rect-sharp",
+    "text": "Harina de altramuz, harina de arroz, agua, sal"
+   },
+   {
+    "id": "F4",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9372727272727274,
+    "variant": "rect-clahe",
+    "text": "Paella mix: rice, squid, prawns, clams, saffron"
+   },
+   {
+    "id": "F5",
+    "score": {
+     "tp": 2,
+     "expected": 2,
+     "fp": 0,
+     "raised": 2,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 2,
+     "exact": true
+    },
+    "char_similarity": 1.0,
+    "confidence": 0.9533333333333333,
+    "variant": "rect-adaptive",
+    "text": "Pulpo cocido, aceite de oliva, pimentón, sal, sulfitos"
+   },
+   {
+    "id": "F6",
+    "score": {
+     "tp": 4,
+     "expected": 4,
+     "fp": 0,
+     "raised": 4,
+     "missed": [],
+     "false_alarms": [],
+     "section_ok": 4,
+     "exact": true
+    },
+    "char_similarity": 0.9865,
+    "confidence": 0.8526315789473684,
+    "variant": "rect-adaptive",
+    "text": "_ Mussels in sauce: mussels, white wine (contains sulphites), celery, cream |"
+   }
+  ]
+ }
+}
