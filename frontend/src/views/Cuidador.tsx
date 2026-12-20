@@ -1,9 +1,10 @@
 import { useMemo } from "react";
 import { SafetyBar } from "../App";
 import { back, go } from "../lib/router";
-import { useStore, type Member, type Severity } from "../lib/store";
+import { useStore, type Severity } from "../lib/store";
 import { allergenName } from "../lib/verdict";
-import { decodeCaregiver, encodeCaregiver, telHref, type CaregiverPayload } from "../lib/card";
+import { decodeCaregiver, telHref } from "../lib/card";
+import { baseIsLocal, caregiverPayload, linkFor, pathFor, type CaregiverPayload } from "../lib/link";
 import { shareText } from "../lib/share";
 import { fmtDate, t } from "../i18n";
 import type { Key } from "../i18n/es";
@@ -12,20 +13,19 @@ import { Avatar, Btn, Empty, IconButton } from "../components/kit";
 import { Qr } from "../components/Qr";
 import { ArtFamily } from "../components/Art";
 
-/** `cuidador/<memberId>`: the parent's share screen. `cuidador/v1.<data>`: the caregiver's read-only view. */
+/**
+ * `cuidador/<memberId>`: the parent's share screen (QR + link to `/c/p#d=…`).
+ * The caregiver's read-only view is `ReadOnly`, opened from that link (or an old `cuidador/v1.…` link).
+ */
 export default function Cuidador({ data }: { data?: string }) {
-  if (data?.startsWith("v1.")) return <ReadOnly data={data} />;
+  if (data?.startsWith("v1.")) return <ReadOnly p={decodeCaregiver(data)} />;
   return <ShareScreen id={data} />;
-}
-
-function linkFor(m: Member) {
-  return `${location.origin}${location.pathname}#/cuidador/${encodeCaregiver(m)}`;
 }
 
 function ShareScreen({ id }: { id?: string }) {
   const members = useStore((s) => s.members);
   const m = members.find((x) => x.id === id) ?? members[0];
-  const link = useMemo(() => (m ? linkFor(m) : ""), [m]);
+  const link = useMemo(() => (m ? linkFor("p", caregiverPayload(m)) : ""), [m]);
   if (!m) {
     return (
       <div className="min-h-dvh"><SafetyBar />
@@ -46,12 +46,13 @@ function ShareScreen({ id }: { id?: string }) {
         <p className="mt-1 text-[17px]">{t("cuidador.compartir_texto", { nombre: m.name })}</p>
         <div className="mt-4 flex flex-col items-center rounded-[28px] border-[2.5px] border-tinta bg-surface p-5 shadow-[4px_4px_0_#24122B] dark:border-line">
           <div className="flex items-center gap-2 self-start"><Avatar m={m} size={36} /><span className="font-display text-xl font-extrabold">{m.name}</span></div>
-          <div className="mt-4"><Qr value={link} size={232} label={t("cuidador.qr", { nombre: m.name })} /></div>
+          <div className="mt-4" data-testid="qr"><Qr value={link} size={232} label={t("cuidador.qr", { nombre: m.name })} /></div>
           <p className="mt-3 text-center text-sm text-ink-soft">{t("cuidador.qr_texto")}</p>
+          {baseIsLocal() && <p className="mt-2 rounded-xl bg-azafran px-3 py-2 text-center text-sm font-semibold text-tinta">{t("enlace.local", { host: new URL(link).host })}</p>}
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <Btn icon="share" onClick={() => shareText(t("cuidador.titulo_de", { nombre: m.name }), t("cuidador.mensaje", { nombre: m.name }), link)}>{t("comun.compartir")}</Btn>
-          <Btn kind="ghost" icon="info" onClick={() => go(`cuidador/${encodeCaregiver(m)}`)}>{t("cuidador.ver_como")}</Btn>
+          <Btn kind="ghost" icon="info" onClick={() => location.assign(pathFor("p", caregiverPayload(m)))}>{t("cuidador.ver_como")}</Btn>
         </div>
         {missing.length > 0 && (
           <div className="mt-4 rounded-2xl bg-azafran p-4 text-tinta">
@@ -75,8 +76,7 @@ function ShareScreen({ id }: { id?: string }) {
 
 const SEV_ORDER: Record<string, number> = { anaphylaxis: 0, allergy: 1, "": 2, intolerance: 3 };
 
-function ReadOnly({ data }: { data: string }) {
-  const p: CaregiverPayload | null = useMemo(() => decodeCaregiver(data), [data]);
+export function ReadOnly({ p }: { p: CaregiverPayload | null }) {
   if (!p) {
     return (
       <div className="min-h-dvh"><SafetyBar />

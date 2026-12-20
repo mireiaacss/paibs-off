@@ -6,6 +6,7 @@ const jsqrPath = createRequire(import.meta.url).resolve("jsqr/dist/jsQR.js");
 
 /** Rasterise the QR <svg> in the page and decode it with jsQR. */
 async function decodeQr(page: Page): Promise<string> {
+  await page.locator("[data-testid=qr] svg").first().waitFor();
   await page.addScriptTag({ path: jsqrPath });
   return page.evaluate(async () => {
     const svg = document.querySelector("[data-testid=qr] svg") as SVGSVGElement;

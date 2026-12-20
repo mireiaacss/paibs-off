@@ -5,6 +5,7 @@ import { useStore, type Member } from "../lib/store";
 import { allergenName } from "../lib/verdict";
 import { CARD_ALLERGEN, CARD_LANGS, CARD_TEXT, LABEL_LANGS, LABEL_WORDS, MAY_CONTAIN, cardPlainText, cardSeverity, type CardLang, type LabelLang } from "../lib/card";
 import { shareText } from "../lib/share";
+import { baseIsLocal, cardPayload, linkFor } from "../lib/link";
 import { canSpeak, speak, stopSpeaking } from "../lib/feedback";
 import { t } from "../i18n";
 import { AllergenIcon, Icon } from "../components/Icons";
@@ -26,6 +27,7 @@ export default function Tarjeta({ id }: { id?: string }) {
     const locale = CARD_LANGS.find((l) => l.id === lang)!.locale;
     if (speak(cardPlainText(m, lang).replace(/•/g, ""), locale, () => setSpeaking(false))) setSpeaking(true);
   };
+  const link = m ? linkFor("t", cardPayload(m, lang)) : "";
   const setLang = (l: CardLang) => go(`tarjeta/${m?.id ?? ""}?lang=${l}`, { replace: true });
 
   return (
@@ -62,7 +64,7 @@ export default function Tarjeta({ id }: { id?: string }) {
 
           <div className={`no-print mt-4 grid gap-2 px-4 ${canSpeak() ? "grid-cols-4" : "grid-cols-3"}`}>
             {canSpeak() && <Action icon="speaker" label={speaking ? t("tarjeta.parar") : t("tarjeta.leer")} onClick={read} pressed={speaking} />}
-            <Action icon="share" label={t("comun.compartir")} onClick={() => shareText(CARD_TEXT[lang].title, cardPlainText(m, lang))} />
+            <Action icon="share" label={t("comun.compartir")} onClick={() => shareText(CARD_TEXT[lang].title, cardPlainText(m, lang), link)} />
             <Action icon="qr" label={t("tarjeta.qr")} onClick={() => setQr(true)} />
             <Action icon="print" label={t("tarjeta.imprimir")} onClick={() => window.print()} />
           </div>
@@ -72,8 +74,9 @@ export default function Tarjeta({ id }: { id?: string }) {
 
           <div className="text-ink">
             <Sheet open={qr} onClose={() => setQr(false)} title={t("tarjeta.qr_titulo")}>
-              <div className="grid place-items-center py-2"><Qr value={cardPlainText(m, lang)} size={320} level="L" label={t("tarjeta.qr_titulo")} /></div>
-              <p className="mt-3 text-center text-ink-soft">{t("tarjeta.qr_texto")}</p>
+              <div className="grid place-items-center py-2" data-testid="qr"><Qr value={link} size={300} level="M" label={t("tarjeta.qr_titulo")} /></div>
+              <p className="mt-3 text-center text-ink-soft">{t("tarjeta.qr_texto", { idioma: CARD_LANGS.find((l) => l.id === lang)!.name })}</p>
+              {baseIsLocal() && <p className="mt-2 rounded-xl bg-azafran px-3 py-2 text-center text-sm font-semibold text-tinta">{t("enlace.local", { host: new URL(link).host })}</p>}
             </Sheet>
           </div>
         </>
@@ -91,7 +94,7 @@ function Action({ icon, label, onClick, pressed }: { icon: "share" | "qr" | "pri
 }
 
 /** The card itself: the language of the place, large type, for a waiter to read at arm's length. */
-function Card({ m, lang }: { m: Member; lang: CardLang }) {
+export function Card({ m, lang }: { m: Member; lang: CardLang }) {
   const c = CARD_TEXT[lang];
   const locale = CARD_LANGS.find((l) => l.id === lang)!.locale;
   return (

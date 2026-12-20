@@ -456,7 +456,7 @@ export const es = {
   "tarjeta.imprimir": "Imprimir",
   "tarjeta.nota": "Enséñala al pedir. Está en el idioma del sitio donde estás, no en el de la app. Traducciones hechas por el equipo de Ojo.",
   "tarjeta.qr_titulo": "Tarjeta en QR",
-  "tarjeta.qr_texto": "Quien lo escanee verá el texto de la tarjeta en su móvil. No hace falta internet.",
+  "tarjeta.qr_texto": "Quien lo escanee abrirá esta tarjeta en su móvil, en {idioma}. No necesita la app ni registrarse.",
   "viaje.titulo": "Modo viaje",
   "viaje.texto": "Ojo lee etiquetas en español, inglés, francés, italiano, alemán y portugués. Para mirar tú: estas son las palabras que tienes que buscar.",
   "viaje.elige_idioma": "Elige francés, italiano, alemán, portugués o inglés para ver las palabras que buscar en las etiquetas.",
@@ -466,7 +466,7 @@ export const es = {
   "cuidador.compartir_titulo": "Perfil para cuidadores",
   "cuidador.compartir_texto": "Un enlace de solo lectura con las alergias de {nombre}, tus notas y tus contactos, para abuelos, el colegio o la canguro.",
   "cuidador.qr": "QR del perfil de {nombre}",
-  "cuidador.qr_texto": "Escanéalo con la cámara del móvil para abrir el perfil.",
+  "cuidador.qr_texto": "Quien lo escanee verá el perfil en su móvil, solo para leer. No necesita la app ni registrarse.",
   "cuidador.titulo_de": "Alergias de {nombre}",
   "cuidador.mensaje": "Te paso el perfil de alergias de {nombre}. Ábrelo si lo necesitas:",
   "cuidador.ver_como": "Vista previa",
@@ -613,6 +613,11 @@ export const es = {
   "alertas.de_tu_familia": "Alérgeno de tu familia",
   "alertas.retirada": "Alerta retirada",
   "alertas.ampliacion_tag": "Ampliación",
+  "enlace.local": "Este enlace apunta a {host}, que solo funciona en tu red. Cuando la app esté publicada, el QR abrirá la dirección pública.",
+  "enlace.roto_titulo": "Este enlace está incompleto",
+  "enlace.roto_texto": "Puede que se haya cortado al copiarlo. Pide que te lo vuelvan a enviar.",
+  "enlace.hecho_con": "Tarjeta hecha con Ojo. Abrir la app",
+  "enlace.idioma": "Idioma de la tarjeta",
 } as const;
 
 export type Key = keyof typeof es;
