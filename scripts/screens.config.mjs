@@ -25,7 +25,7 @@ const twoProducts = () => {
 const firstMember = () => `familia/${JSON.parse(localStorage.getItem("ojo.state.v2")).members[0].id}`;
 
 export const SHOTS = [
-  { name: "01-inicio", hash: "inicio" },
+  { name: "01-inicio", hash: "inicio", wait: 1200 },
   { name: "01-inicio-full", hash: "inicio", full: true, only: "phone" },
   { name: "02-escanear", hash: "escanear" },
   { name: "02-escanear-texto", hash: "escanear?modo=texto" },
@@ -47,6 +47,15 @@ export const SHOTS = [
   { name: "08-comparar-vista", hash: "inicio", action: toHash(twoProducts) },
   { name: "09-familia", hash: "familia" },
   { name: "09-familia-editar", hash: "inicio", full: true, only: "phone", action: toHash(firstMember) },
+  { name: "10-alertas", hash: "alertas", wait: 1200 },
+  { name: "10-alertas-full", hash: "alertas", full: true, only: "phone", wait: 1200 },
+  { name: "10-resultado-alerta", hash: "inicio", wait: 800, action: toHash(() => "resultado/demo-8435257023144") },
+  { name: "11-explorar", hash: "explorar", wait: 800 },
+  { name: "11-explorar-galletas", hash: "explorar?cat=en:biscuits", wait: 1000 },
+  { name: "11-explorar-sin-filtro", hash: "explorar?cat=en:biscuits", wait: 1000, only: "phone", action: async (p) => {
+      await p.getByRole("switch").click({ force: true });
+      await p.waitForTimeout(800);
+  } },
   { name: "04-inicio-oscuro", hash: "inicio", dark: true },
   { name: "00-vacio", hash: "inicio", query: "?" },
 ];

@@ -22,7 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import Field, ValidationError
 
-from . import additives, aesan, db, freshness, llm, ocr, off_client, photo_quality, pipeline, priors, settings
+from . import additives, aesan, db, explore, freshness, llm, ocr, off_client, photo_quality, pipeline, priors, settings
 from .embeddings import get_dense_embedder
 from .ontology import get_ontology
 from .schemas import Profile, ProfileIn, TextScanRequest
@@ -173,6 +173,21 @@ def demo():
 def category_priors():
     """The whole n>=30 prior table (234 kB), cached by the PWA so hints work offline."""
     return priors.load()
+
+
+@app.get("/api/explore/categories")
+def explore_categories():
+    return explore.categories()
+
+
+@app.get("/api/explore")
+def explore_products(category: str | None = None, q: str = "", avoid: str = "", exclusions: str = "",
+                     family: bool = True, sort: str = "nutri", limit: int = 40, offset: int = 0):
+    """Browse the shipped OFF Spain index; `avoid` = comma-separated EU allergen keys of the whole family."""
+    if not category and not q.strip():
+        raise HTTPException(422, "category or q is required")
+    return explore.explore(category, q, [a for a in avoid.split(",") if a], [e for e in exclusions.split("|") if e],
+                           family_only=family, sort=sort, limit=max(1, min(limit, 100)), offset=max(0, offset))
 
 
 @app.get("/api/alerts/aesan")
