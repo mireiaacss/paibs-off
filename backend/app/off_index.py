@@ -3,8 +3,9 @@ Local Open Food Facts Spain index (built by scripts/build_off_subset.py).
 
 Two files can back it:
   data/off_es/off_es.sqlite        full Spain index (local builds; git-ignored)
-  data/off_es/alternatives.sqlite  trimmed copy shipped with the app (committed, a few MB)
-The full index is used when present. Both have the same `products` / `product_categories` tables.
+  data/off_es/alternatives.sqlite  trimmed copy used by the app; committed xz-compressed as
+                                   alternatives.sqlite.xz (2.3 MB) and unpacked here on first use
+The full index is used for analysis when present; the app's alternatives prefer the trimmed one. Both have the same `products` / `product_categories` tables.
 """
 from __future__ import annotations
 
@@ -18,14 +19,45 @@ from . import settings
 
 FULL = settings.DATA_DIR / "off_es" / "off_es.sqlite"
 TRIMMED = settings.DATA_DIR / "off_es" / "alternatives.sqlite"
+TRIMMED_XZ = TRIMMED.with_name(TRIMMED.name + ".xz")
 JSON_COLS = ("categories", "allergens_tags", "traces_tags", "additives_tags")
 
 
+def _unpack_trimmed() -> None:
+    """Unpack the committed .xz once (atomic rename, so concurrent workers never see half a file)."""
+    if TRIMMED.exists() or not TRIMMED_XZ.exists():
+        return
+    import lzma
+    import shutil
+    tmp = TRIMMED.with_name(f"{TRIMMED.name}.{os.getpid()}.tmp")
+    try:
+        with lzma.open(TRIMMED_XZ) as src, open(tmp, "wb") as dst:
+            shutil.copyfileobj(src, dst, 1 << 20)
+        os.replace(tmp, TRIMMED)
+    except OSError:
+        tmp.unlink(missing_ok=True)
+
+
 def path() -> Path | None:
+    """The index for analysis: the full one if built, else the shipped trimmed one."""
     forced = os.environ.get("PAIBS_OFF_INDEX")
     if forced:
         return Path(forced) if Path(forced).exists() else None
+    if not FULL.exists():
+        _unpack_trimmed()
     for p in (FULL, TRIMMED):
+        if p.exists():
+            return p
+    return None
+
+
+def app_path() -> Path | None:
+    """The index the app's alternatives use: the trimmed one (precomputed verdicts), else the full one."""
+    forced = os.environ.get("PAIBS_OFF_INDEX")
+    if forced:
+        return Path(forced) if Path(forced).exists() else None
+    _unpack_trimmed()
+    for p in (TRIMMED, FULL):
         if p.exists():
             return p
     return None
@@ -63,7 +95,8 @@ def ingredients(p: dict) -> tuple[str, str]:
 
 
 def by_category(tag: str, limit: int = 400) -> list[dict]:
-    con = connection()
+    p = app_path()
+    con = _connect(str(p)) if p else None
     if con is None:
         return []
     rows = con.execute("""SELECT p.* FROM product_categories c JOIN products p ON p.code = c.code
@@ -79,11 +112,14 @@ def get(code: str) -> dict | None:
     return row_to_product(r) if r else None
 
 
-def meta() -> dict:
-    con = connection()
-    if con is None:
-        return {}
+@lru_cache(maxsize=4)
+def _meta(p: str) -> dict:
     try:
-        return {k: json.loads(v) for k, v in con.execute("SELECT key, value FROM meta")}
+        return {k: json.loads(v) for k, v in _connect(p).execute("SELECT key, value FROM meta")}
     except sqlite3.Error:
         return {}
+
+
+def meta(app: bool = False) -> dict:
+    p = app_path() if app else path()
+    return _meta(str(p)) if p else {}

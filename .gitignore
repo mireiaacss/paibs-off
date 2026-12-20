@@ -15,3 +15,4 @@ frontend/dist/
 # Open Food Facts raw download and local index (rebuild with scripts/build_off_subset.py)
 data/raw/
 data/off_es/*.sqlite
+data/off_es/audit.parquet

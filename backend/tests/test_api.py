@@ -69,7 +69,8 @@ def test_barcode_scan_offline_snapshot(client):
     assert r["product"]["source"] == "snapshot"
     assert r["verdict"]["overall"] == "CONTAINS"
     assert r["crosscheck"]["status"] == "unavailable"
-    assert r["alternatives"]["status"] == "offline"
+    # v2 (A4): alternatives come from the shipped OFF Spain index even with no connection
+    assert r["alternatives"]["status"] in {"ok", "none_found"} and r["alternatives"]["source"] == "local"
 
 
 def test_photo_scan_quality_gate_and_dual_verification(client, blurry_label, sharp_label):

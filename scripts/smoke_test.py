@@ -70,9 +70,12 @@ def main() -> int:
     print("2. Alternatives")
     alts = r.get("alternatives") or {}
     status = alts.get("status")
-    ok_status = status in {"ok", "none_found"} or (not args.live and status == "offline")
+    ok_status = status in {"ok", "none_found"}
     check("alternatives step ran", ok_status, f"status={status}, source={alts.get('source', 'live')}, "
           f"{len(alts.get('alternatives', []))} shown")
+    if not args.live:
+        check("offline alternatives come from the local index", alts.get("source") == "local" and
+              bool(alts.get("alternatives")), f"source={alts.get('source')}")
     for a in alts.get("alternatives", []):
         txt = (a.get("ingredients_text") or "").lower()
         if re.search(r"\bleche\b|\bmilk\b|\btrigo\b|\bwheat\b", txt):
