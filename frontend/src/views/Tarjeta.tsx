@@ -5,6 +5,7 @@ import { useStore, type Member } from "../lib/store";
 import { allergenName } from "../lib/verdict";
 import { CARD_ALLERGEN, CARD_LANGS, CARD_TEXT, LABEL_LANGS, LABEL_WORDS, MAY_CONTAIN, cardPlainText, cardSeverity, type CardLang, type LabelLang } from "../lib/card";
 import { shareText } from "../lib/share";
+import { canSpeak, speak, stopSpeaking } from "../lib/feedback";
 import { t } from "../i18n";
 import { AllergenIcon, Icon } from "../components/Icons";
 import { Avatar, Btn, Empty, IconButton, Sheet } from "../components/kit";
@@ -18,6 +19,13 @@ export default function Tarjeta({ id }: { id?: string }) {
   const m = members.find((x) => x.id === id) ?? members[0];
   const lang = (CARD_LANGS.find((l) => l.id === route.query.get("lang"))?.id ?? "es") as CardLang;
   const [qr, setQr] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const read = () => {
+    if (!m) return;
+    if (speaking) { stopSpeaking(); setSpeaking(false); return; }
+    const locale = CARD_LANGS.find((l) => l.id === lang)!.locale;
+    if (speak(cardPlainText(m, lang).replace(/•/g, ""), locale, () => setSpeaking(false))) setSpeaking(true);
+  };
   const setLang = (l: CardLang) => go(`tarjeta/${m?.id ?? ""}?lang=${l}`, { replace: true });
 
   return (
@@ -52,7 +60,8 @@ export default function Tarjeta({ id }: { id?: string }) {
 
           <Card m={m} lang={lang} />
 
-          <div className="no-print mt-4 grid grid-cols-3 gap-2 px-4">
+          <div className={`no-print mt-4 grid gap-2 px-4 ${canSpeak() ? "grid-cols-4" : "grid-cols-3"}`}>
+            {canSpeak() && <Action icon="speaker" label={speaking ? t("tarjeta.parar") : t("tarjeta.leer")} onClick={read} pressed={speaking} />}
             <Action icon="share" label={t("comun.compartir")} onClick={() => shareText(CARD_TEXT[lang].title, cardPlainText(m, lang))} />
             <Action icon="qr" label={t("tarjeta.qr")} onClick={() => setQr(true)} />
             <Action icon="print" label={t("tarjeta.imprimir")} onClick={() => window.print()} />
@@ -73,9 +82,9 @@ export default function Tarjeta({ id }: { id?: string }) {
   );
 }
 
-function Action({ icon, label, onClick }: { icon: "share" | "qr" | "print"; label: string; onClick: () => void }) {
+function Action({ icon, label, onClick, pressed }: { icon: "share" | "qr" | "print" | "speaker"; label: string; onClick: () => void; pressed?: boolean }) {
   return (
-    <button onClick={onClick} className="press flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl bg-white/10 font-semibold">
+    <button onClick={onClick} aria-pressed={pressed} className="press flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl bg-white/10 font-semibold">
       <Icon name={icon} size={24} />{label}
     </button>
   );

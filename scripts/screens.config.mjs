@@ -88,5 +88,26 @@ export const SHOTS = [
       await p.waitForTimeout(600);
   } },
   { name: "04-inicio-oscuro", hash: "inicio", dark: true },
-  { name: "00-vacio", hash: "inicio", query: "?" },
+  { name: "15-bienvenida", hash: "inicio", query: "?" },
+  { name: "15-bienvenida-persona", hash: "inicio", query: "?", only: "phone", full: true, action: async (p) => {
+      await p.getByRole("button", { name: "Empezar" }).click();
+      await p.getByLabel("Tu nombre (opcional)").fill("Elena");
+      await p.getByRole("button", { name: "Siguiente" }).click();
+      await p.getByLabel("Nombre", { exact: true }).fill("Lucía");
+      for (const a of ["Leche", "Frutos de cáscara"]) await p.getByRole("button", { name: a, exact: true }).first().click();
+      await p.getByRole("button", { name: "Frutos de cáscara", exact: true }).last().click();
+  } },
+  { name: "15-bienvenida-listo", hash: "inicio", query: "?", only: "phone", action: async (p) => {
+      await p.getByRole("button", { name: "Empezar" }).click();
+      await p.getByLabel("Tu nombre (opcional)").fill("Elena");
+      await p.getByRole("button", { name: "Siguiente" }).click();
+      await p.getByRole("button", { name: "Lo haré después" }).click();
+  } },
+  { name: "16-ajustes", hash: "ajustes", full: true, only: "phone" },
+  { name: "16-lupa", hash: "ajustes", only: "phone", action: async (p) => {
+      await p.getByRole("switch", { name: /Modo lupa/ }).click({ force: true });
+      await p.evaluate(() => { location.hash = "inicio"; });
+      await p.waitForTimeout(800);
+  } },
+  { name: "16-benchmark", hash: "benchmark", full: true, only: "phone", wait: 800 },
 ];

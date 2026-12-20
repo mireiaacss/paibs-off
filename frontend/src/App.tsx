@@ -39,6 +39,7 @@ export default function App() {
   const settings = useStore((s) => s.settings);
   const demo = useStore((s) => s.demo);
   const basketCount = useStore((s) => s.basket.length);
+  const members = useStore((s) => s.members.length);
   const [booting, setBooting] = useState(() => new URLSearchParams(location.search).get("demo") === "1" && !demo);
   const [splash, setSplash] = useState(() => !sessionStorage.getItem("ojo.splash"));
 
@@ -68,7 +69,9 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0); }, [route.path]);
 
   if (splash || booting) return <Splash />;
-  const name = route.name;
+  // First run: show the welcome, except for links meant for someone else (caregiver profile) or the benchmark.
+  const firstRun = !settings.onboarded && !demo && members === 0 && !["onboarding", "cuidador", "benchmark"].includes(route.name);
+  const name = firstRun ? "onboarding" : route.name;
   const bare = BARE.has(name);
 
   return (

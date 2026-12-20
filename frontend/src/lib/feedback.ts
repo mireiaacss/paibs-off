@@ -28,12 +28,14 @@ export function sound(kind: "contains" | "caution" | "ok") {
 }
 
 export const canSpeak = () => "speechSynthesis" in window;
-export function speak(text: string) {
+/** Read aloud with the device's own voices (no network). `lang` lets the restaurant card speak French, German… */
+export function speak(text: string, lang = locale(), onEnd?: () => void) {
   if (!canSpeak()) return false;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = locale();
-  const voice = speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").startsWith(locale().slice(0, 2)));
+  u.lang = lang;
+  if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
+  const voice = speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").startsWith(lang.slice(0, 2)));
   if (voice) u.voice = voice;
   u.rate = 0.98;
   speechSynthesis.speak(u);
