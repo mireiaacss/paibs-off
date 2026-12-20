@@ -3,33 +3,41 @@ import { api } from "../lib/api";
 import { go } from "../lib/router";
 import { useStore, type Member } from "../lib/store";
 import { allergenLower } from "../lib/verdict";
-import { fmtList, fmtNum, t } from "../i18n";
+import { fmtList, fmtNum, t, useLang } from "../i18n";
 import { AllergenIcon, Icon } from "../components/Icons";
 import { Avatar, Btn, errorText, PageHeader } from "../components/kit";
 
 interface Item {
   text: string; contains: string[]; may_contain: string[]; unclear: { span: string; possible: string[] }[];
-  dishes: { dish: string; allergens: string[] }[]; typical: string[];
+  dishes: { dish: string; allergens: string[]; always: string[]; often: string[]; receta: string }[];
+  typical: string[]; typical_always: string[]; typical_often: string[]; unknown: boolean;
 }
 type Mode = "menu" | "recipe";
 type Level = "contains" | "ask" | "none";
 interface Line { m: Member; level: Level; text: string }
 
-/** Per person: what the text says (contains), what to ask about (may contain, unclear words, typical recipe), or nothing found. */
-export function readItem(it: Item, m: Member): Line {
-  const mine = (xs: string[]) => xs.filter((a) => m.allergens.includes(a));
+/**
+ * Per person: what the text says (contains), what to ask about (may contain, the dish's usual recipe,
+ * unclear words, an unknown dish), or nothing found. Never "you can eat it".
+ */
+export function readItem(it: Item, m: Member, mode: Mode = "menu"): Line {
+  const mine = (xs: string[] = []) => xs.filter((a) => m.allergens.includes(a));
+  const list = (xs: string[]) => fmtList(xs.map(allergenLower));
   const c = mine(it.contains);
-  if (c.length) return { m, level: "contains", text: t("receta.lleva", { que: fmtList(c.map(allergenLower)) }) };
-  const may = mine(it.may_contain), typ = mine(it.typical);
-  const covered = new Set([...may, ...typ]);
+  if (c.length) return { m, level: "contains", text: t("receta.lleva", { que: list(c) }) };
+  const may = mine(it.may_contain), always = mine(it.typical_always), often = mine(it.typical_often);
+  const covered = new Set([...may, ...always, ...often]);
   const unc = it.unclear.filter((u) => mine(u.possible).some((a) => !covered.has(a)));
   const ex = m.custom_exclusions.filter((e) => it.text.toLocaleLowerCase().includes(e.toLocaleLowerCase()));
   const parts = [
-    may.length ? t("receta.puede", { que: fmtList(may.map(allergenLower)) }) : "",
-    typ.length ? t("receta.suele", { que: fmtList(typ.map(allergenLower)) }) : "",
-    ...unc.slice(0, 2).map((u) => t("receta.dudoso", { palabra: u.span, que: fmtList(mine(u.possible).filter((a) => !covered.has(a)).map(allergenLower)) })),
+    may.length ? t("receta.puede", { que: list(may) }) : "",
+    always.length ? t("receta.normalmente", { que: list(always) }) : "",
+    often.length ? t("receta.a_menudo", { que: list(often) }) : "",
+    ...unc.slice(0, 2).map((u) => t("receta.dudoso", { palabra: u.span, que: list(mine(u.possible).filter((a) => !covered.has(a))) })),
     ex.length ? t("receta.exclusion", { que: ex.join(", ") }) : "",
+    it.unknown ? t("receta.desconocido") : "",
   ].filter(Boolean);
+  if (always.length || often.length) parts.push(t(mode === "menu" ? "receta.pregunta_restaurante" : "receta.revisa_receta"));
   if (parts.length) return { m, level: "ask", text: parts.join(" ") };
   return { m, level: "none", text: t("receta.no_aparece") };
 }
@@ -39,6 +47,7 @@ const RANK: Record<Level, number> = { contains: 0, ask: 1, none: 2 };
 
 export default function Receta() {
   const members = useStore((s) => s.members);
+  const lang = useLang();
   const [mode, setMode] = useState<Mode>("menu");
   const [text, setText] = useState("");
   const [who, setWho] = useState<string[]>(() => members.map((m) => m.id));
@@ -59,10 +68,10 @@ export default function Receta() {
   const example = () => { const s = t(mode === "menu" ? "receta.ejemplo_carta" : "receta.ejemplo_receta"); setText(s); check(s, mode); };
 
   const rows = useMemo(() => (items ?? []).map((it) => {
-    const lines = chosen.map((m) => readItem(it, m)).sort((a, b) => RANK[a.level] - RANK[b.level]);
+    const lines = chosen.map((m) => readItem(it, m, mode)).sort((a, b) => RANK[a.level] - RANK[b.level]);
     const worst = lines.reduce<Level>((w, l) => (RANK[l.level] < RANK[w] ? l.level : w), "none");
     return { it, lines, worst };
-  }), [items, chosen]);
+  }), [items, chosen, mode]);
   const count = (l: Level) => rows.filter((r) => r.worst === l).length;
 
   return (
@@ -121,7 +130,10 @@ export default function Receta() {
               <li key={i} className="overflow-hidden rounded-[22px] border-2 border-line bg-surface">
                 <div className={`flex items-start gap-2 px-4 py-3 ${TONE[worst]}`}>
                   <Icon name={worst === "contains" ? "alert" : "info"} size={22} className="mt-0.5 shrink-0" />
-                  <p className={`font-display font-extrabold leading-snug tracking-tight ${mode === "menu" ? "text-[20px]" : "line-clamp-3 text-[17px]"}`}>{it.text}</p>
+                  <p className="min-w-0">
+                    <span data-i18n-skip className={`block font-display font-extrabold leading-snug tracking-tight ${mode === "menu" ? "text-[20px]" : "line-clamp-3 text-[17px]"}`}>{it.text}</span>
+                    {it.unknown && <span className="block text-sm font-semibold">{t("receta.desconocido_corto")}</span>}
+                  </p>
                 </div>
                 <ul className="divide-y-2 divide-line">
                   {lines.map((l) => (
@@ -135,7 +147,7 @@ export default function Receta() {
                 </ul>
                 {it.dishes.length > 0 && (
                   <p className="flex flex-wrap items-center gap-1.5 border-t-2 border-line px-4 py-2 text-sm text-ink-soft">
-                    {t("receta.receta_tipica", { plato: it.dishes[0].dish })}
+                    {lang === "es" ? t("receta.receta_tipica_texto", { plato: it.dishes[0].dish, receta: it.dishes[0].receta }) : t("receta.receta_tipica", { plato: it.dishes[0].dish })}
                     {it.dishes[0].allergens.map((a) => <AllergenIcon key={a} allergen={a} size={16} aria-label={allergenLower(a)} />)}
                   </p>
                 )}

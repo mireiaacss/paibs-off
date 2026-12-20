@@ -443,4 +443,11 @@ export const en: Record<Key, string> = {
   "tarjeta.leer": "Read",
   "tarjeta.parar": "Stop",
   "offline.nota": "Offline. Your family, history, pantry and card work; scanning needs a connection.",
+  "receta.normalmente": "Usually contains {que}.",
+  "receta.a_menudo": "Often contains {que}.",
+  "receta.pregunta_restaurante": "Ask at the restaurant.",
+  "receta.revisa_receta": "Check the recipe.",
+  "receta.desconocido": "We don't recognise this dish: check what's in it.",
+  "receta.desconocido_corto": "Dish not recognised",
+  "receta.receta_tipica_texto": "Typical recipe for «{plato}»: {receta}.",
 };

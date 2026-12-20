@@ -596,6 +596,13 @@ export const es = {
   "tarjeta.leer": "Leer",
   "tarjeta.parar": "Parar",
   "offline.nota": "Sin conexión. Tu familia, historial, despensa y tarjeta funcionan; para escanear hace falta conexión.",
+  "receta.normalmente": "Normalmente lleva {que}.",
+  "receta.a_menudo": "A menudo lleva {que}.",
+  "receta.pregunta_restaurante": "Pregunta en el restaurante.",
+  "receta.revisa_receta": "Revisa la receta.",
+  "receta.desconocido": "No reconocemos este plato: revisa sus ingredientes.",
+  "receta.desconocido_corto": "No reconocemos este plato",
+  "receta.receta_tipica_texto": "Receta típica de «{plato}»: {receta}.",
 } as const;
 
 export type Key = keyof typeof es;

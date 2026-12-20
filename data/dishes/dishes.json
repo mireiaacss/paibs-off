@@ -1,0 +1,2894 @@
+{
+ "_doc": "Curated typical allergens of common Spanish, Catalan and international dishes, written by the team and the AI assistant from usual recipes (not a dataset; review welcome). 'always' = almost every recipe has it ('normalmente lleva'); 'often' = many recipes do ('a menudo lleva'). Recipes vary: a match only ADDS an amber 'pregunta' warning, it never clears a dish. Outside the ontology hash.",
+ "version": "2.0",
+ "dishes": [
+  {
+   "names": [
+    "tortilla de patatas",
+    "tortilla española",
+    "tortilla espanola",
+    "truita de patates",
+    "spanish omelette"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [],
+   "receta": "huevo, patata y aceite de oliva; a veces cebolla",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tortilla francesa",
+    "truita francesa",
+    "omelette",
+    "tortilla"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "huevo batido; a veces leche o queso",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "huevos rotos",
+    "huevos estrellados"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [],
+   "receta": "huevo frito sobre patatas fritas, a menudo con jamón o chistorra",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "revuelto",
+    "revuelto de setas",
+    "huevos revueltos",
+    "revuelto de gambas"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [
+    "Milk",
+    "Crustaceans"
+   ],
+   "receta": "huevo cuajado con setas, ajetes o gambas; a veces nata",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "croquetas",
+    "croqueta",
+    "croquetas caseras",
+    "croquetes"
+   ],
+   "always": [
+    "Milk",
+    "Gluten"
+   ],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "bechamel (leche y harina), pan rallado y huevo para rebozar",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "croquetas de bacalao"
+   ],
+   "always": [
+    "Milk",
+    "Gluten",
+    "Fish"
+   ],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "bechamel, bacalao, pan rallado y huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "croquetas de marisco",
+    "croquetas de gambas"
+   ],
+   "always": [
+    "Milk",
+    "Gluten",
+    "Crustaceans"
+   ],
+   "often": [
+    "Eggs",
+    "Molluscs"
+   ],
+   "receta": "bechamel con marisco, pan rallado y huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "gazpacho"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Sulphites"
+   ],
+   "receta": "tomate, pimiento, pepino, ajo, aceite y vinagre; a veces pan",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "salmorejo"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Sulphites"
+   ],
+   "receta": "tomate, pan, ajo y aceite; suele llevar huevo duro y jamón por encima",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ajoblanco"
+   ],
+   "always": [
+    "Nuts",
+    "Gluten"
+   ],
+   "often": [
+    "Sulphites"
+   ],
+   "receta": "almendra, pan, ajo, aceite y vinagre",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "alioli",
+    "allioli",
+    "ali oli",
+    "ajoaceite"
+   ],
+   "always": [],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "tradicional: solo ajo y aceite; muchas versiones de restaurante llevan huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "mayonesa",
+    "mahonesa",
+    "mayonnaise"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [
+    "Mustard"
+   ],
+   "receta": "huevo, aceite y vinagre o limón; a veces mostaza",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "salsa rosa",
+    "salsa cocktail"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [
+    "Sulphites"
+   ],
+   "receta": "mayonesa con kétchup y a veces brandy",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "salsa tartara",
+    "salsa tártara"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [
+    "Mustard",
+    "Sulphites"
+   ],
+   "receta": "mayonesa con pepinillos, alcaparras y mostaza",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensaladilla rusa",
+    "ensaladilla"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [
+    "Fish",
+    "Crustaceans"
+   ],
+   "receta": "patata, zanahoria, mayonesa; suele llevar atún o gambas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "patatas bravas",
+    "bravas",
+    "salsa brava"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Eggs"
+   ],
+   "receta": "salsa picante a menudo espesada con harina; algunas llevan alioli",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "patatas alioli",
+    "patatas all i oli"
+   ],
+   "always": [],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "patata cocida con alioli, que muchas veces lleva huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "patatas a lo pobre"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "patata, cebolla y pimiento fritos",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pimientos de padron",
+    "pimientos de padrón"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "pimientos fritos con sal",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "jamon iberico",
+    "jamón ibérico",
+    "jamon serrano",
+    "jamón serrano",
+    "jamon",
+    "jamón"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "pierna curada de cerdo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tabla de embutidos",
+    "embutidos",
+    "chorizo",
+    "salchichon",
+    "salchichón",
+    "lomo embuchado",
+    "fuet"
+   ],
+   "always": [],
+   "often": [
+    "Milk"
+   ],
+   "receta": "embutido curado; algunos llevan leche en polvo o lactosa",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "morcilla",
+    "morcilla de burgos"
+   ],
+   "always": [],
+   "often": [
+    "Gluten"
+   ],
+   "receta": "sangre, arroz o cebolla y especias; algunas llevan pan o harina",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "butifarra",
+    "botifarra"
+   ],
+   "always": [],
+   "often": [
+    "Milk"
+   ],
+   "receta": "embutido de cerdo; algunas llevan leche",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "queso manchego",
+    "manchego",
+    "tabla de quesos",
+    "queso curado",
+    "queso de cabra",
+    "provolone",
+    "queso fundido"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Nuts"
+   ],
+   "receta": "queso; las tablas suelen acompañarse de nueces",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pan con tomate",
+    "pa amb tomaquet",
+    "pa amb tomàquet",
+    "pan amb tomaquet",
+    "pan amb tomàquet",
+    "pan tumaca"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [],
+   "receta": "pan con tomate, aceite y sal",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pan",
+    "pan de la casa",
+    "cesta de pan",
+    "pan con aceite",
+    "pan de pueblo",
+    "picos",
+    "regañás",
+    "colines"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Sesame"
+   ],
+   "receta": "pan de trigo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "bocadillo",
+    "bocata",
+    "montadito",
+    "pulguita",
+    "serranito"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Milk",
+    "Soy",
+    "Sesame"
+   ],
+   "receta": "pan; relleno según la carta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tosta",
+    "tostas",
+    "tostada"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [],
+   "receta": "pan tostado con lo que se indique",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tosta de anchoas",
+    "tostas de anchoa"
+   ],
+   "always": [
+    "Gluten",
+    "Fish"
+   ],
+   "often": [],
+   "receta": "pan con anchoas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "empanada gallega",
+    "empanada"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Fish"
+   ],
+   "receta": "masa de harina; relleno de atún, carne o bacalao; pintada con huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "empanadillas",
+    "empanadilla",
+    "empanadas argentinas"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Fish",
+    "Milk"
+   ],
+   "receta": "masa de harina con relleno de atún, carne o queso",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "boquerones en vinagre"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Sulphites"
+   ],
+   "receta": "boquerón marinado en vinagre con ajo y perejil",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "boquerones fritos",
+    "boquerones",
+    "pescaito frito",
+    "pescaíto frito",
+    "fritura de pescado",
+    "frito de pescado",
+    "fritura malagueña",
+    "adobo",
+    "cazon en adobo",
+    "cazón en adobo"
+   ],
+   "always": [
+    "Fish",
+    "Gluten"
+   ],
+   "often": [
+    "Molluscs",
+    "Crustaceans"
+   ],
+   "receta": "pescado enharinado y frito",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "calamares a la romana",
+    "calamares fritos",
+    "rabas",
+    "bocadillo de calamares"
+   ],
+   "always": [
+    "Molluscs",
+    "Gluten"
+   ],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "calamar rebozado en harina y a veces huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "calamares",
+    "chipirones",
+    "puntillitas",
+    "sepia",
+    "sepia a la plancha",
+    "choco",
+    "pulpo"
+   ],
+   "always": [
+    "Molluscs"
+   ],
+   "often": [
+    "Gluten"
+   ],
+   "receta": "cefalópodo; frito lleva harina",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pulpo a la gallega",
+    "pulpo a feira",
+    "pulpo á feira"
+   ],
+   "always": [
+    "Molluscs"
+   ],
+   "often": [],
+   "receta": "pulpo cocido con patata, pimentón y aceite",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "gambas al ajillo",
+    "gambas",
+    "gambas a la plancha",
+    "langostinos",
+    "cigalas",
+    "carabineros",
+    "quisquillas"
+   ],
+   "always": [
+    "Crustaceans"
+   ],
+   "often": [
+    "Sulphites"
+   ],
+   "receta": "marisco; al ajillo a veces con vino",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "percebes",
+    "necoras",
+    "nécoras",
+    "centollo",
+    "buey de mar",
+    "bogavante",
+    "langosta"
+   ],
+   "always": [
+    "Crustaceans"
+   ],
+   "often": [],
+   "receta": "marisco",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "mejillones",
+    "mejillones a la marinera",
+    "mejillones al vapor",
+    "clochinas"
+   ],
+   "always": [
+    "Molluscs"
+   ],
+   "often": [
+    "Sulphites",
+    "Gluten"
+   ],
+   "receta": "mejillón; a la marinera con vino y a veces harina",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "almejas a la marinera",
+    "almejas",
+    "berberechos",
+    "navajas",
+    "zamburiñas",
+    "vieiras",
+    "ostras"
+   ],
+   "always": [
+    "Molluscs"
+   ],
+   "often": [
+    "Sulphites",
+    "Gluten"
+   ],
+   "receta": "molusco; a la marinera con vino y harina",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "salpicon de marisco",
+    "salpicón de marisco"
+   ],
+   "always": [
+    "Crustaceans"
+   ],
+   "often": [
+    "Molluscs",
+    "Fish",
+    "Sulphites"
+   ],
+   "receta": "marisco con pimiento y cebolla en vinagreta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "esqueixada"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Sulphites"
+   ],
+   "receta": "bacalao desmigado con tomate, cebolla, aceitunas y vinagre",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "escalivada"
+   ],
+   "always": [],
+   "often": [
+    "Fish"
+   ],
+   "receta": "verduras asadas; a veces con anchoas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pimientos del piquillo rellenos",
+    "piquillos rellenos"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Milk",
+    "Gluten"
+   ],
+   "receta": "rellenos de bacalao o carne con bechamel",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "huevos rellenos"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [
+    "Fish"
+   ],
+   "receta": "huevo duro relleno de atún y mayonesa",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "berenjenas con miel",
+    "berenjenas fritas"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "berenjena rebozada en harina con miel de caña",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "flamenquin",
+    "flamenquín"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "lomo enrollado con jamón, empanado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "san jacobo",
+    "sanjacobo"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "jamón y queso empanados",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "cachopo"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "filetes de ternera con jamón y queso, empanados",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "escalope",
+    "escalope milanesa",
+    "milanesa",
+    "filete empanado",
+    "pechuga empanada"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "carne empanada con huevo y pan rallado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "albondigas",
+    "albóndigas",
+    "mandonguilles"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk",
+    "Nuts",
+    "Sulphites"
+   ],
+   "receta": "carne picada con pan, huevo; la salsa a veces lleva almendra o vino",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "callos",
+    "callos a la madrileña"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Sulphites"
+   ],
+   "receta": "callos con chorizo y morcilla",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "oreja a la plancha",
+    "oreja"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "oreja de cerdo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "mollejas"
+   ],
+   "always": [],
+   "often": [
+    "Gluten"
+   ],
+   "receta": "mollejas, a veces enharinadas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "paella",
+    "paella mixta"
+   ],
+   "always": [],
+   "often": [
+    "Crustaceans",
+    "Molluscs",
+    "Fish",
+    "Celery"
+   ],
+   "receta": "arroz con caldo; muchas llevan marisco y pescado; pregunta por el caldo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "paella valenciana"
+   ],
+   "always": [],
+   "often": [
+    "Celery"
+   ],
+   "receta": "arroz, pollo, conejo, judía verde y garrofó; pregunta por el caldo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "paella de marisco",
+    "arroz de marisco",
+    "arroz con bogavante",
+    "arroz caldoso de marisco"
+   ],
+   "always": [
+    "Crustaceans",
+    "Molluscs"
+   ],
+   "often": [
+    "Fish",
+    "Celery"
+   ],
+   "receta": "arroz con marisco y caldo de pescado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "arroz negro",
+    "arros negre"
+   ],
+   "always": [
+    "Molluscs"
+   ],
+   "often": [
+    "Crustaceans",
+    "Fish",
+    "Eggs"
+   ],
+   "receta": "arroz con tinta de calamar; suele servirse con alioli",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "arroz a banda",
+    "arros a banda"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Crustaceans",
+    "Molluscs",
+    "Eggs"
+   ],
+   "receta": "arroz con caldo de pescado y alioli",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "arroz del senyoret",
+    "arros del senyoret"
+   ],
+   "always": [
+    "Crustaceans",
+    "Molluscs"
+   ],
+   "often": [
+    "Fish"
+   ],
+   "receta": "arroz con marisco pelado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "arroz al horno",
+    "arros al forn"
+   ],
+   "always": [],
+   "often": [
+    "Celery"
+   ],
+   "receta": "arroz con costilla, morcilla y garbanzos",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "arroz tres delicias"
+   ],
+   "always": [
+    "Eggs"
+   ],
+   "often": [
+    "Soy",
+    "Crustaceans"
+   ],
+   "receta": "arroz frito con huevo, jamón y guisantes; a veces gambas y salsa de soja",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "arroz con leche",
+    "arros amb llet"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [],
+   "receta": "arroz cocido en leche con azúcar y canela",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "fideua",
+    "fideuà",
+    "fideuá"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Crustaceans",
+    "Molluscs",
+    "Fish",
+    "Eggs"
+   ],
+   "receta": "fideos con caldo de pescado y marisco; se sirve con alioli",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "cocido madrileño",
+    "cocido",
+    "puchero",
+    "olla podrida"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Celery"
+   ],
+   "receta": "garbanzos, carne, verdura; sopa con fideos",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "escudella",
+    "escudella i carn d'olla",
+    "escudella i carn dolla"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Celery"
+   ],
+   "receta": "caldo con galets (pasta), carne y verdura",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "fabada asturiana",
+    "fabada"
+   ],
+   "always": [],
+   "often": [
+    "Celery"
+   ],
+   "receta": "fabes con chorizo, morcilla y lacón",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "lentejas",
+    "lentejas estofadas",
+    "guiso de lentejas"
+   ],
+   "always": [],
+   "often": [
+    "Celery"
+   ],
+   "receta": "lentejas con verduras y a veces chorizo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "garbanzos con espinacas",
+    "potaje de vigilia",
+    "potaje"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Eggs",
+    "Fish",
+    "Celery"
+   ],
+   "receta": "garbanzos con espinacas, pan frito; el de vigilia lleva bacalao y huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "caldo gallego"
+   ],
+   "always": [],
+   "often": [
+    "Celery"
+   ],
+   "receta": "caldo con grelos, patata y alubias",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "sopa de ajo",
+    "sopa castellana"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [],
+   "receta": "pan, ajo, pimentón y huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "sopa de fideos",
+    "sopa de pollo"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Celery",
+    "Eggs"
+   ],
+   "receta": "caldo con fideos",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "sopa de pescado",
+    "sopa de marisco"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Crustaceans",
+    "Molluscs",
+    "Gluten",
+    "Celery"
+   ],
+   "receta": "caldo de pescado; a veces marisco y pan",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "crema de verduras",
+    "crema de calabacin",
+    "crema de calabacín",
+    "pure de verduras",
+    "puré de verduras"
+   ],
+   "always": [],
+   "often": [
+    "Milk",
+    "Celery"
+   ],
+   "receta": "verduras trituradas; a menudo con nata o queso",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "vichyssoise"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Celery"
+   ],
+   "receta": "puerro y patata con nata",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pisto",
+    "pisto manchego"
+   ],
+   "always": [],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "tomate, pimiento y calabacín; a veces con huevo frito",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "menestra",
+    "menestra de verduras"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Eggs"
+   ],
+   "receta": "verduras; en Navarra lleva verduras rebozadas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "marmitako"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [],
+   "receta": "bonito con patata y pimiento",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "suquet",
+    "suquet de peix"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Crustaceans",
+    "Molluscs",
+    "Nuts",
+    "Gluten"
+   ],
+   "receta": "guiso de pescado; la picada suele llevar almendra y pan",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "zarzuela de marisco",
+    "zarzuela de pescado",
+    "zarzuela"
+   ],
+   "always": [
+    "Fish",
+    "Crustaceans",
+    "Molluscs"
+   ],
+   "often": [
+    "Nuts",
+    "Gluten",
+    "Sulphites"
+   ],
+   "receta": "pescado y marisco en salsa; picada de almendra",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "caldereta de langosta",
+    "caldereta"
+   ],
+   "always": [
+    "Crustaceans"
+   ],
+   "often": [
+    "Fish",
+    "Gluten"
+   ],
+   "receta": "langosta guisada",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "bacalao al pil pil",
+    "bacalao al pilpil"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [],
+   "receta": "bacalao con aceite y ajo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "bacalao a la vizcaina",
+    "bacalao a la vizcaína",
+    "bacalao"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Gluten"
+   ],
+   "receta": "bacalao; la salsa vizcaína a veces lleva pan",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "merluza a la romana",
+    "merluza rebozada"
+   ],
+   "always": [
+    "Fish",
+    "Gluten"
+   ],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "merluza rebozada",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "merluza en salsa verde",
+    "merluza a la vasca"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Molluscs",
+    "Gluten"
+   ],
+   "receta": "merluza con perejil y harina; suele llevar almejas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "merluza",
+    "dorada",
+    "lubina",
+    "rodaballo",
+    "rape",
+    "emperador",
+    "atun",
+    "atún",
+    "bonito",
+    "salmon",
+    "salmón",
+    "sardinas",
+    "trucha",
+    "lenguado",
+    "pescado a la plancha",
+    "pescado a la sal",
+    "dorada a la sal",
+    "lubina a la sal"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [],
+   "receta": "pescado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pollo al ajillo",
+    "conejo al ajillo"
+   ],
+   "always": [],
+   "often": [
+    "Sulphites"
+   ],
+   "receta": "pollo o conejo con ajo; a veces vino",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pollo en pepitoria",
+    "gallina en pepitoria"
+   ],
+   "always": [
+    "Eggs",
+    "Nuts"
+   ],
+   "often": [
+    "Gluten",
+    "Sulphites"
+   ],
+   "receta": "salsa con yema de huevo y almendra",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pollo al chilindron",
+    "pollo al chilindrón"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "pollo con pimiento y tomate",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pollo asado",
+    "pollo a l'ast",
+    "pollastre a l'ast"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "pollo asado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "rabo de toro",
+    "estofado",
+    "estofado de ternera",
+    "carrillada",
+    "carrilleras",
+    "fricando",
+    "fricandó"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Sulphites",
+    "Celery"
+   ],
+   "receta": "carne guisada con vino y verduras; a menudo con harina",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "secreto iberico",
+    "secreto ibérico",
+    "presa iberica",
+    "presa ibérica",
+    "pluma iberica",
+    "pluma ibérica",
+    "chuleton",
+    "chuletón",
+    "entrecot",
+    "solomillo",
+    "chuletas de cordero",
+    "lechazo",
+    "cordero asado",
+    "cochinillo",
+    "costillas",
+    "churrasco",
+    "parrillada de carne"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "carne a la brasa o asada",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "solomillo al roquefort",
+    "salsa roquefort",
+    "salsa al roquefort",
+    "salsa de queso",
+    "salsa al cabrales",
+    "salsa de cabrales"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [],
+   "receta": "salsa de queso y nata",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "salsa a la pimienta",
+    "salsa de pimienta"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Sulphites"
+   ],
+   "receta": "nata, pimienta y a veces coñac",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "salsa de setas",
+    "salsa de champiñones",
+    "salsa de boletus"
+   ],
+   "always": [],
+   "often": [
+    "Milk",
+    "Gluten"
+   ],
+   "receta": "setas con nata y a veces harina",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "romesco",
+    "salsa romesco",
+    "calçots",
+    "calcotada",
+    "calçotada",
+    "salvitxada"
+   ],
+   "always": [
+    "Nuts",
+    "Gluten"
+   ],
+   "often": [
+    "Sulphites"
+   ],
+   "receta": "salsa de almendra o avellana, pan, ñora y tomate",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "xato",
+    "xató"
+   ],
+   "always": [
+    "Nuts",
+    "Fish"
+   ],
+   "often": [
+    "Gluten",
+    "Sulphites"
+   ],
+   "receta": "escarola, bacalao y anchoas con salsa de almendras",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "mar i muntanya",
+    "mar y montaña",
+    "pollastre amb gambes",
+    "pollo con gambas"
+   ],
+   "always": [
+    "Crustaceans"
+   ],
+   "often": [
+    "Nuts",
+    "Gluten"
+   ],
+   "receta": "carne con marisco; la picada suele llevar frutos secos",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "migas",
+    "migas extremeñas",
+    "migas manchegas"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [],
+   "receta": "pan con ajo, chorizo y panceta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "porra antequerana"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Fish"
+   ],
+   "receta": "crema de tomate y pan con huevo y atún",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pipirrana"
+   ],
+   "always": [],
+   "often": [
+    "Fish",
+    "Eggs",
+    "Sulphites"
+   ],
+   "receta": "tomate, pimiento y cebolla; a veces atún y huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "remojon",
+    "remojón"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [],
+   "receta": "naranja, bacalao y aceitunas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensalada mixta",
+    "ensalada de la casa",
+    "ensalada"
+   ],
+   "always": [],
+   "often": [
+    "Fish",
+    "Eggs",
+    "Sulphites",
+    "Mustard"
+   ],
+   "receta": "lechuga, tomate; a menudo atún, huevo y vinagreta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensalada verde"
+   ],
+   "always": [],
+   "often": [
+    "Sulphites",
+    "Mustard"
+   ],
+   "receta": "lechuga con vinagreta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensalada cesar",
+    "ensalada césar",
+    "caesar salad"
+   ],
+   "always": [
+    "Milk",
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Fish",
+    "Mustard"
+   ],
+   "receta": "lechuga, parmesano y picatostes; la salsa suele llevar huevo y anchoa",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensalada de queso de cabra",
+    "ensalada de cabra"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Nuts",
+    "Sulphites"
+   ],
+   "receta": "queso de cabra; a menudo nueces y vinagreta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensalada caprese",
+    "caprese"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Nuts"
+   ],
+   "receta": "tomate y mozzarella; a veces pesto",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensalada de pasta"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Fish"
+   ],
+   "receta": "pasta con verduras; a veces atún y mayonesa",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensalada griega"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [],
+   "receta": "tomate, pepino, aceitunas y queso feta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensalada de pollo"
+   ],
+   "always": [],
+   "often": [
+    "Eggs",
+    "Mustard"
+   ],
+   "receta": "pollo con lechuga; a menudo mayonesa",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "esgarraet"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [],
+   "receta": "pimiento asado con bacalao",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "crema catalana"
+   ],
+   "always": [
+    "Milk",
+    "Eggs"
+   ],
+   "often": [],
+   "receta": "leche, yema de huevo y azúcar quemado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "flan",
+    "flan de huevo",
+    "flan casero",
+    "flam"
+   ],
+   "always": [
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "huevo, leche y caramelo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "natillas"
+   ],
+   "always": [
+    "Milk",
+    "Eggs"
+   ],
+   "often": [
+    "Gluten"
+   ],
+   "receta": "leche, yema y azúcar; a veces galleta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "leche frita"
+   ],
+   "always": [
+    "Milk",
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [],
+   "receta": "crema de leche espesada con harina, rebozada",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "torrijas"
+   ],
+   "always": [
+    "Gluten",
+    "Milk",
+    "Eggs"
+   ],
+   "often": [],
+   "receta": "pan empapado en leche, rebozado en huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tarta de santiago"
+   ],
+   "always": [
+    "Nuts",
+    "Eggs"
+   ],
+   "often": [
+    "Gluten"
+   ],
+   "receta": "almendra molida, huevo y azúcar",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tarta de queso",
+    "cheesecake",
+    "tarta de queso al horno"
+   ],
+   "always": [
+    "Milk",
+    "Eggs"
+   ],
+   "often": [
+    "Gluten"
+   ],
+   "receta": "queso crema, huevo, nata; base de galleta a veces",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "churros",
+    "porras"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [],
+   "receta": "masa de harina frita",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "chocolate con churros",
+    "churros con chocolate",
+    "porras con chocolate",
+    "chocolate a la taza"
+   ],
+   "always": [
+    "Gluten",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "churros con chocolate espeso hecho con leche",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "roscon de reyes",
+    "roscón de reyes",
+    "roscon",
+    "roscón"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [
+    "Nuts"
+   ],
+   "receta": "masa de bollo con almendra fileteada y a veces nata",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "polvorones",
+    "mantecados"
+   ],
+   "always": [
+    "Gluten",
+    "Nuts"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "harina, manteca y almendra",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "turron",
+    "turrón",
+    "torró",
+    "turron de jijona",
+    "turrón de jijona"
+   ],
+   "always": [
+    "Nuts"
+   ],
+   "often": [
+    "Eggs",
+    "Milk"
+   ],
+   "receta": "almendra y miel; el duro lleva clara de huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "panellets"
+   ],
+   "always": [
+    "Nuts"
+   ],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "mazapán de almendra; los de piñones se pintan con huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "carquinyolis",
+    "carquiñoles"
+   ],
+   "always": [
+    "Nuts",
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [],
+   "receta": "galleta dura con almendra",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "mel i mato",
+    "mel i mató"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Nuts"
+   ],
+   "receta": "requesón con miel; a veces nueces",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "coca de llardons",
+    "coca de sant joan",
+    "coca de recapte",
+    "coca"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Milk"
+   ],
+   "receta": "masa de harina; las dulces llevan huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ensaimada"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "masa de bollo con manteca",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "magdalenas",
+    "madalenas",
+    "bizcocho",
+    "bizcocho casero",
+    "plum cake"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "harina, huevo, aceite o mantequilla",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "bunuelos",
+    "buñuelos",
+    "bunyols"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "masa frita de harina y huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pestiños",
+    "pestinos",
+    "borrachuelos"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Sesame",
+    "Sulphites"
+   ],
+   "receta": "masa frita con vino y ajonjolí",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "cuajada",
+    "requeson",
+    "requesón",
+    "yogur",
+    "yogur casero",
+    "queso fresco con membrillo"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [],
+   "receta": "lácteo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "helado",
+    "helados",
+    "gelato"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Eggs",
+    "Nuts",
+    "Peanuts"
+   ],
+   "receta": "leche o nata; según el sabor, huevo y frutos secos",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "sorbete",
+    "granizado"
+   ],
+   "always": [],
+   "often": [
+    "Milk"
+   ],
+   "receta": "fruta y azúcar; algunos llevan leche",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "macedonia",
+    "fruta del tiempo",
+    "fruta"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "fruta",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tiramisu",
+    "tiramisú"
+   ],
+   "always": [
+    "Milk",
+    "Eggs",
+    "Gluten"
+   ],
+   "often": [],
+   "receta": "mascarpone, huevo, bizcochos y café",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "profiteroles"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "masa choux con nata o crema",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "brownie"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk",
+    "Nuts"
+   ],
+   "receta": "chocolate, huevo y harina; a menudo nueces",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tarta de chocolate",
+    "coulant",
+    "volcan de chocolate",
+    "volcán de chocolate"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [
+    "Nuts"
+   ],
+   "receta": "chocolate, huevo, harina y mantequilla",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "mousse de chocolate",
+    "mousse"
+   ],
+   "always": [
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "chocolate con huevo y nata",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "panna cotta",
+    "pannacotta"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [],
+   "receta": "nata cuajada",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "crepes",
+    "crepe",
+    "crêpes",
+    "creps"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "harina, huevo y leche",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "gofres",
+    "gofre",
+    "waffles"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "harina, huevo y leche",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tortitas",
+    "pancakes"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "harina, huevo y leche",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "croissant",
+    "cruasan",
+    "cruasán",
+    "napolitana",
+    "palmera"
+   ],
+   "always": [
+    "Gluten",
+    "Milk"
+   ],
+   "often": [
+    "Eggs"
+   ],
+   "receta": "masa de hojaldre con mantequilla",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pizza",
+    "pizza margarita",
+    "pizza margherita",
+    "pizza cuatro quesos",
+    "pizza barbacoa"
+   ],
+   "always": [
+    "Gluten",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "masa de harina con queso",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "lasaña",
+    "lasana",
+    "lasagna",
+    "canelones",
+    "canelons"
+   ],
+   "always": [
+    "Gluten",
+    "Milk"
+   ],
+   "often": [
+    "Eggs",
+    "Celery"
+   ],
+   "receta": "pasta con bechamel y queso; la boloñesa lleva apio",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "carbonara",
+    "espaguetis a la carbonara",
+    "spaghetti carbonara"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "pasta con huevo y queso; en España a menudo con nata",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "bolognesa",
+    "boloñesa",
+    "espaguetis a la boloñesa",
+    "macarrones con tomate",
+    "macarrones"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Celery",
+    "Milk"
+   ],
+   "receta": "pasta con salsa de carne y tomate; queso rallado aparte",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pasta",
+    "espaguetis",
+    "espagueti",
+    "tallarines",
+    "penne",
+    "fettuccine",
+    "tagliatelle"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Milk"
+   ],
+   "receta": "pasta de trigo; la fresca lleva huevo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pesto",
+    "pasta al pesto"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Nuts",
+    "Gluten"
+   ],
+   "receta": "albahaca, queso y piñones; algunos con anacardos o nueces",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "noquis",
+    "ñoquis",
+    "gnocchi"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Milk"
+   ],
+   "receta": "patata y harina",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "raviolis",
+    "ravioli",
+    "tortellini"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "pasta fresca rellena",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "risotto",
+    "rissotto"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Celery",
+    "Sulphites"
+   ],
+   "receta": "arroz con mantequilla, parmesano y caldo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "hamburguesa",
+    "burger",
+    "cheeseburger"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Sesame",
+    "Mustard",
+    "Eggs",
+    "Milk",
+    "Soy"
+   ],
+   "receta": "pan de hamburguesa, a menudo con sésamo, salsas y queso",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "perrito caliente",
+    "hot dog",
+    "frankfurt"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Mustard",
+    "Milk"
+   ],
+   "receta": "salchicha en pan con mostaza",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "sandwich mixto",
+    "sándwich mixto",
+    "bikini",
+    "croque monsieur"
+   ],
+   "always": [
+    "Gluten",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "pan de molde con jamón y queso",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "sandwich",
+    "sándwich",
+    "club sandwich",
+    "club sándwich",
+    "wrap"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Milk",
+    "Mustard"
+   ],
+   "receta": "pan con relleno y salsas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "nuggets",
+    "nuggets de pollo",
+    "fingers de pollo",
+    "alitas"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "receta": "pollo rebozado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "fish and chips"
+   ],
+   "always": [
+    "Fish",
+    "Gluten"
+   ],
+   "often": [],
+   "receta": "pescado rebozado con patatas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "sushi",
+    "maki",
+    "makis",
+    "nigiri",
+    "uramaki",
+    "california roll"
+   ],
+   "always": [],
+   "often": [
+    "Fish",
+    "Crustaceans",
+    "Soy",
+    "Sesame",
+    "Eggs"
+   ],
+   "receta": "arroz con pescado o marisco; salsa de soja y sésamo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "sashimi"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Soy"
+   ],
+   "receta": "pescado crudo; salsa de soja aparte",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ramen"
+   ],
+   "always": [
+    "Gluten",
+    "Soy"
+   ],
+   "often": [
+    "Eggs",
+    "Sesame",
+    "Fish"
+   ],
+   "receta": "fideos de trigo en caldo con salsa de soja",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "pad thai"
+   ],
+   "always": [],
+   "often": [
+    "Peanuts",
+    "Eggs",
+    "Fish",
+    "Crustaceans",
+    "Soy"
+   ],
+   "receta": "fideos de arroz con cacahuete, huevo y salsa de pescado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "curry",
+    "pollo al curry",
+    "curry rojo",
+    "curry verde"
+   ],
+   "always": [],
+   "often": [
+    "Milk",
+    "Nuts",
+    "Peanuts",
+    "Mustard",
+    "Celery",
+    "Fish",
+    "Crustaceans"
+   ],
+   "receta": "salsa de especias; a menudo leche de coco, nata, frutos secos o pasta de gambas",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tikka masala",
+    "pollo tikka masala",
+    "butter chicken",
+    "korma"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Nuts"
+   ],
+   "receta": "salsa de nata o yogur; korma lleva anacardo o almendra",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "kebab",
+    "doner",
+    "döner",
+    "shawarma",
+    "durum",
+    "dürüm"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Sesame",
+    "Milk",
+    "Mustard"
+   ],
+   "receta": "carne en pan de pita con salsa de yogur",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "falafel"
+   ],
+   "always": [],
+   "often": [
+    "Sesame",
+    "Gluten"
+   ],
+   "receta": "garbanzo frito; se sirve con tahini",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "hummus",
+    "humus",
+    "baba ganoush",
+    "babaganoush"
+   ],
+   "always": [
+    "Sesame"
+   ],
+   "often": [],
+   "receta": "puré con tahini (sésamo)",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tacos",
+    "taco"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Milk"
+   ],
+   "receta": "tortilla de maíz o trigo con relleno",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "burrito",
+    "fajitas",
+    "tortillas de trigo",
+    "tortilla de trigo"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Milk"
+   ],
+   "receta": "tortilla de trigo con relleno",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "quesadilla",
+    "quesadillas",
+    "nachos"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Gluten"
+   ],
+   "receta": "tortilla con queso",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "guacamole"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "aguacate, cebolla, tomate y lima",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "ceviche",
+    "cebiche"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Crustaceans",
+    "Molluscs"
+   ],
+   "receta": "pescado marinado en lima",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tempura"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Crustaceans",
+    "Fish"
+   ],
+   "receta": "verdura o marisco rebozado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "rollitos de primavera",
+    "rollito de primavera",
+    "spring rolls"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Soy",
+    "Eggs",
+    "Crustaceans"
+   ],
+   "receta": "masa de trigo frita con relleno",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "gyozas",
+    "gyoza",
+    "dumplings",
+    "dim sum",
+    "wonton"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Soy",
+    "Sesame",
+    "Crustaceans"
+   ],
+   "receta": "masa de trigo rellena",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "cuscus",
+    "cuscús",
+    "couscous",
+    "tabule",
+    "tabulé",
+    "tabbouleh"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Celery"
+   ],
+   "receta": "sémola de trigo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "musaka",
+    "moussaka"
+   ],
+   "always": [
+    "Milk"
+   ],
+   "often": [
+    "Eggs",
+    "Gluten"
+   ],
+   "receta": "berenjena, carne y bechamel",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "quiche",
+    "quiche lorraine"
+   ],
+   "always": [
+    "Gluten",
+    "Eggs",
+    "Milk"
+   ],
+   "often": [],
+   "receta": "masa quebrada con huevo y nata",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "bagel"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Sesame",
+    "Milk"
+   ],
+   "receta": "pan; a veces con sésamo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "poke",
+    "poke bowl"
+   ],
+   "always": [],
+   "often": [
+    "Fish",
+    "Soy",
+    "Sesame",
+    "Crustaceans"
+   ],
+   "receta": "arroz con pescado crudo, soja y sésamo",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "tartar de atun",
+    "tartar de atún",
+    "tartar de salmon",
+    "tartar de salmón"
+   ],
+   "always": [
+    "Fish"
+   ],
+   "often": [
+    "Soy",
+    "Sesame",
+    "Eggs",
+    "Mustard"
+   ],
+   "receta": "pescado crudo aliñado",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "steak tartar",
+    "steak tartare"
+   ],
+   "always": [
+    "Eggs",
+    "Mustard"
+   ],
+   "often": [
+    "Fish",
+    "Sulphites"
+   ],
+   "receta": "carne cruda con yema, mostaza y salsa Worcestershire (anchoa)",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "carpaccio"
+   ],
+   "always": [],
+   "often": [
+    "Milk",
+    "Mustard"
+   ],
+   "receta": "láminas de carne cruda con parmesano",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "vitello tonnato"
+   ],
+   "always": [
+    "Fish",
+    "Eggs"
+   ],
+   "often": [],
+   "receta": "ternera con salsa de atún y mayonesa",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "goulash",
+    "gulash"
+   ],
+   "always": [],
+   "often": [
+    "Gluten",
+    "Celery"
+   ],
+   "receta": "guiso de carne con pimentón",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "strudel",
+    "strudel de manzana",
+    "apfelstrudel"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Nuts",
+    "Eggs",
+    "Milk"
+   ],
+   "receta": "hojaldre de manzana; a menudo nueces",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "galletas",
+    "cookies"
+   ],
+   "always": [
+    "Gluten"
+   ],
+   "often": [
+    "Eggs",
+    "Milk",
+    "Nuts"
+   ],
+   "receta": "harina, mantequilla y azúcar",
+   "cocina": "es"
+  },
+  {
+   "names": [
+    "patatas fritas",
+    "patatas chips"
+   ],
+   "always": [],
+   "often": [],
+   "receta": "patata frita; pregunta si se fríen con rebozados",
+   "cocina": "es"
+  }
+ ],
+ "headings": [
+  "entrantes",
+  "primeros",
+  "primeros platos",
+  "segundos",
+  "segundos platos",
+  "postres",
+  "postre",
+  "bebidas",
+  "para compartir",
+  "menu del dia",
+  "menú del día",
+  "carta",
+  "raciones",
+  "tapas",
+  "principales",
+  "platos principales",
+  "pescados",
+  "carnes",
+  "arroces",
+  "ensaladas",
+  "entrants",
+  "primers",
+  "segons",
+  "pica pica",
+  "sugerencias",
+  "sugerencias del chef",
+  "menu infantil",
+  "menú infantil",
+  "iva incluido",
+  "pan y bebida incluidos",
+  "starters",
+  "mains",
+  "desserts",
+  "drinks",
+  "menu",
+  "menú"
+ ]
+}
