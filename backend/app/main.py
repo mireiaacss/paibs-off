@@ -21,7 +21,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 
-from . import additives, db, freshness, llm, ocr, off_client, photo_quality, pipeline, settings
+from . import additives, db, freshness, llm, ocr, off_client, photo_quality, pipeline, priors, settings
 from .embeddings import get_dense_embedder
 from .ontology import get_ontology
 from .schemas import Profile, ProfileIn, TextScanRequest
@@ -141,6 +141,12 @@ async def scan(barcode: str | None = Form(None), text: str | None = Form(None), 
 async def scan_text(req: TextScanRequest):
     return await run_in_threadpool(pipeline.scan, profiles=_profiles(req.profile_ids), text=req.text,
                                    sensitivity=req.sensitivity, live_alternatives=req.live_alternatives)
+
+
+@app.get("/api/priors")
+def category_priors():
+    """The whole n>=30 prior table (234 kB), cached by the PWA so hints work offline."""
+    return priors.load()
 
 
 @app.get("/api/additives/{code}")
