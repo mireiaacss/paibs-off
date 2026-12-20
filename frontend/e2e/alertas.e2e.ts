@@ -19,5 +19,7 @@ test("bug 5: with no scans at all, the latest AESAN alerts still show", async ({
   await page.goto("/");
   await page.getByRole("button", { name: "Saltar" }).click();
   await go(page, "alertas");
+  await expect(page.getByTestId("aesan-item").first()).toBeVisible();
   expect(await page.getByTestId("aesan-item").count()).toBeGreaterThanOrEqual(5);
+  await expect(page.getByText(/Copia guardada el \d+ de [a-z]+ de \d{4}/)).toBeVisible();
 });

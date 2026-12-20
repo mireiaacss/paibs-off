@@ -46,3 +46,26 @@ def test_offline_serves_labelled_snapshot(monkeypatch):
     assert body["source"] == "snapshot" and body["snapshot_of"]
     assert len(body["alerts"]) >= 5
     assert all({"id", "title", "allergens", "products", "kind", "url"} <= a.keys() for a in body["alerts"])
+
+
+def test_never_empty_when_aesan_unreachable(monkeypatch):
+    """Live fetch failing must fall back to the committed, dated snapshot (never an empty page)."""
+    import requests
+    from backend.app import aesan
+    monkeypatch.setattr(aesan.settings, "OFFLINE", False)
+    monkeypatch.setattr(aesan, "_cache", None)
+    def boom(*a, **k): raise requests.ConnectionError("no route")
+    monkeypatch.setattr(aesan, "fetch_live", boom)
+    r = aesan.get(force=True)
+    assert r["source"] == "snapshot" and len(r["alerts"]) >= 5 and r["snapshot_of"]
+
+
+def test_refresh_snapshot_writes_only_on_change(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from backend.app import aesan
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    alerts = [{"id": "1", "title": "Advertencia para personas con alergia al huevo", "url": "u", "date": "2026-12-01"}]
+    monkeypatch.setattr(aesan, "fetch_live", lambda: {"source": "live", "fetched_at": now, "list_url": "L", "alerts": alerts})
+    p = tmp_path / "snap.json"
+    assert aesan.refresh_snapshot(p)["changed"] is True
+    assert aesan.refresh_snapshot(p)["changed"] is False       # same alerts, recent copy: no rewrite

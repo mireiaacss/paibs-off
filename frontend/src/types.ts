@@ -40,7 +40,7 @@ export interface AesanAlert {
   id: string; url: string; date: string | null; title: string; kind: "alert" | "update" | "withdrawn";
   allergens: string[]; products: AesanProduct[]; ref: string | null;
 }
-export interface AesanFeed { source: "live" | "snapshot"; fetched_at?: string; snapshot_of?: string; list_url: string; alerts: AesanAlert[] }
+export interface AesanFeed { source: "live" | "snapshot" | "bundled"; fetched_at?: string; snapshot_of?: string; list_url: string; alerts: AesanAlert[] }
 export interface PriorItem { allergen: string; may_pct: number; tone: "info"; en: string; es: string }
 export interface CategoryPrior { category: string; name_en: string; name_es: string; n: number; items: PriorItem[]; source: string; note: string }
 export interface TraceHint { allergen: string; score: number; tone: "amber"; precision_on_test: number | null; en: string; es: string }

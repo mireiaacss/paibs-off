@@ -190,3 +190,24 @@ def get(force: bool = False) -> dict:
 def normalise(s: str) -> str:
     s = unicodedata.normalize("NFKD", s.lower())
     return re.sub(r"[^a-z0-9 ]+", " ", "".join(c for c in s if not unicodedata.combining(c))).strip()
+
+
+def refresh_snapshot(path: Path = SNAPSHOT) -> dict:
+    """Fetch the live list and write it as the committed snapshot (run daily by .github/workflows/aesan.yml)."""
+    live = fetch_live()
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    data = {"_doc": old.get("_doc", "Snapshot of AESAN's public allergen-alert list, fetched by backend/app/aesan.py."),
+            "snapshot_of": live["fetched_at"], "list_url": live["list_url"], "alerts": live["alerts"]}
+    age_days = (datetime.now(timezone.utc) - datetime.fromisoformat(old["snapshot_of"])).days if old.get("snapshot_of") else 999
+    if old.get("alerts") == data["alerts"] and age_days < 7:     # unchanged and recent: no commit noise
+        return {"changed": False, "alerts": len(data["alerts"]), "age_days": age_days}
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return {"changed": True, "alerts": len(data["alerts"])}
+
+
+if __name__ == "__main__":   # python -m backend.app.aesan refresh
+    import sys
+    if sys.argv[1:] == ["refresh"]:
+        print(refresh_snapshot())
+    else:
+        sys.exit("Usage: python -m backend.app.aesan refresh")

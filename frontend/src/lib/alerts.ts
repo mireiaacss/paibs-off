@@ -11,6 +11,10 @@ import { matchAesan, recipeChanges, familyAlerts, type AesanMatch, type MatchRec
 import { allergenLower } from "./verdict";
 import { fmtDate, fmtList, t, useLang } from "../i18n";
 import type { AesanAlert, AesanFeed } from "../types";
+// The committed snapshot, built into the app: the AESAN list is never empty, even on a first visit with no server.
+import bundledSnapshot from "../../../data/aesan/alerts_snapshot.json";
+
+export const BUNDLED: AesanFeed = { ...(bundledSnapshot as unknown as AesanFeed), source: "bundled" };
 
 export interface AppAlert {
   id: string; kind: "aesan" | "recipe"; title: string; body: string; at: number; severity: "high" | "medium";
@@ -22,15 +26,15 @@ let feed: AesanFeed | null = (() => { try { return JSON.parse(localStorage.getIt
 let loading = false, failed = false, fetchedAt = 0;
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
-let snap = { feed, loading, failed };
+let snap = { feed: feed ?? BUNDLED, loading, failed };
 
 export function refreshFeed(force = false) {
   if (loading || (!force && Date.now() - fetchedAt < 30 * 60_000)) return;
-  loading = true; snap = { feed, loading, failed }; emit();
+  loading = true; snap = { feed: feed ?? BUNDLED, loading, failed }; emit();
   api.get<AesanFeed>("/api/alerts/aesan")
     .then((f) => { feed = f; failed = false; fetchedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(f)); } catch { /* quota */ } })
     .catch(() => { failed = true; })
-    .finally(() => { loading = false; snap = { feed, loading, failed }; emit(); });
+    .finally(() => { loading = false; snap = { feed: feed ?? BUNDLED, loading, failed }; emit(); });
 }
 export const useFeed = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => snap);
 
@@ -74,7 +78,7 @@ function recipeAlert(c: RecipeChange): AppAlert {
   };
 }
 
-export function useAlerts(): { alerts: AppAlert[]; family: AesanAlert[]; feed: AesanFeed | null; loading: boolean; failed: boolean } {
+export function useAlerts(): { alerts: AppAlert[]; family: AesanAlert[]; feed: AesanFeed; loading: boolean; failed: boolean; matchedUrls: Set<string> } {
   const lang = useLang();
   const s = useStore((x) => x);
   const f = useFeed();
@@ -82,12 +86,14 @@ export function useAlerts(): { alerts: AppAlert[]; family: AesanAlert[]; feed: A
   return useMemo(() => {
     const members = s.members;
     const records = recordsOf(s);
-    const aesan = matchAesan(f.feed, records, members).map((m) => aesanAlert(m, f.feed?.source === "snapshot"));
+    const matches = matchAesan(f.feed, records, members);
+    const aesan = matches.map((m) => aesanAlert(m, f.feed?.source !== "live"));
     const recipe = recipeChanges(records, members).map(recipeAlert);
     const alerts = [...aesan, ...recipe]
       .filter((a) => !s.dismissedAlerts.includes(a.id))
       .sort((a, b) => (a.severity !== b.severity ? (a.severity === "high" ? -1 : 1) : a.kind !== b.kind ? (a.kind === "aesan" ? -1 : 1) : b.at - a.at));
-    return { alerts, family: familyAlerts(f.feed, members), feed: f.feed, loading: f.loading, failed: f.failed };
+    return { alerts, family: familyAlerts(f.feed, members), feed: f.feed ?? BUNDLED, loading: f.loading, failed: f.failed,
+             matchedUrls: new Set(matches.map((m) => m.alert.url)) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s, f, lang]);
 }
