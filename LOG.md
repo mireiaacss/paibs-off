@@ -23,6 +23,22 @@
 | 2 Dec | Family Profiles | Local JSON | SQLite + localStorage offline sync, custom exclusions | Parents manage real family members; works offline. |
 | 2 Dec | Benchmark | 10 typed cases | 40 cases (6 groups, 20 ES / 20 EN), 30-word baseline, photo path, per-step failure log | Required evaluation scope; still in-sample, so real-photo evaluation remains open. |
 
+
+### v2 decisions (polish/v2 branch)
+
+| Date | Decision | Reason | Effect |
+| :--- | :--- | :--- | :--- |
+| 19 Dec | No paid or key-based AI; every model local, small, optional. `llm.py` kept but marked "optional, not used or evaluated". | Answer "why not a chatbot?" with things a chatbot can't do, at zero cost and with reproducible numbers. | All v2 AI components run on a laptop CPU; the benchmark config stays deterministic. |
+| 19 Dec | Smoke test + offline GitHub Actions CI before any feature work. | Safety net: recall must never drop and tests must never break. | `scripts/smoke_test.py` 13/13; CI runs pytest, frontend test+build, benchmark, smoke test. |
+| 19 Dec | Chatbot comparison done by hand in the free web apps; 15 prompts, answers CSV left empty. | No API allowed, and invented answers would be faked evidence. | `eval/chatbot_manual/`: prompts, template, scorer, HOWTO. Numbers pending the team. |
+| 19 Dec | Chatbot "OCR damage" prompts use hand-made OCR-style corruption (vv/w, rn/m, 1/l). | Real Tesseract output on our renders drops lines rather than garbling letters, so no natural examples existed. | 2 of 15 prompts marked "synthetic" in prompts.json and the report. |
+| 19 Dec | OFF Spain subset from the HF `openfoodfacts/product-database` parquet (7.9 GB), reading only the needed column chunks with HTTP range requests. | Checked with real requests: DuckDB's httpfs reader stalled (0 bytes after 10 min); HF also rate-limits `resolve` to 3,000 requests/5 min. Fallback: own range reader hitting the signed CDN URL directly, resumable checkpoints. | ~1 GB fetched instead of 7.9 GB; build resumes after interruptions. |
+| 20 Dec | Pin the dataset revision (`--revision`); index built from revision `b161ae47` (19 Dec dump). | OFF publishes a new dump daily, so "latest" changes between runs. | Reproducible subset; sha recorded in `data/off_es/stats.json`. |
+| 19 Dec | B4: ingredient explanations from a curated gloss file + ontology/additive templates, no LLM. | Deterministic, ES/EN, auditable; a test checks every curated term exists in the ontology. | 430 terms (195 curated) + 705 additives explained; attached to every evidence item. |
+| 19 Dec | B3 OCR: select the Tesseract variant by confidence-weighted characters read instead of mean confidence; add label-panel perspective correction and deskew. | Mean confidence rewarded variants that silently drop hard lines (the hard tier's failure mode). Ablation in `eval/results/ocr_ablation.json`. | Poor-photo tier (gate bypassed) recall 87.0% → 100%, char similarity 0.891 → 0.990; perspective tier 98.6% → 100%; 0.9 → 1.35 s per photo. Synthetic renders only. |
+| 19 Dec | A6: OCR word boxes mapped back to the original photo through the rectify/deskew/scale transforms; evidence spans matched to word runs. | Show the parent exactly which words were flagged and why. | `highlights` in every photo scan: polygon, verdict tone, explanation, "uncertain" for OCR fuzzy matches. |
+| 19 Dec | EasyOCR comparison deferred. | Needs torch, can't ship on Render's free plan; Tesseract already at 100% on all three synthetic tiers, so a comparison needs real photos. | Revisit when `eval/real_photos/` has 30+ photos. |
+
 ---
 
 ## 2. Press Release & FAQs (Work 2)
