@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ojo: dos direcciones de diseño</title>
+<style>
+@font-face { font-family: "Bricolage"; src: url("../../frontend/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Young Serif"; src: url("../../frontend/node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex"; src: url("../../frontend/node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../../frontend/node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #ddd; font-family: "Plex", system-ui, sans-serif; }
+.phone { width: 390px; height: 844px; overflow: hidden; position: relative; display: none; }
+.phone.on { display: block; }
+img.prod { object-fit: contain; background: #fff; }
+
+/* ===================== A · MERCADO ===================== */
+.A { --tomate: #E2431D; --azafran: #F4B223; --oliva: #4E7D4F; --berenjena: #24122B; --cal: #FFFFFF; --hueso: #F3EFF6; --lila: #E9E1EF;
+     background: var(--hueso); color: var(--berenjena); font-family: "Plex"; }
+.A .display { font-family: "Bricolage"; font-weight: 800; letter-spacing: -0.035em; line-height: .92; }
+.A .top { background: var(--berenjena); color: #fff; padding: 54px 20px 26px; border-radius: 0 0 34px 34px; }
+.A .brand { display: flex; align-items: center; gap: 8px; font-family: "Bricolage"; font-weight: 800; font-size: 22px; letter-spacing: -0.04em; }
+.A .hello { font-size: 44px; margin-top: 22px; }
+.A .sub { opacity: .78; margin-top: 8px; font-size: 15px; }
+.A .kids { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.A .kid { border-radius: 20px; padding: 12px; color: #fff; }
+.A .kid .av { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-family: "Bricolage"; font-weight: 800; font-size: 20px; }
+.A .kid b { display: block; font-family: "Bricolage"; font-weight: 800; font-size: 20px; margin-top: 8px; letter-spacing: -.02em; }
+.A .kid .chips { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.A .chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,.22); border-radius: 99px; padding: 3px 8px 3px 4px; font-size: 12px; font-weight: 600; }
+.A .chip svg { width: 16px; height: 16px; }
+.A .body { padding: 18px 20px; }
+.A .alert { background: var(--azafran); border: 2.5px solid var(--berenjena); box-shadow: 4px 4px 0 var(--berenjena); border-radius: 18px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
+.A .alert p { font-size: 14px; line-height: 1.35; }
+.A .alert strong { font-family: "Bricolage"; font-weight: 800; font-size: 16px; display: block; letter-spacing: -.02em; }
+.A h3 { font-family: "Bricolage"; font-weight: 800; font-size: 22px; letter-spacing: -.03em; margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
+.A h3 a { font-family: "Plex"; font-weight: 600; font-size: 14px; color: var(--berenjena); }
+.A .stats { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+.A .stat { background: var(--cal); border: 2.5px solid var(--berenjena); border-radius: 18px; padding: 12px; box-shadow: 4px 4px 0 var(--berenjena); }
+.A .stat .n { font-family: "Bricolage"; font-weight: 800; font-size: 40px; letter-spacing: -.04em; line-height: 1; }
+.A .stat p { font-size: 13px; margin-top: 4px; }
+.A .row { display: flex; gap: 10px; align-items: center; background: var(--cal); border-radius: 16px; padding: 8px; margin-bottom: 8px; border: 2px solid var(--lila); }
+.A .row img { width: 48px; height: 48px; border-radius: 10px; }
+.A .row .t { flex: 1; min-width: 0; font-size: 14px; }
+.A .row .t b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.A .row .t span { color: #6b5a70; font-size: 12px; }
+.A .pill { font-family: "Bricolage"; font-weight: 800; font-size: 12px; padding: 5px 9px; border-radius: 99px; color: #fff; letter-spacing: -.01em; white-space: nowrap; }
+.A .tabs { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 70px; background: var(--berenjena); border-radius: 26px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; color: #cbbfd0; font-size: 11px; text-align: center; }
+.A .tabs .scan { width: 64px; height: 64px; border-radius: 22px; background: var(--tomate); margin: -26px auto 0; display: grid; place-items: center; border: 4px solid var(--hueso); box-shadow: 0 8px 0 -2px rgba(36,18,43,.25); }
+.A .tabs .on { color: #fff; font-weight: 600; }
+.A .tabs svg { width: 24px; height: 24px; display: block; margin: 0 auto 3px; }
+
+.A.res { background: var(--tomate); color: #fff; }
+.A .verdict { padding: 54px 22px 0; position: relative; height: 470px; }
+.A .verdict .back { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 15px; }
+.A .verdict .big { font-size: 74px; margin-top: 30px; text-transform: none; }
+.A .verdict .what { font-family: "Bricolage"; font-weight: 700; font-size: 28px; letter-spacing: -.03em; margin-top: 10px; line-height: 1.05; }
+.A .who { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.A .who span { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.18); border-radius: 99px; padding: 4px 12px 4px 4px; font-weight: 600; font-size: 14px; }
+.A .who i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: "Bricolage"; font-weight: 800; background: #fff; }
+.A .bigicon { position: absolute; right: -22px; top: 120px; width: 190px; height: 190px; opacity: .22; }
+.A .sheet { position: absolute; top: 420px; left: 0; right: 0; bottom: 0; background: var(--hueso); color: var(--berenjena); border-radius: 30px 30px 0 0; padding: 18px 20px; }
+.A .grab { width: 44px; height: 5px; border-radius: 9px; background: #cdbfd2; margin: 0 auto 14px; }
+.A .prodline { display: flex; gap: 12px; align-items: center; }
+.A .prodline img { width: 58px; height: 58px; border-radius: 14px; border: 2px solid var(--lila); }
+.A .prodline b { font-family: "Bricolage"; font-weight: 800; font-size: 19px; letter-spacing: -.02em; display: block; }
+.A .why { margin-top: 14px; display: grid; gap: 8px; }
+.A .why div { background: var(--cal); border-radius: 16px; padding: 10px 12px; border-left: 6px solid var(--tomate); font-size: 14px; }
+.A .why q { font-family: "Bricolage"; font-weight: 700; quotes: "«" "»"; }
+.A .tip { margin-top: 8px; background: var(--azafran); border-radius: 16px; padding: 10px 12px; font-size: 13px; border: 2px solid var(--berenjena); }
+.A .check { position: absolute; left: 0; right: 0; top: 0; padding: 7px 20px; font-size: 12px; background: rgba(36,18,43,.35); color: #fff; z-index: 3; }
+
+/* ===================== B · FICHA ===================== */
+.B { --rojo: #D9381E; --ambar: #D97706; --salvia: #2E6F40; --tinta: #16241C; --fondo: #F6F7F5; --blanco: #fff; background: var(--fondo); color: var(--tinta); }
+.B .serif { font-family: "Young Serif"; font-weight: 400; letter-spacing: -.01em; }
+.B .pad { padding: 58px 20px 0; }
+.B .brand { font-family: "Young Serif"; font-size: 22px; display: flex; align-items: center; gap: 8px; }
+.B .hello { font-size: 34px; margin-top: 18px; line-height: 1.1; }
+.B .muted { color: #5c6a61; font-size: 15px; margin-top: 4px; }
+.B .card { background: var(--blanco); border-radius: 22px; box-shadow: 0 1px 2px rgba(22,36,28,.06), 0 8px 24px rgba(22,36,28,.07); padding: 14px; }
+.B .fam { display: flex; gap: 12px; margin-top: 18px; }
+.B .fam .card { flex: 1; }
+.B .av { width: 38px; height: 38px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.B .chips { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+.B .chip { font-size: 12px; background: var(--fondo); border-radius: 99px; padding: 3px 9px; }
+.B h3 { font-family: "Young Serif"; font-weight: 400; font-size: 20px; margin: 22px 0 10px; }
+.B .row { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e8ebe8; font-size: 14px; }
+.B .row img { width: 44px; height: 44px; border-radius: 12px; }
+.B .row b { display: block; font-weight: 600; }
+.B .dot { width: 10px; height: 10px; border-radius: 50%; margin-left: auto; flex: none; }
+.B .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: rgba(255,255,255,.92); border-top: 1px solid #e3e6e3; display: grid; grid-template-columns: repeat(5,1fr); text-align: center; font-size: 11px; color: #7b877f; padding-top: 10px; }
+.B .tabs svg { width: 24px; height: 24px; display: block; margin: 0 auto 3px; }
+.B .tabs .scan { width: 54px; height: 54px; border-radius: 50%; background: var(--tinta); margin: -18px auto 0; display: grid; place-items: center; }
+.B .vcard { margin: 14px 16px 0; border-radius: 26px; overflow: hidden; background: var(--blanco); box-shadow: 0 10px 30px rgba(22,36,28,.10); }
+.B .vtop { background: var(--rojo); color: #fff; padding: 18px; }
+.B .vtop .k { font-size: 13px; opacity: .85; letter-spacing: .02em; }
+.B .vtop .h { font-family: "Young Serif"; font-size: 36px; margin-top: 6px; line-height: 1.05; }
+.B .vbody { padding: 14px 18px 18px; font-size: 14px; }
+.B .m { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #e3e6e3; }
+.B .tag { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; color: #fff; }
+.B .sec { margin: 16px 16px 0; }
+.B .why { font-size: 14px; padding: 10px 0; border-bottom: 1px solid #ebeeeb; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ojo" viewBox="0 0 32 32"><path d="M3 16c3.5-6 8-9 13-9s9.5 3 13 9c-3.5 6-8 9-13 9S6.5 22 3 16z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.6" fill="currentColor"/><circle cx="26.5" cy="9.5" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-leche" viewBox="0 0 24 24"><path d="M8 3h8v3l2 3v11a1 1 0 01-1 1H7a1 1 0 01-1-1V9l2-3V3z M6 9h12 M10 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-frutos" viewBox="0 0 24 24"><path d="M12 7c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7z M5.5 11c2-1.5 4.2-2 6.5-2s4.5.5 6.5 2 M12 7V4c1.5 0 3 .5 3.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-huevo" viewBox="0 0 24 24"><path d="M12 3c3.5 0 7 6 7 10.5A7 7 0 015 13.5C5 9 8.5 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-cacahuete" viewBox="0 0 24 24"><path d="M9 3.5c2.5 0 4 2 4 4 0 1.2-.6 1.8-.6 2.6s1.2 1.2 2.6 1.6c2.2.7 3.5 2.4 3.5 4.6a4.5 4.5 0 01-4.5 4.5c-2.3 0-3.7-1.4-4.3-3.4-.4-1.4-.8-2.6-1.8-2.6-1 0-1.6.5-2.6.5A4 4 0 015 7.5c0-2.3 1.8-4 4-4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h.01M14.5 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="t-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="t-explore" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="t-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 9v6M11 9v6M14 9v6M17 9v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="t-basket" viewBox="0 0 24 24"><path d="M3 9h18l-2 10a1 1 0 01-1 1H6a1 1 0 01-1-1z M8 9l3-5M16 9l-3-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="t-family" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3 20a6 6 0 0112 0M16.5 5.5a2.5 2.5 0 110 5M21 20a5 5 0 00-3.5-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2z M12 10v5M12 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- A · Inicio -->
+<div class="phone A" id="a-home">
+  <div class="top">
+    <div class="brand"><svg width="30" height="30" style="color:var(--azafran)"><use href="#ojo"/></svg>ojo</div>
+    <p class="display hello">Buenas tardes, Elena</p>
+    <p class="sub">Esta semana: 20 productos revisados, 9 con leche.</p>
+    <div class="kids">
+      <div class="kid" style="background:#E4572E"><div class="av" style="color:#E4572E">L</div><b>Lucía · 7</b>
+        <div class="chips"><span class="chip"><svg><use href="#i-leche"/></svg>Leche</span><span class="chip"><svg><use href="#i-frutos"/></svg>Frutos de cáscara</span></div></div>
+      <div class="kid" style="background:#2E86AB"><div class="av" style="color:#2E86AB">M</div><b>Mateo · 4</b>
+        <div class="chips"><span class="chip"><svg><use href="#i-huevo"/></svg>Huevo</span><span class="chip"><svg><use href="#i-cacahuete"/></svg>Cacahuete</span></div></div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="alert"><svg width="26" height="26" style="flex:none"><use href="#i-alerta"/></svg><p><strong>Alerta AESAN</strong>Leche no declarada en un producto parecido a uno de tu despensa. Revísalo.</p></div>
+    <h3>Últimos escaneos <a>Ver todo</a></h3>
+    <div class="row"><img class="prod" src="https://images.openfoodfacts.org/images/products/762/221/044/9283/front_en.605.400.jpg"><div class="t"><b>Príncipe Galletas de Chocolate</b><span>Hace 35 min</span></div><span class="pill" style="background:var(--tomate)">Contiene</span></div>
+    <div class="row"><img class="prod" src="https://images.openfoodfacts.org/images/products/848/000/063/3224/front_es.3.400.jpg"><div class="t"><b>Delicias de Pollo</b><span>Hace 3 h</span></div><span class="pill" style="background:var(--azafran);color:var(--berenjena)">Puede contener</span></div>
+    <div class="row"><img class="prod" src="https://images.openfoodfacts.org/images/products/841/001/000/6206/front_es.3.400.jpg"><div class="t"><b>Aceite de oliva virgen extra</b><span>Hace 2 días</span></div><span class="pill" style="background:var(--oliva)">Sin alérgenos detectados</span></div>
+  </div>
+  <nav class="tabs"><div class="on"><svg><use href="#t-home"/></svg>Inicio</div><div><svg><use href="#t-explore"/></svg>Explorar</div><div><div class="scan"><svg style="color:#fff;width:30px;height:30px;margin:0"><use href="#t-scan"/></svg></div></div><div><svg><use href="#t-basket"/></svg>Cesta</div><div><svg><use href="#t-family"/></svg>Familia</div></nav>
+</div>
+
+<!-- A · Resultado -->
+<div class="phone A res" id="a-result">
+  <div class="check">Revisa siempre la etiqueta del envase.</div>
+  <div class="verdict">
+    <div class="back"><span>‹ Escanear</span><span>🔊 Leer en voz alta</span></div>
+    <p class="display big">Contiene</p>
+    <p class="what">leche para Lucía<br>y huevo para Mateo</p>
+    <div class="who"><span><i style="color:#E4572E">L</i>Lucía</span><span><i style="color:#2E86AB">M</i>Mateo</span></div>
+    <svg class="bigicon"><use href="#i-leche"/></svg>
+  </div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="prodline"><img class="prod" src="https://images.openfoodfacts.org/images/products/762/221/044/9283/front_en.605.400.jpg"><div><b>Príncipe Galletas de Chocolate</b><span style="font-size:13px;color:#6b5a70">LU · 7622210449283 · Nutri-Score E</span></div></div>
+    <div class="why">
+      <div><q>lait écrémé en poudre</q> es leche en polvo desnatada. Es leche. <span style="color:#6b5a70">· Lucía</span></div>
+      <div><q>œuf</q> es huevo. <span style="color:#6b5a70">· Mateo</span></div>
+    </div>
+    <div class="tip">El 44 % de las galletas de chocolate indican que pueden contener frutos de cáscara. Busca «puede contener» en el envase.</div>
+  </div>
+</div>
+
+<!-- B · Inicio -->
+<div class="phone B" id="b-home">
+  <div class="pad">
+    <div class="brand"><svg width="28" height="28"><use href="#ojo"/></svg>Ojo</div>
+    <p class="serif hello">Buenas tardes, Elena</p>
+    <p class="muted">20 productos revisados esta semana.</p>
+    <div class="fam">
+      <div class="card"><div class="av" style="background:#E4572E">L</div><p style="margin-top:8px;font-weight:600">Lucía</p><div class="chips"><span class="chip">Leche</span><span class="chip">Frutos de cáscara</span></div></div>
+      <div class="card"><div class="av" style="background:#2E86AB">M</div><p style="margin-top:8px;font-weight:600">Mateo</p><div class="chips"><span class="chip">Huevo</span><span class="chip">Cacahuete</span></div></div>
+    </div>
+    <div class="card" style="margin-top:14px;display:flex;gap:10px;border-left:5px solid var(--ambar)"><svg width="22" height="22" style="color:var(--ambar);flex:none"><use href="#i-alerta"/></svg><p style="font-size:14px"><b>Alerta AESAN</b><br>Leche no declarada en un producto parecido a uno de tu despensa.</p></div>
+    <h3>Últimos escaneos</h3>
+    <div class="row"><img class="prod" src="https://images.openfoodfacts.org/images/products/762/221/044/9283/front_en.605.400.jpg"><div><b>Príncipe Galletas de Chocolate</b><span style="color:#5c6a61">Contiene · hace 35 min</span></div><span class="dot" style="background:var(--rojo)"></span></div>
+    <div class="row"><img class="prod" src="https://images.openfoodfacts.org/images/products/848/000/063/3224/front_es.3.400.jpg"><div><b>Delicias de Pollo</b><span style="color:#5c6a61">Puede contener · hace 3 h</span></div><span class="dot" style="background:var(--ambar)"></span></div>
+    <div class="row"><img class="prod" src="https://images.openfoodfacts.org/images/products/841/001/000/6206/front_es.3.400.jpg"><div><b>Aceite de oliva virgen extra</b><span style="color:#5c6a61">Sin alérgenos detectados · hace 2 días</span></div><span class="dot" style="background:var(--salvia)"></span></div>
+  </div>
+  <nav class="tabs"><div style="color:var(--tinta)"><svg><use href="#t-home"/></svg>Inicio</div><div><svg><use href="#t-explore"/></svg>Explorar</div><div><div class="scan"><svg style="color:#fff;width:26px;height:26px;margin:0"><use href="#t-scan"/></svg></div></div><div><svg><use href="#t-basket"/></svg>Cesta</div><div><svg><use href="#t-family"/></svg>Familia</div></nav>
+</div>
+
+<!-- B · Resultado -->
+<div class="phone B" id="b-result">
+  <div style="padding:52px 20px 0;display:flex;justify-content:space-between;font-size:15px"><span>‹ Escanear</span><span>Leer en voz alta</span></div>
+  <div class="vcard">
+    <div class="vtop"><p class="k">Príncipe Galletas de Chocolate</p><p class="h">Contiene alérgenos de tu familia</p></div>
+    <div class="vbody">
+      <div class="m"><span>Lucía</span><span class="tag" style="background:var(--rojo)">Contiene leche</span></div>
+      <div class="m"><span>Mateo</span><span class="tag" style="background:var(--rojo)">Contiene huevo</span></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3 class="serif" style="font-size:20px;margin:18px 0 6px">Por qué</h3>
+    <div class="why"><b>«lait écrémé en poudre»</b>: leche en polvo desnatada. Es leche.</div>
+    <div class="why"><b>«œuf»</b>: huevo.</div>
+    <div class="why" style="color:#8A4B00">El 44 % de las galletas de chocolate indican que pueden contener frutos de cáscara.</div>
+  </div>
+</div>
+<script>
+const id = new URLSearchParams(location.search).get("s");
+document.getElementById(id).classList.add("on");
+</script>
+</body>
+</html>
