@@ -111,6 +111,10 @@ export const findScan = (id: string) => state.history.find((h) => h.id === id);
 export function removeScan(id: string) {
   setState((s) => ({ ...s, history: s.history.filter((h) => h.id !== id), basket: s.basket.filter((b) => b.recordId !== id) }));
 }
+/** Put a deleted scan back (undo). */
+export function restoreScan(r: ScanRecord) {
+  setState((s) => (s.history.some((h) => h.id === r.id) ? s : { ...s, history: [...s.history, r].sort((a, b) => b.at - a.at) }));
+}
 export const barcodeOf = (r: ScanRecord) => (r.result.product?.found ? r.result.product.barcode : null);
 
 // ---------- pantry & basket ----------

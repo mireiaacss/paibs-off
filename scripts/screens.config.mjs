@@ -9,6 +9,21 @@ const openScan = (verdict) => async (p) => {
   await p.waitForTimeout(400);
 };
 
+/** Jump to a hash route built from the demo state. */
+const toHash = (fn) => async (p) => {
+  const h = await p.evaluate(fn);
+  await p.evaluate((x) => { location.hash = x; }, h);
+  await p.waitForTimeout(500);
+};
+const twoProducts = () => {
+  const s = JSON.parse(localStorage.getItem("ojo.state.v2"));
+  const withNut = s.history.filter((h) => h.result.product?.nutrition?.sugars != null);
+  const a = withNut.find((h) => h.result.verdict.overall === "CONTAINS") ?? withNut[0];
+  const b = withNut.find((h) => h.id !== a.id && h.result.verdict.overall !== "CONTAINS") ?? withNut[1];
+  return `comparar/${a.id}/${b.id}`;
+};
+const firstMember = () => `familia/${JSON.parse(localStorage.getItem("ojo.state.v2")).members[0].id}`;
+
 export const SHOTS = [
   { name: "01-inicio", hash: "inicio" },
   { name: "01-inicio-full", hash: "inicio", full: true, only: "phone" },
@@ -19,6 +34,19 @@ export const SHOTS = [
   { name: "03-resultado-puede", hash: "inicio", action: openScan("MAY_CONTAIN") },
   { name: "03-resultado-revisar", hash: "inicio", action: openScan("UNCERTAIN") },
   { name: "03-resultado-sin", hash: "inicio", action: openScan("NO_DETECTED_TRIGGERS") },
+  { name: "05-historial", hash: "historial" },
+  { name: "05-historial-filtros", hash: "historial", action: async (p) => {
+      await p.getByRole("button", { name: "Lucía", exact: true }).click();
+      await p.getByRole("button", { name: "Contiene", exact: true }).click();
+  } },
+  { name: "06-despensa", hash: "despensa" },
+  { name: "06-despensa-full", hash: "despensa", full: true, only: "phone" },
+  { name: "07-cesta", hash: "cesta" },
+  { name: "07-cesta-full", hash: "cesta", full: true, only: "phone" },
+  { name: "08-comparar", hash: "inicio", full: true, only: "phone", action: toHash(twoProducts) },
+  { name: "08-comparar-vista", hash: "inicio", action: toHash(twoProducts) },
+  { name: "09-familia", hash: "familia" },
+  { name: "09-familia-editar", hash: "inicio", full: true, only: "phone", action: toHash(firstMember) },
   { name: "04-inicio-oscuro", hash: "inicio", dark: true },
   { name: "00-vacio", hash: "inicio", query: "?" },
 ];

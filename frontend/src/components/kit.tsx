@@ -212,3 +212,70 @@ export function Empty({ art, title, text, action }: { art: ReactNode; title: str
     </div>
   );
 }
+
+// ---------- shared list pieces ----------
+export function PageHeader({ title, sub, action }: { title: string; sub?: ReactNode; action?: ReactNode }) {
+  return (
+    <header className="flex items-end justify-between gap-3 pb-1 pt-5">
+      <div className="min-w-0"><h1 className="display text-[44px]">{title}</h1>{sub && <p className="mt-2 text-ink-soft">{sub}</p>}</div>
+      {action}
+    </header>
+  );
+}
+
+/** Small avatars ringed in each member's verdict colour, with a screen-reader sentence. */
+export function MemberVerdicts({ members, size = 26 }: { members: { profile_id: string; name: string; color: string; verdict: Verdict }[]; size?: number }) {
+  return (
+    <span className="flex gap-1">
+      {members.map((m) => (
+        <span key={m.profile_id} className="relative rounded-full" title={`${m.name}: ${verdictLabel(m.verdict)}`}>
+          <Avatar m={m} size={size} />
+          <span aria-hidden className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface ${TONE[m.verdict].bg}`} />
+          <span className="sr-only">{`${m.name}: ${verdictLabel(m.verdict)}`}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Filter chip (toggle button). */
+export function Chip({ on, onClick, children, dot }: { on: boolean; onClick: () => void; children: ReactNode; dot?: string }) {
+  return (
+    <button onClick={onClick} aria-pressed={on}
+      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 px-3.5 text-[15px] font-semibold ${
+        on ? "border-tinta bg-tinta text-white dark:border-azafran dark:bg-azafran dark:text-tinta" : "border-line bg-surface text-ink"}`}>
+      {dot && <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${dot}`} />}{children}
+    </button>
+  );
+}
+
+/** Swipe left to delete (with the label for keyboard and screen-reader users as a visible fallback button elsewhere). */
+export function SwipeRow({ children, onSwipe, label }: { children: ReactNode; onSwipe: () => void; label: string }) {
+  const [dx, setDx] = useState(0);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const moved = useRef(false);
+  return (
+    <div className="relative overflow-hidden rounded-[18px]">
+      {dx !== 0 && (
+        <div aria-hidden className="absolute inset-0 flex items-center justify-end gap-2 bg-tomate pr-5 font-semibold text-white">
+          <Icon name="trash" size={20} />{label}
+        </div>
+      )}
+      <div style={{ transform: dx ? `translateX(${dx}px)` : undefined, transition: start.current ? "none" : "transform .2s" }}
+        className="relative touch-pan-y"
+        onPointerDown={(e) => { if (e.pointerType !== "mouse") { start.current = { x: e.clientX, y: e.clientY }; moved.current = false; } }}
+        onPointerMove={(e) => {
+          if (!start.current) return;
+          const x = e.clientX - start.current.x;
+          if (Math.abs(x) > 10 && Math.abs(x) > Math.abs(e.clientY - start.current.y)) { moved.current = true; setDx(Math.min(0, x)); }
+        }}
+        onPointerUp={() => { const go = dx < -110; start.current = null; setDx(0); if (go) onSwipe(); }}
+        onPointerCancel={() => { start.current = null; setDx(0); }}
+        onClickCapture={(e) => { if (moved.current) { e.stopPropagation(); e.preventDefault(); moved.current = false; } }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export const ALLERGENS = ["Gluten", "Crustaceans", "Eggs", "Fish", "Peanuts", "Soy", "Milk", "Nuts", "Celery", "Mustard", "Sesame", "Sulphites", "Lupin", "Molluscs"];

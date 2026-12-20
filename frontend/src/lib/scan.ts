@@ -30,6 +30,13 @@ export async function runScan(input: { barcode?: string; image?: Blob; text?: st
   }
 }
 
+/** Check a stored scan again: barcode scans look the product up again, others re-read their ingredient text. */
+export function rescan(rec: ScanRecord) {
+  const p = rec.result.product?.found ? rec.result.product : null;
+  if (rec.mode === "barcode" && p) return runScan({ barcode: p.barcode });
+  return runScan({ text: rec.result.ingredient_text ?? "", barcode: p?.barcode });
+}
+
 /** Label photos stay in memory only (never stored), so photo highlights show for this session. */
 export const photos = new Map<string, Blob>();
 

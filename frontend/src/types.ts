@@ -46,9 +46,10 @@ export interface Report {
 }
 
 export interface Product {
-  found: boolean; source: "live" | "cache" | "snapshot" | "none"; error: string | null; warning?: string;
+  found: boolean; source: "live" | "cache" | "snapshot" | "index" | "none"; error: string | null; warning?: string;
   barcode: string; product_name?: string; brands?: string; ingredients_text?: string; image_url?: string;
   nutriscore_grade?: string; nova_group?: number | null; categories_tags?: string[]; quantity?: string;
+  nutrition?: Record<string, number>;
   barcode_validation: { valid: boolean; format: string | null; normalized: string; digits: string; error: string | null };
 }
 
