@@ -16,3 +16,5 @@ frontend/dist/
 data/raw/
 data/off_es/*.sqlite
 data/off_es/audit.parquet
+e2e-report/
+e2e-results/
