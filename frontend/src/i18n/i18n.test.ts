@@ -42,6 +42,21 @@ describe("i18n", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("Spanish texts contain no English UI words (untranslated copies)", () => {
+    const EN = /\b(Contains|May contain|Compare|Alerts?|Refresh|Not checked|Search|Settings|Loading|Share|Back|Cancel|Delete|Save|Edit|Scan(ned)?|History|Pantry|Basket|Family|Explore|Welcome|Try again|Something went wrong|could not|couldn't|No triggers|trigger|[Ii]ngredients?|Check the|Unknown|the|and|with|for|your|this|you)\b/;
+    const bad = Object.entries(es).filter(([k, v]) => !k.startsWith("idioma.") && EN.test(v)).map(([k, v]) => `${k}: ${v}`);
+    expect(bad).toEqual([]);
+  });
+
+  it("no hard-coded text in toasts or errors in .ts files either", () => {
+    const ts = (dir: string): string[] => readdirSync(dir).flatMap((f) => {
+      const p = join(dir, f);
+      return statSync(p).isDirectory() ? ts(p) : /\.tsx?$/.test(f) && !/\.test\./.test(f) && !/i18n/.test(p) ? [p] : [];
+    });
+    const bad = ts(SRC).flatMap((f) => [...readFileSync(f, "utf8").matchAll(/\b(toast|setError|alert)\(\s*["'`]([^"'`]*)["'`]/gu)].map((m) => m[2].replace(/\$\{[^}]*\}/g, "")).filter((x) => /\p{L}{3,}/u.test(x)).map((x) => `${f}: ${x}`));
+    expect(bad).toEqual([]);
+  });
+
   it("English has exactly the Spanish keys and no empty strings", () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(es).sort());
     for (const [k, v] of [...Object.entries(es), ...Object.entries(en)]) expect(v.trim(), k).not.toBe("");
