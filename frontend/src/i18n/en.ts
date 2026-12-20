@@ -316,7 +316,7 @@ export const en: Record<Key, string> = {
   "cuidador.qr_texto": "Scan it with a phone camera to open the profile.",
   "cuidador.titulo_de": "{nombre}'s allergies",
   "cuidador.mensaje": "Here is {nombre}'s allergy profile. Open it if you need it:",
-  "cuidador.ver_como": "View as caregiver",
+  "cuidador.ver_como": "Preview",
   "cuidador.falta_titulo": "The profile is missing:",
   "cuidador.falta_notas": "notes for caregivers (what to do, where the medication is)",
   "cuidador.falta_contactos": "a contact phone number",

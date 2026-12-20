@@ -469,7 +469,7 @@ export const es = {
   "cuidador.qr_texto": "Escanéalo con la cámara del móvil para abrir el perfil.",
   "cuidador.titulo_de": "Alergias de {nombre}",
   "cuidador.mensaje": "Te paso el perfil de alergias de {nombre}. Ábrelo si lo necesitas:",
-  "cuidador.ver_como": "Ver como cuidador",
+  "cuidador.ver_como": "Vista previa",
   "cuidador.falta_titulo": "Al perfil le falta:",
   "cuidador.falta_notas": "notas para cuidadores (qué hacer, dónde está la medicación)",
   "cuidador.falta_contactos": "un teléfono de contacto",

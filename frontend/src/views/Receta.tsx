@@ -21,19 +21,20 @@ export function readItem(it: Item, m: Member): Line {
   const c = mine(it.contains);
   if (c.length) return { m, level: "contains", text: t("receta.lleva", { que: fmtList(c.map(allergenLower)) }) };
   const may = mine(it.may_contain), typ = mine(it.typical);
-  const unc = it.unclear.filter((u) => mine(u.possible).length);
+  const covered = new Set([...may, ...typ]);
+  const unc = it.unclear.filter((u) => mine(u.possible).some((a) => !covered.has(a)));
   const ex = m.custom_exclusions.filter((e) => it.text.toLocaleLowerCase().includes(e.toLocaleLowerCase()));
   const parts = [
     may.length ? t("receta.puede", { que: fmtList(may.map(allergenLower)) }) : "",
     typ.length ? t("receta.suele", { que: fmtList(typ.map(allergenLower)) }) : "",
-    ...unc.slice(0, 2).map((u) => t("receta.dudoso", { palabra: u.span, que: fmtList(mine(u.possible).map(allergenLower)) })),
+    ...unc.slice(0, 2).map((u) => t("receta.dudoso", { palabra: u.span, que: fmtList(mine(u.possible).filter((a) => !covered.has(a)).map(allergenLower)) })),
     ex.length ? t("receta.exclusion", { que: ex.join(", ") }) : "",
   ].filter(Boolean);
   if (parts.length) return { m, level: "ask", text: parts.join(" ") };
   return { m, level: "none", text: t("receta.no_aparece") };
 }
 
-const TONE: Record<Level, string> = { contains: "bg-tomate text-white", ask: "bg-azafran text-tinta", none: "bg-oliva text-white" };
+const TONE: Record<Level, string> = { contains: "bg-tomate text-white", ask: "bg-azafran text-tinta", none: "bg-surface text-ink border-b-2 border-line" };
 const RANK: Record<Level, number> = { contains: 0, ask: 1, none: 2 };
 
 export default function Receta() {
@@ -108,7 +109,7 @@ export default function Receta() {
           {mode === "menu" && (
             <div className="grid grid-cols-3 gap-2">
               {(["contains", "ask", "none"] as Level[]).map((l) => (
-                <div key={l} className={`rounded-2xl p-3 ${TONE[l]}`}>
+                <div key={l} className={`rounded-2xl p-3 ${l === "none" ? "border-2 border-line bg-surface" : TONE[l]}`}>
                   <p className="font-display text-[34px] font-extrabold leading-none">{fmtNum(count(l))}</p>
                   <p className="mt-1 text-sm font-semibold leading-tight">{t(`receta.resumen_${l}` as const)}</p>
                 </div>
@@ -119,7 +120,7 @@ export default function Receta() {
             {rows.map(({ it, lines, worst }, i) => (
               <li key={i} className="overflow-hidden rounded-[22px] border-2 border-line bg-surface">
                 <div className={`flex items-start gap-2 px-4 py-3 ${TONE[worst]}`}>
-                  <Icon name={worst === "contains" ? "alert" : worst === "ask" ? "info" : "check"} size={22} className="mt-0.5 shrink-0" />
+                  <Icon name={worst === "contains" ? "alert" : "info"} size={22} className="mt-0.5 shrink-0" />
                   <p className={`font-display font-extrabold leading-snug tracking-tight ${mode === "menu" ? "text-[20px]" : "line-clamp-3 text-[17px]"}`}>{it.text}</p>
                 </div>
                 <ul className="divide-y-2 divide-line">

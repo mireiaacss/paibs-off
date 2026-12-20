@@ -79,12 +79,12 @@ export const SHOTS = [
   { name: "14-cuidador-compartir", hash: "inicio", full: true, only: "phone", action: toHash(() => "cuidador/demo-mateo") },
   { name: "14-cuidador-vista", hash: "inicio", full: true, only: "phone", action: async (p) => {
       await toHash(() => "cuidador/demo-lucia")(p);
-      await p.getByRole("button", { name: "Ver como cuidador" }).click();
+      await p.getByRole("button", { name: "Vista previa" }).click();
       await p.waitForTimeout(600);
   } },
   { name: "14-cuidador-vista-arriba", hash: "inicio", action: async (p) => {
       await toHash(() => "cuidador/demo-lucia")(p);
-      await p.getByRole("button", { name: "Ver como cuidador" }).click();
+      await p.getByRole("button", { name: "Vista previa" }).click();
       await p.waitForTimeout(600);
   } },
   { name: "04-inicio-oscuro", hash: "inicio", dark: true },
