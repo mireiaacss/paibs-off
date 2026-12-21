@@ -1,0 +1,62 @@
+{
+ "run_at": "2026-12-20T21:22:05.279Z",
+ "passed": 11,
+ "total": 11,
+ "results": [
+  {
+   "name": "manifest served and parseable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "service worker active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/inicio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/familia",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/historial",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/cesta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/tarjeta/demo-lucia?lang=de",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/cuidador/demo-lucia",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/alertas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/explorar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline: #/ajustes",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

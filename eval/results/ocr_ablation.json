@@ -1,0 +1,50 @@
+{
+ "v1 variants + mean-conf (baseline)": {
+  "hard": {
+   "recall": 0.8696,
+   "char_sim": 0.8914,
+   "miss_cases": 5
+  },
+  "perspective": {
+   "recall": 0.9855,
+   "char_sim": 0.9953,
+   "miss_cases": 1
+  }
+ },
+ "v1 variants + confident-chars": {
+  "hard": {
+   "recall": 1.0,
+   "char_sim": 0.9952,
+   "miss_cases": 0
+  },
+  "perspective": {
+   "recall": 0.9855,
+   "char_sim": 0.9953,
+   "miss_cases": 1
+  }
+ },
+ "geometry + mean-conf": {
+  "hard": {
+   "recall": 0.913,
+   "char_sim": 0.9149,
+   "miss_cases": 3
+  },
+  "perspective": {
+   "recall": 1.0,
+   "char_sim": 0.9994,
+   "miss_cases": 0
+  }
+ },
+ "geometry + confident-chars (final)": {
+  "hard": {
+   "recall": 1.0,
+   "char_sim": 0.9904,
+   "miss_cases": 0
+  },
+  "perspective": {
+   "recall": 1.0,
+   "char_sim": 0.9995,
+   "miss_cases": 0
+  }
+ }
+}

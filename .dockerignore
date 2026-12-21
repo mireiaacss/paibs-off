@@ -9,3 +9,7 @@ venv
 frontend/node_modules
 frontend/dist
 data/*.sqlite3*
+# Large local-only data (the image ships the small derived files: alternatives .xz, priors, trace model)
+data/raw
+data/off_es/*.sqlite
+data/off_es/audit.parquet

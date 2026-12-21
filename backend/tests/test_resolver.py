@@ -104,3 +104,26 @@ def test_edit_similarity_is_ocr_aware():
     assert resolver.edit_similarity("rnilk", "milk") == 1.0
     assert resolver.edit_similarity("caselnato", "caseinato") == 1.0
     assert resolver.edit_similarity("salt", "milk") < 0.5
+
+
+def test_v2_audit_fixes_from_non_holdout_products():
+    """Errors found by the A2 hand-check of OFF Spain disagreements (eval/data_audit/disagreements_sample.csv)."""
+    from backend.app.resolver import analyze_ingredients as a
+    assert "Gluten" not in a("Sémola de maíz 73%, aceite de maíz, sal", use_llm=False, use_dense=False).contains
+    assert "Gluten" in a("Sémola de trigo duro, agua", use_llm=False, use_dense=False).contains
+    assert "Fish" not in a("relleno de batata confitada (boniato, azúcar)", use_llm=False, use_dense=False).contains
+    assert "Milk" not in a("arnica montana flower extract, calendula", use_llm=False, use_dense=False).contains
+
+
+def test_organic_footnote_is_not_the_ingredients_heading():
+    """v2 audit bug: '*Ingredientes procedentes de agricultura ecológica' was taken as the heading, so the
+    whole list before it was dropped (604 OFF Spain products, 676 allergen detections)."""
+    from backend.app.resolver import analyze_ingredients as a
+    from backend.app.sections import extract_ingredient_block as block
+    t = "Cereales* (arroz integral*, bulgur de trigo*, copos de avena*), sésamo*, sal. *Ingredientes procedentes de agricultura ecológica."
+    assert {"Gluten", "Sesame"} <= set(a(t, use_llm=False, use_dense=False).contains)
+    assert block("Wheat flour*, sugar, milk powder. *ingredients from organic farming").startswith("Wheat")
+    assert block("INGREDIENTES: harina de trigo, sal").startswith("harina")
+    long_pack = "Pasta hecha en Italia, cocinar al dente, servir. " * 5 + "INFORMACION NUTRICIONAL por 100 g, energía. " * 3 \
+        + "INGREDIENTES: sémola de trigo duro, agua, huevo fresco pasteurizado, sal."
+    assert "Gluten" in a(long_pack, use_llm=False, use_dense=False).contains   # the real heading is still used

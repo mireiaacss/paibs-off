@@ -19,6 +19,17 @@ def _font(size: int):
     return ImageFont.load_default(size=size)
 
 
+def _perspective_coeffs(src, dst):
+    """Coefficients for PIL's PERSPECTIVE transform mapping output points `src` to input points `dst`."""
+    import numpy as np
+    a = []
+    for (x, y), (u, v) in zip(src, dst):
+        a.append([x, y, 1, 0, 0, 0, -u * x, -u * y])
+        a.append([0, 0, 0, x, y, 1, -v * x, -v * y])
+    b = [c for pt in dst for c in pt]
+    return np.linalg.solve(np.array(a, dtype=float), np.array(b, dtype=float)).tolist()
+
+
 def render_label(text: str, lang: str, seed: int, degrade: str = "mild") -> bytes:
     rnd = random.Random(seed)
     header = "INGREDIENTES:" if lang == "es" else "INGREDIENTS:"
@@ -47,6 +58,14 @@ def render_label(text: str, lang: str, seed: int, degrade: str = "mild") -> byte
         img = img.rotate(rnd.uniform(-4, 4), resample=Image.BICUBIC, expand=False, fillcolor=packet)
         small = img.resize((int(w * 0.48), int(h * 0.48)), Image.BILINEAR)
         img = small.resize((w, h), Image.BILINEAR).filter(ImageFilter.GaussianBlur(rnd.uniform(0.9, 1.4)))
+    elif degrade == "perspective":
+        # Shot at an angle: the label panel becomes a trapezoid and is rotated, otherwise sharp
+        j = lambda: rnd.uniform(0.04, 0.10)
+        src = [(0, 0), (w, 0), (w, h), (0, h)]
+        dst = [(w * j(), h * j()), (w * (1 - j()), h * j() * 0.3), (w * (1 - j() * 0.3), h * (1 - j())), (w * j() * 0.3, h)]
+        img = img.transform((w, h), Image.PERSPECTIVE, _perspective_coeffs(dst, src), Image.BICUBIC, fillcolor=packet)
+        img = img.rotate(rnd.uniform(-7, 7), resample=Image.BICUBIC, expand=False, fillcolor=packet)
+        img = img.filter(ImageFilter.GaussianBlur(rnd.uniform(0.3, 0.7)))
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=rnd.randint(70, 88) if degrade != "hard" else rnd.randint(35, 50))
     return buf.getvalue()

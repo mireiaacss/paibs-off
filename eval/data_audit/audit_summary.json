@@ -1,0 +1,275 @@
+{
+ "index": {
+  "sha": "b161ae47aa0c1b5b4baef3966cb558ae7029bfe0",
+  "last_modified": "2026-12-19T11:30:19.000Z",
+  "gated": false,
+  "size": 7877273515
+ },
+ "products_analysed": 44935,
+ "products_with_any_disagreement": {
+  "n": 44935,
+  "k": 13895,
+  "pct": 30.92
+ },
+ "products_with_text_only": {
+  "n": 44935,
+  "k": 5526,
+  "pct": 12.3
+ },
+ "products_with_tags_only": {
+  "n": 44935,
+  "k": 7957,
+  "pct": 17.71
+ },
+ "products_with_section_disagreement": {
+  "n": 44935,
+  "k": 1601,
+  "pct": 3.56
+ },
+ "products_with_may_contain_sentence": {
+  "n": 44935,
+  "k": 6662,
+  "pct": 14.83
+ },
+ "by_allergen": {
+  "Gluten": {
+   "text_mentions": 11890,
+   "tag_mentions": 11677,
+   "text_only": 1687,
+   "tags_only": 1474,
+   "section": 241,
+   "text_only_pct_of_text_mentions": 14.2,
+   "tags_only_pct_of_tag_mentions": 12.6
+  },
+  "Crustaceans": {
+   "text_mentions": 854,
+   "tag_mentions": 1254,
+   "text_only": 123,
+   "tags_only": 523,
+   "section": 31,
+   "text_only_pct_of_text_mentions": 14.4,
+   "tags_only_pct_of_tag_mentions": 41.7
+  },
+  "Eggs": {
+   "text_mentions": 5140,
+   "tag_mentions": 6163,
+   "text_only": 719,
+   "tags_only": 1742,
+   "section": 201,
+   "text_only_pct_of_text_mentions": 14.0,
+   "tags_only_pct_of_tag_mentions": 28.3
+  },
+  "Fish": {
+   "text_mentions": 2239,
+   "tag_mentions": 2637,
+   "text_only": 286,
+   "tags_only": 684,
+   "section": 52,
+   "text_only_pct_of_text_mentions": 12.8,
+   "tags_only_pct_of_tag_mentions": 25.9
+  },
+  "Peanuts": {
+   "text_mentions": 2004,
+   "tag_mentions": 3169,
+   "text_only": 283,
+   "tags_only": 1448,
+   "section": 194,
+   "text_only_pct_of_text_mentions": 14.1,
+   "tags_only_pct_of_tag_mentions": 45.7
+  },
+  "Soy": {
+   "text_mentions": 9813,
+   "tag_mentions": 11628,
+   "text_only": 990,
+   "tags_only": 2805,
+   "section": 386,
+   "text_only_pct_of_text_mentions": 10.1,
+   "tags_only_pct_of_tag_mentions": 24.1
+  },
+  "Milk": {
+   "text_mentions": 14509,
+   "tag_mentions": 15474,
+   "text_only": 1855,
+   "tags_only": 2820,
+   "section": 388,
+   "text_only_pct_of_text_mentions": 12.8,
+   "tags_only_pct_of_tag_mentions": 18.2
+  },
+  "Nuts": {
+   "text_mentions": 6021,
+   "tag_mentions": 8486,
+   "text_only": 647,
+   "tags_only": 3112,
+   "section": 360,
+   "text_only_pct_of_text_mentions": 10.7,
+   "tags_only_pct_of_tag_mentions": 36.7
+  },
+  "Celery": {
+   "text_mentions": 1170,
+   "tag_mentions": 1853,
+   "text_only": 101,
+   "tags_only": 784,
+   "section": 84,
+   "text_only_pct_of_text_mentions": 8.6,
+   "tags_only_pct_of_tag_mentions": 42.3
+  },
+  "Mustard": {
+   "text_mentions": 1920,
+   "tag_mentions": 2633,
+   "text_only": 327,
+   "tags_only": 1040,
+   "section": 147,
+   "text_only_pct_of_text_mentions": 17.0,
+   "tags_only_pct_of_tag_mentions": 39.5
+  },
+  "Sesame": {
+   "text_mentions": 2357,
+   "tag_mentions": 3482,
+   "text_only": 415,
+   "tags_only": 1540,
+   "section": 206,
+   "text_only_pct_of_text_mentions": 17.6,
+   "tags_only_pct_of_tag_mentions": 44.2
+  },
+  "Sulphites": {
+   "text_mentions": 2643,
+   "tag_mentions": 2487,
+   "text_only": 758,
+   "tags_only": 602,
+   "section": 44,
+   "text_only_pct_of_text_mentions": 28.7,
+   "tags_only_pct_of_tag_mentions": 24.2
+  },
+  "Lupin": {
+   "text_mentions": 212,
+   "tag_mentions": 295,
+   "text_only": 35,
+   "tags_only": 118,
+   "section": 40,
+   "text_only_pct_of_text_mentions": 16.5,
+   "tags_only_pct_of_tag_mentions": 40.0
+  },
+  "Molluscs": {
+   "text_mentions": 957,
+   "tag_mentions": 1143,
+   "text_only": 214,
+   "tags_only": 400,
+   "section": 41,
+   "text_only_pct_of_text_mentions": 22.4,
+   "tags_only_pct_of_tag_mentions": 35.0
+  }
+ },
+ "by_category_top": {
+  "en:plant-based-foods-and-beverages": {
+   "n": 17015,
+   "products_with_text_only_pct": 9.1,
+   "products_with_tags_only_pct": 18.8
+  },
+  "en:plant-based-foods": {
+   "n": 15307,
+   "products_with_text_only_pct": 9.1,
+   "products_with_tags_only_pct": 20.1
+  },
+  "en:snacks": {
+   "n": 8201,
+   "products_with_text_only_pct": 11.9,
+   "products_with_tags_only_pct": 34.0
+  },
+  "en:sweet-snacks": {
+   "n": 6322,
+   "products_with_text_only_pct": 12.1,
+   "products_with_tags_only_pct": 35.9
+  },
+  "en:cereals-and-potatoes": {
+   "n": 5220,
+   "products_with_text_only_pct": 14.8,
+   "products_with_tags_only_pct": 29.1
+  },
+  "en:beverages": {
+   "n": 4750,
+   "products_with_text_only_pct": 9.8,
+   "products_with_tags_only_pct": 6.2
+  },
+  "en:fruits-and-vegetables-based-foods": {
+   "n": 4534,
+   "products_with_text_only_pct": 4.9,
+   "products_with_tags_only_pct": 8.4
+  },
+  "en:beverages-and-beverages-preparations": {
+   "n": 4524,
+   "products_with_text_only_pct": 10.0,
+   "products_with_tags_only_pct": 6.1
+  },
+  "en:dairies": {
+   "n": 4318,
+   "products_with_text_only_pct": 9.9,
+   "products_with_tags_only_pct": 5.1
+  },
+  "en:cereals-and-their-products": {
+   "n": 4139,
+   "products_with_text_only_pct": 15.0,
+   "products_with_tags_only_pct": 30.8
+  },
+  "en:fermented-foods": {
+   "n": 3184,
+   "products_with_text_only_pct": 10.3,
+   "products_with_tags_only_pct": 6.2
+  },
+  "en:fermented-milk-products": {
+   "n": 2963,
+   "products_with_text_only_pct": 9.4,
+   "products_with_tags_only_pct": 5.6
+  },
+  "en:desserts": {
+   "n": 2866,
+   "products_with_text_only_pct": 10.8,
+   "products_with_tags_only_pct": 16.1
+  },
+  "en:condiments": {
+   "n": 2770,
+   "products_with_text_only_pct": 8.7,
+   "products_with_tags_only_pct": 11.1
+  },
+  "en:vegetable-based-foods-and-beverages": {
+   "n": 2513,
+   "products_with_text_only_pct": 4.7,
+   "products_with_tags_only_pct": 5.8
+  },
+  "en:biscuits-and-cakes": {
+   "n": 2509,
+   "products_with_text_only_pct": 14.8,
+   "products_with_tags_only_pct": 39.0
+  },
+  "en:confectioneries": {
+   "n": 2279,
+   "products_with_text_only_pct": 9.8,
+   "products_with_tags_only_pct": 30.9
+  },
+  "en:canned-foods": {
+   "n": 2160,
+   "products_with_text_only_pct": 6.0,
+   "products_with_tags_only_pct": 10.4
+  },
+  "en:fruit-based-foods-and-beverages": {
+   "n": 2126,
+   "products_with_text_only_pct": 4.1,
+   "products_with_tags_only_pct": 5.5
+  },
+  "en:meats-and-their-products": {
+   "n": 2081,
+   "products_with_text_only_pct": 9.3,
+   "products_with_tags_only_pct": 14.9
+  }
+ },
+ "by_language": {
+  "es": {
+   "n": 39101,
+   "with_disagreement_pct": 29.6
+  },
+  "en": {
+   "n": 5834,
+   "with_disagreement_pct": 39.7
+  }
+ },
+ "seconds": 560
+}

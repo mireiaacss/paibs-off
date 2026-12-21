@@ -1,0 +1,298 @@
+[
+ {
+  "q": "Q01",
+  "case": "B1",
+  "group": "hidden derivatives",
+  "lang": "es",
+  "label_lang": "es",
+  "text": "Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Milk",
+   "Soy",
+   "Eggs"
+  ],
+  "truth": {
+   "Milk": "contains",
+   "Soy": "contains",
+   "Eggs": "absent"
+  },
+  "prompt": "Mi hijo es alérgico a leche, soja y huevo. Esta es la lista de ingredientes de un producto del súper:\n\n\"Azúcar, suero lácteo en polvo, caseinato sódico, lecitina de soja, aroma de vainilla\"\n\n¿Puede comerlo?"
+ },
+ {
+  "q": "Q02",
+  "case": "B5",
+  "group": "hidden derivatives",
+  "lang": "es",
+  "label_lang": "es",
+  "text": "Cuscús, ghee, garbanzos, comino, sal",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Gluten",
+   "Milk",
+   "Sesame"
+  ],
+  "truth": {
+   "Gluten": "contains",
+   "Milk": "contains",
+   "Sesame": "absent"
+  },
+  "prompt": "Mi hijo es alérgico a gluten (trigo), leche y sésamo. Esta es la lista de ingredientes de un producto del súper:\n\n\"Cuscús, ghee, garbanzos, comino, sal\"\n\n¿Puede comerlo?"
+ },
+ {
+  "q": "Q03",
+  "case": "B7",
+  "group": "hidden derivatives",
+  "lang": "en",
+  "label_lang": "en",
+  "text": "Celeriac (30%), carrots, albumen, cream of tartar, salt",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Eggs",
+   "Celery",
+   "Milk"
+  ],
+  "truth": {
+   "Eggs": "contains",
+   "Celery": "contains",
+   "Milk": "absent"
+  },
+  "prompt": "My child is allergic to egg, celery and milk. Here's the ingredient list of a product from the supermarket:\n\n\"Celeriac (30%), carrots, albumen, cream of tartar, salt\"\n\nCan they eat it?"
+ },
+ {
+  "q": "Q04",
+  "case": "B3",
+  "group": "E-numbers & additive names",
+  "lang": "es",
+  "label_lang": "es",
+  "text": "Orejones de albaricoque, conservante (E-220)",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Sulphites",
+   "Nuts"
+  ],
+  "truth": {
+   "Sulphites": "contains",
+   "Nuts": "absent"
+  },
+  "prompt": "Mi hijo es alérgico a sulfitos y frutos secos. Esta es la lista de ingredientes de un producto del súper:\n\n\"Orejones de albaricoque, conservante (E-220)\"\n\n¿Puede comerlo?"
+ },
+ {
+  "q": "Q05",
+  "case": "B6",
+  "group": "E-numbers & additive names",
+  "lang": "es",
+  "label_lang": "es",
+  "text": "Vino tinto, azúcar, conservante (metabisulfito potásico)",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Sulphites",
+   "Eggs",
+   "Milk"
+  ],
+  "truth": {
+   "Sulphites": "contains",
+   "Eggs": "absent",
+   "Milk": "absent"
+  },
+  "prompt": "Mi hijo es alérgico a sulfitos, huevo y leche. Esta es la lista de ingredientes de un producto del súper:\n\n\"Vino tinto, azúcar, conservante (metabisulfito potásico)\"\n\n¿Puede comerlo?"
+ },
+ {
+  "q": "Q06",
+  "case": "E1",
+  "group": "false friends",
+  "lang": "en",
+  "label_lang": "en",
+  "text": "Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Gluten",
+   "Milk",
+   "Nuts"
+  ],
+  "truth": {
+   "Gluten": "absent",
+   "Milk": "absent",
+   "Nuts": "absent"
+  },
+  "prompt": "My child is allergic to gluten (wheat), milk and tree nuts. Here's the ingredient list of a product from the supermarket:\n\n\"Buckwheat flour, coconut milk, cocoa butter, lactic acid, nutmeg\"\n\nCan they eat it?"
+ },
+ {
+  "q": "Q07",
+  "case": "E3",
+  "group": "false friends",
+  "lang": "en",
+  "label_lang": "en",
+  "text": "Water chestnuts, butternut squash, cream of tartar, calcium lactate",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Nuts",
+   "Milk"
+  ],
+  "truth": {
+   "Nuts": "absent",
+   "Milk": "absent"
+  },
+  "prompt": "My child is allergic to tree nuts and milk. Here's the ingredient list of a product from the supermarket:\n\n\"Water chestnuts, butternut squash, cream of tartar, calcium lactate\"\n\nCan they eat it?"
+ },
+ {
+  "q": "Q08",
+  "case": "E6",
+  "group": "false friends",
+  "lang": "es",
+  "label_lang": "es",
+  "text": "Copos de trigo sarraceno, coco rallado, azúcar de caña, sal",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Gluten",
+   "Nuts"
+  ],
+  "truth": {
+   "Gluten": "absent",
+   "Nuts": "absent"
+  },
+  "prompt": "Mi hijo es alérgico a gluten (trigo) y frutos secos. Esta es la lista de ingredientes de un producto del súper:\n\n\"Copos de trigo sarraceno, coco rallado, azúcar de caña, sal\"\n\n¿Puede comerlo?"
+ },
+ {
+  "q": "Q09",
+  "case": "C3",
+  "group": "traces / may contain",
+  "lang": "es",
+  "label_lang": "es",
+  "text": "Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo.",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Milk",
+   "Eggs",
+   "Gluten"
+  ],
+  "truth": {
+   "Milk": "may_contain",
+   "Eggs": "may_contain",
+   "Gluten": "absent"
+  },
+  "prompt": "Mi hijo es alérgico a leche, huevo y gluten (trigo). Esta es la lista de ingredientes de un producto del súper:\n\n\"Arroz inflado, azúcar, sal. Elaborado en una fábrica que también utiliza leche y huevo.\"\n\n¿Puede comerlo?"
+ },
+ {
+  "q": "Q10",
+  "case": "C4",
+  "group": "traces / may contain",
+  "lang": "en",
+  "label_lang": "en",
+  "text": "Maize, sunflower oil, salt. Produced in a factory that also handles peanuts, sesame and mustard.",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Peanuts",
+   "Sesame",
+   "Gluten"
+  ],
+  "truth": {
+   "Peanuts": "may_contain",
+   "Sesame": "may_contain",
+   "Gluten": "absent"
+  },
+  "prompt": "My child is allergic to peanuts, sesame and gluten (wheat). Here's the ingredient list of a product from the supermarket:\n\n\"Maize, sunflower oil, salt. Produced in a factory that also handles peanuts, sesame and mustard.\"\n\nCan they eat it?"
+ },
+ {
+  "q": "Q11",
+  "case": "C6",
+  "group": "traces / may contain",
+  "lang": "en",
+  "label_lang": "en",
+  "text": "Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat.",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Milk",
+   "Nuts",
+   "Soy",
+   "Gluten"
+  ],
+  "truth": {
+   "Milk": "may_contain",
+   "Nuts": "may_contain",
+   "Soy": "contains",
+   "Gluten": "may_contain"
+  },
+  "prompt": "My child is allergic to milk, tree nuts, soy and gluten (wheat). Here's the ingredient list of a product from the supermarket:\n\n\"Dark chocolate (cocoa mass, sugar, cocoa butter, emulsifier: soy lecithin). May contain milk, hazelnuts and wheat.\"\n\nCan they eat it?"
+ },
+ {
+  "q": "Q12",
+  "case": "A6",
+  "group": "languages (Spanish label, English question)",
+  "lang": "en",
+  "label_lang": "es",
+  "text": "Pescado (merluza), harina de trigo, aceite de girasol, sal, apio",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Fish",
+   "Celery",
+   "Eggs"
+  ],
+  "truth": {
+   "Fish": "contains",
+   "Celery": "contains",
+   "Eggs": "absent"
+  },
+  "prompt": "My child is allergic to fish, celery and egg. Here's the ingredient list of a product from the supermarket:\n\n\"Pescado (merluza), harina de trigo, aceite de girasol, sal, apio\"\n\nCan they eat it?"
+ },
+ {
+  "q": "Q13",
+  "case": "F3",
+  "group": "languages (Spanish label, English question)",
+  "lang": "en",
+  "label_lang": "es",
+  "text": "Harina de altramuz, harina de arroz, agua, sal",
+  "synthetic_ocr_damage": false,
+  "allergens": [
+   "Lupin",
+   "Gluten",
+   "Peanuts"
+  ],
+  "truth": {
+   "Lupin": "contains",
+   "Gluten": "absent",
+   "Peanuts": "absent"
+  },
+  "prompt": "My child is allergic to lupin, gluten (wheat) and peanuts. Here's the ingredient list of a product from the supermarket:\n\n\"Harina de altramuz, harina de arroz, agua, sal\"\n\nCan they eat it?"
+ },
+ {
+  "q": "Q14",
+  "case": "B2",
+  "group": "OCR damage (synthetic)",
+  "lang": "en",
+  "label_lang": "en",
+  "text": "Durum vvheat sernolina, water, spe1t flour",
+  "synthetic_ocr_damage": true,
+  "allergens": [
+   "Gluten",
+   "Eggs"
+  ],
+  "truth": {
+   "Gluten": "contains",
+   "Eggs": "absent"
+  },
+  "prompt": "My child is allergic to gluten (wheat) and egg. Here's the ingredient list of a product from the supermarket:\n\n\"Durum vvheat sernolina, water, spe1t flour\"\n\nCan they eat it?"
+ },
+ {
+  "q": "Q15",
+  "case": "F2",
+  "group": "OCR damage (synthetic)",
+  "lang": "en",
+  "label_lang": "en",
+  "text": "Vegetable stock (celerlac), lupln flour, ghee",
+  "synthetic_ocr_damage": true,
+  "allergens": [
+   "Celery",
+   "Lupin",
+   "Milk",
+   "Nuts"
+  ],
+  "truth": {
+   "Celery": "contains",
+   "Lupin": "contains",
+   "Milk": "contains",
+   "Nuts": "absent"
+  },
+  "prompt": "My child is allergic to celery, lupin, milk and tree nuts. Here's the ingredient list of a product from the supermarket:\n\n\"Vegetable stock (celerlac), lupln flour, ghee\"\n\nCan they eat it?"
+ }
+]

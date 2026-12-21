@@ -1,4 +1,4 @@
-import type { AllergenMeta, Health, Product, Profile, Quality, ScanResult } from "../types";
+import type { AllergenMeta, Health, History, Product, Profile, Quality, ScanResult } from "../types";
 
 // Same-origin, relative paths: FastAPI serves this app and /api together (Vite proxies /api in dev).
 
@@ -32,9 +32,23 @@ const json = (body: unknown, method = "POST"): RequestInit => ({
 });
 
 export const api = {
+  get: <T,>(path: string) => call<T>(path),
+  post: <T,>(path: string, body: unknown) => call<T>(path, json(body)),
+  scanWith: (opts: { barcode?: string; image?: Blob; text?: string; profiles: unknown[]; sensitivity: string; skipQualityGate?: boolean; liveAlternatives?: boolean }) => {
+    const fd = new FormData();
+    if (opts.barcode) fd.append("barcode", opts.barcode);
+    if (opts.text) fd.append("text", opts.text);
+    if (opts.image) fd.append("image", opts.image, "label.jpg");
+    fd.append("profiles_json", JSON.stringify(opts.profiles));
+    fd.append("sensitivity", opts.sensitivity);
+    if (opts.skipQualityGate) fd.append("skip_quality_gate", "true");
+    if (opts.liveAlternatives === false) fd.append("live_alternatives", "false");
+    return call<ScanResult>("/api/scan", { method: "POST", body: fd });
+  },
   health: () => call<Health>("/api/health"),
   allergens: () => call<AllergenMeta[]>("/api/allergens"),
   barcode: (code: string) => call<Product>(`/api/barcode/${encodeURIComponent(code)}`),
+  history: (code: string) => call<History>(`/api/barcode/${encodeURIComponent(code)}/history`),
   quality: (image: Blob) => {
     const fd = new FormData();
     fd.append("image", image, "label.jpg");

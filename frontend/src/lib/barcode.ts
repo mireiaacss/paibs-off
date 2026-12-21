@@ -19,14 +19,14 @@ export function upceToUpca(code: string): string | null {
 export function validateBarcode(raw: string): { valid: boolean; format: string | null; digits: string; error: string | null } {
   const digits = raw.replace(/\D/g, "");
   const ok = (c: string) => gs1CheckDigit(c.slice(0, -1)) === Number(c.slice(-1));
-  if (!digits) return { valid: false, format: null, digits, error: "Enter the numbers under the barcode." };
-  if (digits.length === 13) return { valid: ok(digits), format: "EAN-13", digits, error: ok(digits) ? null : "Check digit doesn't match. Retype the code." };
-  if (digits.length === 12) return { valid: ok(digits), format: "UPC-A", digits, error: ok(digits) ? null : "Check digit doesn't match. Retype the code." };
+  if (!digits) return { valid: false, format: null, digits, error: "empty" };
+  if (digits.length === 13) return { valid: ok(digits), format: "EAN-13", digits, error: ok(digits) ? null : "checksum" };
+  if (digits.length === 12) return { valid: ok(digits), format: "UPC-A", digits, error: ok(digits) ? null : "checksum" };
   if (digits.length === 8) {
     if (ok(digits)) return { valid: true, format: "EAN-8", digits, error: null };
     const a = upceToUpca(digits);
     if (a && ok(a)) return { valid: true, format: "UPC-E", digits, error: null };
-    return { valid: false, format: "EAN-8", digits, error: "Check digit doesn't match. Retype the code." };
+    return { valid: false, format: "EAN-8", digits, error: "checksum" };
   }
-  return { valid: false, format: null, digits, error: "Barcodes have 8, 12 or 13 digits." };
+  return { valid: false, format: null, digits, error: "length" };
 }

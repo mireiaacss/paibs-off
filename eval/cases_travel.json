@@ -1,0 +1,406 @@
+{
+ "description": "Modo viaje: 34 real ingredient lists in French, Italian, German and Portuguese, taken from the Open Food Facts index (fixed seed 42, texts whose language really matches). Expected allergens were labelled by hand from the label text only (not from OFF's tags). Labelled by the assistant: the team should review them. Kept apart from the 40-case benchmark so its headline numbers stay comparable.",
+ "cases": [
+  {
+   "id": "TFR1",
+   "group": "T",
+   "lang": "fr",
+   "source": "Open Food Facts 3560070168538",
+   "text": "_Lait_ pasteurisé de vache, sel, ferments lactiques (contient _lait_), coagulant microbien. Lait origine UE",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TFR2",
+   "group": "T",
+   "lang": "fr",
+   "source": "Open Food Facts 20436155",
+   "text": "71% maïs. graisse de palme, préparation aromatisante saveur citron vert_poivre (farine de blé, dextrose de maïs, sucre, sel, correcteur d'acidité : acide citrique, epaississant : gomme arabique ; maltodextrine de pomme de terre, colorants. curcumine).",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TFR3",
+   "group": "T",
+   "lang": "fr",
+   "source": "Open Food Facts 3560071481995",
+   "text": "Sucre, sirop de glucose, café soluble 10%, _lait_ écrémé en poudre 8,6%, graisse de coco, sel, stabilisant : phosphates de potassium. Peut contenir des traces de soja.",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": [
+    "Soy"
+   ]
+  },
+  {
+   "id": "TFR4",
+   "group": "T",
+   "lang": "fr",
+   "source": "Open Food Facts 3560070546879",
+   "text": "Semoule de _blé_ dur de qualité supérieure. Peut contenir des traces d'œufs, de soja et de moutarde.",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": [
+    "Eggs",
+    "Mustard",
+    "Soy"
+   ]
+  },
+  {
+   "id": "TFR5",
+   "group": "T",
+   "lang": "fr",
+   "source": "Open Food Facts 3449865297021",
+   "text": "FROMAGE espagnol : LAIT de vache pasteurisé (origine Espagne), LAIT de brebis pasteurisé (origine Espagne), sel, ferments, présure, stabilisant : chlorure de calcium, conservateur : lysozyme (OEUF). Jambon Serrano : jambon de porc (origine Espagne), sel, conservateurs : nitrate de potassium, nitrite de sodium.",
+   "expected_contains": [
+    "Eggs",
+    "Milk"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TFR6",
+   "group": "T",
+   "lang": "fr",
+   "source": "Open Food Facts 20821449",
+   "text": "Yogourt maigre doux, 7% purée de mangues,sucre,amidon de maïs,épaississant : farine de graines de caroube, extrait de bourbon de vanille, poudre de vanille bourbon de production biologique.",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TFR7",
+   "group": "T",
+   "lang": "fr",
+   "source": "Open Food Facts 3286470000840",
+   "text": "Biere typée de fermentation haute élaborée avec du malt pilsen 2RP, des levures au nez floral et du sucre Candi.",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TFR8",
+   "group": "T",
+   "lang": "fr",
+   "source": "Open Food Facts 3560071400194",
+   "text": "Lait de coco allégé 36.3% (eau, extrait de noix de coco 6.7%), eau, fraise 13%, sucre 8.7%, amidon modifié de tapioca, amidon, jus de citron concentré, arômes naturels, concentré de carotte pourpre, sel, ferments, protéines de pois.",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "note": "«lait de coco» and «noix de coco» are false friends (coconut is not an EU tree nut)"
+  },
+  {
+   "id": "TIT1",
+   "group": "T",
+   "lang": "it",
+   "source": "Open Food Facts 20111502",
+   "text": "75% latte fermentato, acqua, zucchero, 2,5% latte scremato in polvere, 1% succo d'ananas da concentrato, amido modificato, aroma. Può contenere tracce di glutine.",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": [
+    "Gluten"
+   ]
+  },
+  {
+   "id": "TIT2",
+   "group": "T",
+   "lang": "it",
+   "source": "Open Food Facts 8054377870249",
+   "text": "Acqua minerale naturale, anidride carbonica, colorante: caramello E150d, acidificante: acido fosforico; aromi naturali, aromi: caffeina 0,007%; estratto di noci di cola, edulcorante: sucralosio.",
+   "expected_contains": [],
+   "expected_may_contain": [],
+   "note": "kola nut is not an EU-listed tree nut; a warning here counts as a false alarm"
+  },
+  {
+   "id": "TIT3",
+   "group": "T",
+   "lang": "it",
+   "source": "Open Food Facts 8032758702051",
+   "text": "Farina di grano tenero tipo \"0\", margarina vegetale (oli e grassi di palma e girasole non idrogenati, acqua, emulsionanti: mono - e digliceridi degli acidi grassi; correttore di acidità: acido citrico), edulcorante: maltitolo; sale, aromi.",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TIT4",
+   "group": "T",
+   "lang": "it",
+   "source": "Open Food Facts 8718657493350",
+   "text": "Latte scremato in polvere (40,2%), estratto di caffè in polvere¹ 35,7%, latte intero in polvere (22,2%), E340/E331, antiagglomerante: E551. 'Certificato Rainforest Alliance.",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TIT5",
+   "group": "T",
+   "lang": "it",
+   "source": "Open Food Facts 8032454060684",
+   "text": "Farina di grano khorasan (Triticum turanicum)*, olio extravergine d'oliva* 8%, sale, aroma naturale di oliva. *da Agricoltura biologica.",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TIT6",
+   "group": "T",
+   "lang": "it",
+   "source": "Open Food Facts 8003712007284",
+   "text": "mais* (99%), sale. *Prodotto biologico.  Può contenere sesamo e soia .",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Sesame",
+    "Soy"
+   ]
+  },
+  {
+   "id": "TIT7",
+   "group": "T",
+   "lang": "it",
+   "source": "Open Food Facts 8009915000282",
+   "text": "Farina di mais, emulsionante: mono-e digliceridi degli acidi grassi di origine vegetale. Può contenere tracce di soia.",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Soy"
+   ]
+  },
+  {
+   "id": "TIT8",
+   "group": "T",
+   "lang": "it",
+   "source": "Open Food Facts 8000380191680",
+   "text": "Cacao 38%, Cioccolato fondente extra 60%, crema alle nocciole e al cacao 38%, fragante cialdina 3%",
+   "expected_contains": [
+    "Nuts"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TDE1",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 0672708813598",
+   "text": "Zucker, Kakaomasse, MAGERMILCHPULVER (11%), Kakaobutter, BUTTER REINFETT (6%), Emulgator (SOJALECITHINE), natürliches Vanillearoma.",
+   "expected_contains": [
+    "Milk",
+    "Soy"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TDE2",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 4001353000026",
+   "text": "Roggenvollkornschrot (60%), Wasser, Rübensirup, Salz, Malzextrakt (Gerste), Hefe. Kann Spuren von Milchbestandteilen, Soja, Sesam und Schalenfrüchten enthalten.",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": [
+    "Milk",
+    "Nuts",
+    "Sesame",
+    "Soy"
+   ]
+  },
+  {
+   "id": "TDE3",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 9011900139647",
+   "text": "Wasser, Senfsaat, Zucker, Weinessig, Branntweinessig, Salz, Gewürze.",
+   "expected_contains": [
+    "Mustard"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TDE4",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 4068706412110",
+   "text": "Kokoschips, getrocknet. Das Produkt kann Spuren von allen Schalenfrüchten, Erdnüssen, allen glutenhaltigen Getreidearten, Soja und Sesam enthalten.",
+   "expected_contains": [],
+   "expected_may_contain": [
+    "Gluten",
+    "Nuts",
+    "Peanuts",
+    "Sesame",
+    "Soy"
+   ]
+  },
+  {
+   "id": "TDE5",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 4056489339663",
+   "text": "46% Erdnusskerne, Stärke (Mais _Weizen_), _Weizenmehl_, Sonnenblumenöl, Zucker, Speisesalz, Reismehl, Gewürze, Hefeextrakt, Kokosnussmilchpulver (Kokosnussmilch, _Milcheiweiß_), Säuerungsmittel: Citronensäure; Aroma, Limettenöl. Kann Spuren von Schalenfrüchten enthalten.",
+   "expected_contains": [
+    "Gluten",
+    "Milk",
+    "Peanuts"
+   ],
+   "expected_may_contain": [
+    "Nuts"
+   ]
+  },
+  {
+   "id": "TDE6",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 4021234103400",
+   "text": "Hafervollkornflocken* 52 %, Tapiokasirup*, Cornflakes* (Mais*, Maissirup*, Meersalz, Emulgator: Sojalecithin), Sonnenblumenöl*, Rübenzucker* 8%, Kokosraspel*, Dinkel gepufft, Kakaopulver* 4%. *aus biologischer Landwirtschaft.",
+   "expected_contains": [
+    "Gluten",
+    "Soy"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TDE7",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 4056489216162",
+   "text": "Magermilch, Milcheiweiß, Sahne, 2% fettarmes Kakaopulver, modifizierte Stärke, Verdickungsmittel: Carrageen, Natriumcarboxymethylcellulose, natürliches Aroma, Aroma, Süßungsmittel: Acesulfam K, Sucralose, Laktase",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TDE8",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 20933920",
+   "text": "35% geröstete _Erdnusskerne_, 30% Sultaninen, 15% Cranberries getrocknet, gezuckert (64% Cranberries, Zucker, Rapsöl, Sonnenblumenöl), 10% _Haselnusskerne_, 10% blanchierte _Mandeln_, Rapsöl, Sonnenblumenöl, Reismehl.",
+   "expected_contains": [
+    "Nuts",
+    "Peanuts"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TDE9",
+   "group": "T",
+   "lang": "de",
+   "source": "Open Food Facts 20319335",
+   "text": "99,6% Tomaten¹, Speisesalz, Säureregulator: Citronensäure. ¹aus kontrolliert ökologischem Anbau.",
+   "expected_contains": [],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TPT1",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 8402001002021",
+   "text": "Sementes de girassol, sementes sésamo, linho castanho sementes, sementes de abóbora e papoilas azuis.",
+   "expected_contains": [
+    "Sesame"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TPT2",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 8480017060822",
+   "text": "sardinhas  (Sardina pilchardus walbaum), óleo de girassol e sal.",
+   "expected_contains": [
+    "Fish"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TPT3",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 56045567",
+   "text": "ÁGUA, MALTE DE _CEVADA_, CEREAIS NÃO MALTADOS (MILHO E _CEVADA_), AROMAS, LÚPULO.",
+   "expected_contains": [
+    "Gluten"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TPT4",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 22021298",
+   "text": "Água, _amêndoas_¹ (2,3%), sal marinho, regulador de acidez (citratos de cálcio), estabilizador (goma gelana). ¹Proveniente de agricultura biológica.",
+   "expected_contains": [
+    "Nuts"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TPT5",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 8480000212405",
+   "text": "Leite pasteurizado (Origem: Portugal), sólidos lácteos reconstituídos, açúcar, amido modificado de milho, concentrado de cenoura, sementes de morango (0,05%), aroma, espessante (pectina), fermentos lácticos e conservante (sorbato de potássio). Pode conter glúten.",
+   "expected_contains": [
+    "Milk"
+   ],
+   "expected_may_contain": [
+    "Gluten"
+   ]
+  },
+  {
+   "id": "TPT6",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 4056489510611",
+   "text": "81% farinha de trigo, açúcar, 9% óleo de girassol com alto teor em ácido oleico, xarope de glicose-frutose, 1% farinha de malte de trigo, levedantes: carbonatos de sódio, carbonatos de amónio; sal, emulsionante: lecitinas (soja); antioxidante: metabissulfito de sódio; leite em pó magro.",
+   "expected_contains": [
+    "Gluten",
+    "Milk",
+    "Soy",
+    "Sulphites"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TPT7",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 8410014312211",
+   "text": "farinha de _trigo_, açúcar, Cuétara Oleoequilibre 8% (óleos vegetais de girassol alto oleico e palma), xarope de glicose e frutose, levedantes (carbonatos de amónio e sódio), emulsionante (lecitina), sal, agente de tratamento da farinha (_metabissulfito_ de sódio), corante E150d (_sulfitos_).",
+   "expected_contains": [
+    "Gluten",
+    "Sulphites"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TPT8",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 5906827024623",
+   "text": "farinha de centeio 16,8%, fermento natural de centeio, sementes de linhaça, farinha de trigo, polpa de tomate (tomate 99%, regulador de acidez: ácido cítrico) 10%, sementes de girassol, sésamo branco, mel (néctar multifloral), azeite virgem, sal, ervas de Provença (orégãos, manjericão, tomilho, segurelha, estragão), fermento de padeiro, manjericão seco 0,2%.",
+   "expected_contains": [
+    "Gluten",
+    "Sesame"
+   ],
+   "expected_may_contain": []
+  },
+  {
+   "id": "TPT9",
+   "group": "T",
+   "lang": "pt",
+   "source": "Open Food Facts 8480000645227",
+   "text": "Água, açúcar, sumo de limão a partir de concentrado (9%), xarope de glicose e frutose, sumo de lima a partir de concentrado (1,4%), aroma, estabilizadores (goma de guar, carragenina), corantes (curcumina, complexos cúpricos de clorofilinas).",
+   "expected_contains": [],
+   "expected_may_contain": []
+  }
+ ]
+}

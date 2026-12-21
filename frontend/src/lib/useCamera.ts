@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
@@ -29,24 +30,14 @@ const GRANTED_KEY = "labelcheck.cameraGranted";
 export function cameraHelp(state: CameraState): string {
   const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
   switch (state) {
-    case "waiting":
-      return "Still waiting for the camera. Your browser may be showing the permission request as a small camera icon in or next to the address bar: open it and choose Allow. If you already allowed it, the camera may be stuck, so try another camera below.";
-    case "denied":
-      return "Camera access was refused for this site. Click the site icon at the left of the address bar, set Camera to Allow, then try again.";
-    case "os-blocked":
-      return isMac
-        ? "Your Mac is blocking this browser from the camera. Open System Settings › Privacy & Security › Camera, switch your browser on, restart the browser, then try again."
-        : "Your operating system is blocking this browser from the camera. Allow camera access for the browser in the system settings, then try again.";
-    case "in-use":
-      return "The camera couldn't start. Close other apps that may be using it (video calls, Photo Booth), or pick another camera below.";
-    case "no-camera":
-      return "No camera was found. Upload a photo or type the barcode instead.";
-    case "insecure":
-      return `Browsers only allow the camera on secure pages. This page is ${location.origin}. On this computer open http://localhost:${location.port || 80}; on a phone, start the app with HTTPS=1 npm run dev -- --host and open the https:// address.`;
-    case "unsupported":
-      return "This browser doesn't support camera access. Upload a photo or type the barcode instead.";
-    default:
-      return "";
+    case "waiting": return t("camara.esperando");
+    case "denied": return t("camara.denegada");
+    case "os-blocked": return isMac ? t("camara.bloqueada_mac") : t("camara.bloqueada_so");
+    case "in-use": return t("camara.en_uso");
+    case "no-camera": return t("camara.no_hay");
+    case "insecure": return t("camara.insegura", { origen: location.origin, puerto: location.port || "80" });
+    case "unsupported": return t("camara.no_soportada");
+    default: return "";
   }
 }
 

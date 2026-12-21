@@ -1,14 +1,46 @@
-# Label Check: allergen & additive scanner
+# Ojo: allergens on the label, for the whole family
 
 **ESADE PAIBS · Group 10**
 
-An AI-assisted food-label scanner for parents of children with food allergies. Scan a barcode,
-photograph the ingredient panel, or type the list. It checks the 14 EU allergens (including hidden
-derivatives and "may contain" statements), cross-checks the physical label against Open Food Facts,
-explains every additive and suggests alternatives that fit the family's profile.
+Ojo is a Spanish-first web app (es-ES by default, also in English) for parents of children with food
+allergies. It reads a barcode, a photo of the ingredient panel or typed text and tells you which of
+**your family's** allergens appear in the product. It covers the 14 EU allergens, including hidden
+derivatives, "puede contener" statements and words it can't read with confidence. When in doubt, it
+warns. Everything is free and runs locally, with no paid APIs and no keys.
 
-> **Always verify the physical packaging label.** Automated scans can miss recipe changes or misread text.
-> This is a student prototype, not a medical device.
+> **Revisa siempre la etiqueta del envase.** A banner on every screen says so, and it can't be closed.
+> Recipes change and readings can fail. Ojo can only add warnings, never clear a product: it never
+> says "safe", "seguro" or "apto". This is a student prototype, not a medical device.
+
+![Inicio](docs/figures/screens/01-inicio-phone.png)
+
+## What it does
+
+| # | Feature | Screenshot |
+|---|---|---|
+| | **Escanear.** Barcode (Open Food Facts), label photo (OpenCV quality gate → Tesseract OCR) or typed text. The result reveals one verdict per family member: *Contiene* (tomate), *Puede contener* / *Revisar* (azafrán), or *No vemos sus alérgenos* (oliva, always with the reminder). Flagged words are highlighted on the photo, each finding has a plain ES/EN explanation, and the screen shows how fresh the record is, category priors, trace-risk hints and alternatives. | [03-resultado-contiene](docs/figures/screens/03-resultado-contiene-phone.png), [03-resultado-puede](docs/figures/screens/03-resultado-puede-phone.png), [03-resultado-revisar](docs/figures/screens/03-resultado-revisar-phone.png), [03-resultado-sin](docs/figures/screens/03-resultado-sin-phone.png) |
+| 1 | Spanish-first app «Ojo», Mercado design, light and dark | [04-inicio-oscuro](docs/figures/screens/04-inicio-oscuro-phone.png) |
+| 2 | **Historial**: filters by person, verdict and date; search; swipe to delete with undo; rescan | [05-historial](docs/figures/screens/05-historial-phone.png) |
+| 3 | **Mi despensa**: saved products grouped by verdict per person; "comprobar todo otra vez" | [06-despensa](docs/figures/screens/06-despensa-phone.png) |
+| 4 | **Cesta**: continuous scanning in the shop, a verdict per child, sound and vibration on *Contiene*, share the list | [07-cesta](docs/figures/screens/07-cesta-phone.png) |
+| 5 | **Comparar**: two products side by side (allergens per person, additives, Nutri-Score, NOVA, sugar, salt) | [08-comparar-vista](docs/figures/screens/08-comparar-vista-phone.png) |
+| 6 | **Alertas AESAN**: Spain's official allergen alerts, matched on the device against what you scanned | [10-alertas](docs/figures/screens/10-alertas-phone.png) |
+| 7 | **Explorar**: browse 11,691 Open Food Facts Spain products offline by category or name, hiding what has your family's allergens | [11-explorar-galletas](docs/figures/screens/11-explorar-galletas-phone.png) |
+| 8 | **Changed-record alerts**: when the Open Food Facts record of a product you scanned changes ("puede que la receta haya cambiado") | [10-resultado-alerta](docs/figures/screens/10-resultado-alerta-phone.png) |
+| | **Familia**: people, allergens with severity, other things to avoid, contacts, caregiver notes | [09-familia](docs/figures/screens/09-familia-phone.png) |
+| 9 | **Tarjeta para restaurantes** in ES, EN, FR, IT, DE, PT and CA, with QR, share and print | [12-tarjeta](docs/figures/screens/12-tarjeta-phone.png), [12-tarjeta-qr](docs/figures/screens/12-tarjeta-qr-phone.png) |
+| 10 | **Modo viaje**: the resolver reads FR/IT/DE/PT labels; the card lists the words to look for on labels in that language | [12-tarjeta-full](docs/figures/screens/12-tarjeta-full-phone.png) |
+| 11 | **Comprobar receta o carta**: paste a menu or a recipe; each dish is checked, plus a hand-written list of typical Spanish dishes ("suele llevar huevo: pregunta") | [13-receta-carta-vista](docs/figures/screens/13-receta-carta-vista-phone.png) |
+| 12 | **Perfil para cuidadores**: a read-only link or QR for grandparents and school staff, with a big "Llamar al 112" button. It contains only what the parent wrote; the data travels inside the link, never through a server | [14-cuidador-compartir](docs/figures/screens/14-cuidador-compartir-phone.png), [14-cuidador-vista](docs/figures/screens/14-cuidador-vista-phone.png) |
+| 13 | **Leer en voz alta**: results and the restaurant card read aloud with the phone's own voices, in the card's language | [16-ajustes](docs/figures/screens/16-ajustes-phone.png) |
+| 14 | **Modo lupa**: larger type and stronger contrast across the whole app | [16-lupa](docs/figures/screens/16-lupa-phone.png) |
+| 15 | **Bienvenida**: four skippable steps (who you are, first person, lupa and voice), or load an example family | [15-bienvenida](docs/figures/screens/15-bienvenida-phone.png), [15-bienvenida-persona](docs/figures/screens/15-bienvenida-persona-phone.png), [15-bienvenida-listo](docs/figures/screens/15-bienvenida-listo-phone.png) |
+| 16 | **PWA**: installable and works offline (family, history, pantry, card, alerts and Explorar); scanning needs a connection, and the app says so | [17-sin-conexion](docs/figures/screens/17-sin-conexion-phone.png) |
+| | **Cómo lo medimos**: the benchmark inside the app, per language, against a keyword baseline | [16-benchmark](docs/figures/screens/16-benchmark-phone.png) |
+
+All 63 screenshots (phone and desktop) are in [`docs/figures/screens/`](docs/figures/screens/). Regenerate
+them with `node scripts/screenshots.mjs`. It starts its own offline backend and loads the example family
+(`?demo=1`).
 
 ## Quickstart
 
@@ -27,144 +59,139 @@ uvicorn backend.app.main:app --reload --port 8000
 cd frontend && npm install && npm run dev
 ```
 
-Open http://localhost:5173 and tap **Turn on camera**; the browser then asks for permission. Browsers only allow the camera on `localhost` or `https://` pages, and on macOS the browser itself must be allowed in System Settings › Privacy & Security › Camera. To test on a phone on the same Wi-Fi,
-run `HTTPS=1 npm run dev -- --host` and accept the self-signed certificate.
+Open http://localhost:5173. The welcome screen offers **Ver con una familia de ejemplo**, or open
+http://localhost:5173/?demo=1 directly. The camera only works on `localhost` or `https://`. To test on a
+phone on the same Wi-Fi, run `HTTPS=1 npm run dev -- --host` and accept the self-signed certificate.
 
-**Single-port mode:** `python -m backend.app.main build` (runs `npm ci` and `npm run build`), then
-`uvicorn backend.app.main:app --port 8000` serves the app and the API together at http://localhost:8000.
-The API is under `/api`; any other path serves `frontend/dist`, and unknown routes fall back to `index.html`.
+**Single-port mode (and the PWA):** `python -m backend.app.main build` runs `npm ci` and `npm run build`.
+Then `uvicorn backend.app.main:app --port 8000` serves the app, the service worker and the API together
+at http://localhost:8000. The service worker is only registered in production builds.
 
-### Deploy to Render (one Web Service)
+**Deploy to Render:** the repo includes a `Dockerfile` and a `render.yaml` Blueprint (New › Blueprint,
+health check `/api/health`). The image builds the frontend and installs Tesseract (eng + spa). Family
+data lives on the phone (localStorage), so nothing is lost when the free instance restarts.
 
-The repo includes a `Dockerfile` and a `render.yaml` Blueprint. The image builds the frontend with
-Node, installs Tesseract (English + Spanish), and runs uvicorn on Render's `$PORT`.
-
-1. Push to GitHub, then in Render choose **New › Blueprint** and select the repo (or **New › Web Service** with runtime **Docker**).
-2. Optional: set `OPENROUTER_API_KEY` in the service's environment to enable vision OCR and the LLM reasoner.
-3. Health check: `/api/health`.
-
-The free plan has no persistent disk, so the SQLite profiles reset to the seed family on every
-redeploy or restart. Attach a Render disk and point `PAIBS_DB_PATH` at it to keep them.
-The phone camera works on Render because the service is served over `https://`.
-
-### Optional AI back-ends
-
-Everything runs locally without API keys. Copy `.env.example` and set one of these to switch on the extra stages:
-
-| Variable | Enables |
-|---|---|
-| `OPENROUTER_API_KEY` or `HF_TOKEN` | Vision-language OCR (Qwen2.5-VL) and the LLM allergen reasoner, through any OpenAI-compatible endpoint |
-| `pip install -r backend/requirements-ml.txt` | Dense multilingual sentence-transformer embeddings for the resolver and the alternatives ranker |
-| `PAIBS_OFFLINE=1` | Never call Open Food Facts (uses the SQLite cache and bundled snapshot) |
+`PAIBS_OFFLINE=1` never calls Open Food Facts or AESAN. It uses the SQLite cache, the shipped OFF Spain
+index and the saved AESAN snapshot instead.
 
 ## Tests and benchmark
 
 ```bash
-python -m pytest                  # 43 backend tests: barcode, blur gate, parser, benchmark, API
-cd frontend && npm test           # barcode checksum unit tests
-cd frontend && npm run build      # type-check + production build
-python -m eval.runner             # 40-case benchmark, text path (< 1 s)
-python -m eval.runner --ocr       # + rendered-photo → quality gate → Tesseract path (≈ 1 min)
+python -m pytest                  # 119 backend tests
+cd frontend && npm test           # 20 frontend tests (incl. the i18n and "never say apto/seguro" checks)
+cd frontend && npm run build      # type-check + production build + sw.js
+python -m eval.runner --ocr       # 40-case benchmark + rendered-photo OCR path + Modo viaje (≈ 1 min)
+python scripts/smoke_test.py      # 14 end-to-end checks, offline
+node scripts/pwa_check.mjs        # 11 offline checks with the network cut
 ```
 
-Results are written to `eval/results/latest.json` and `eval/results/failure_log.jsonl`. They are also
-shown in the app's **Benchmark** tab, which can re-run them.
+CI (`.github/workflows/`) runs pytest, the frontend tests and build, the benchmark and the smoke test.
 
-### Results (40 cases, 20 ES / 20 EN, 69 expected allergens)
+### Results
+
+**40 hand-written cases** (20 ES / 20 EN, 69 expected allergens), from `eval/results/latest.json`:
 
 | Path | Recall | False-alarm rate | Right section | Exact cases |
 |---|---|---|---|---|
-| **Pipeline, typed text** | **100%** | **0%** | 100% | 100% |
-| 30-keyword baseline, typed text | 71.0% | 19.7% (12 wrong alerts) | 46.4% | 37.5% |
-| Pipeline, clean photo → OCR | 100% | 0% | 100% | 100% |
-| Pipeline, poor photo → OCR, quality gate bypassed | 87.0% | 0% | 82.6% | 87.5% |
+| **Ojo, typed text** | **100%** | **0%** | 100% | 100% |
+| 30-keyword baseline, typed text | 71.0% | 19.7% | 46.4% | 37.5% |
+| Ojo, clean rendered photo → OCR | 100% | 0% | 100% | 100% |
+| Ojo, poor rendered photo → OCR, quality gate bypassed | 100% | 0% | 95.7% | 97.5% |
 
-Targets: recall ≥ 95%, false-alarm rate ≤ 20% (false alarms ÷ alerts raised).
+**Modo viaje: 34 real Open Food Facts labels** (hand-labelled, kept out of the 40-case headline):
 
-The baseline loses most on hidden derivatives (group B: 27% recall), rare allergens in complex dishes
-(group F: 50%) and false friends (group E: 10 false alarms on coconut, buckwheat, cocoa butter and similar).
+| Language | Labels | Ojo recall | Baseline recall | Ojo false alarms |
+|---|---|---|---|---|
+| French | 8 | 100% | 16.7% | 0% |
+| Italian | 8 | 100% | 11.1% | 0% |
+| German | 9 | 100% | 22.7% | 0% |
+| Portuguese | 9 | 100% | 64.3% | 0% |
+
+Before the new terms were added: IT 11%, DE 27%, PT 86%.
+
+**300-product weak-label holdout** (frozen OFF Spain products, scored against OFF's own allergen tags,
+`eval/results/weak_labels.json`). For "contains", Ojo scores precision 90.7% / recall 87.6%; the keyword
+baseline scores 70.2% / 75.6%. OFF tags are themselves incomplete, so this is a noisy reference, not
+ground truth.
+
+**PWA (feature 16):** Lighthouse 12.8.2 (mobile, local production build) scores Performance 96,
+Accessibility 100, Best Practices 100 and SEO 100 (FCP 2.0 s, LCP 2.4 s, CLS 0). The first run scored
+71 / 96 / 100 / 100; gzip and one contrast fix closed the gap. Full report:
+[`docs/lighthouse/ojo-mobile.report.html`](docs/lighthouse/ojo-mobile.report.html). The offline check passes
+11/11 ([`docs/pwa_offline_check.json`](docs/pwa_offline_check.json)).
 
 **Read these numbers with care:**
-- The cases, the ontology and the thresholds were written by the same team, so this is an in-sample
-  score. Treat it as a regression suite. Real-world recall still has to be measured on unseen phone
-  photos of real packets.
-- The photo path uses synthetic renders of the label text, not real photographs.
-- The poor-photo tier is the most informative result. OCR on bad photos tends to **drop whole lines
-  silently** (case A2 came back as just "azúcar, levadura"). The quality gate rejected all 40 poor
-  photos and so covered all 5 cases with misses. The secondary "incomplete read" warning (no
-  *Ingredients* heading found, or low OCR confidence) caught only 2 of them on its own.
-- The 4 Open Food Facts mismatch cases use 3 synthetic "stale record" fixtures plus 1 real snapshot.
-  The cross-check handles all 4 correctly.
+- The 40 cases, the ontology and the thresholds were written by the same team, so 100% is an in-sample
+  score. Treat it as a regression suite. The travel cases are real labels, but the expected allergens
+  were labelled by us (first pass by the AI assistant) after the terms were written.
+- The photo path uses synthetic renders of the label text, not real photographs. The real-photo
+  benchmark is built (`eval/real_photos/`) but has **0 photos**: the team still has to take them.
+- The chatbot comparison (`eval/chatbot_manual/`) has 15 prompts and an empty answers sheet for the team
+  to fill in by hand in the free web apps. No chatbot numbers are reported.
 
 ## How it works
 
 ```text
-barcode ─► Open Food Facts (live → SQLite cache → snapshot) ─► resolver(OFF text) + OFF tags ─┐
-                                                                                              ├─► cross-check ─┐
-photo ───► quality gate (OpenCV) ─► VLM or Tesseract OCR ─► resolver(label text) ─────────────┘                │
-text ────────────────────────────────────────────────────► resolver(text) ─────────────────────────────────────┤
-                                                                         profile match ◄───────────────────────┘
-                                                                         + additives + NOVA + alternatives
+barcode ─► Open Food Facts (live → SQLite cache → shipped snapshot) ─► resolver(OFF text) + OFF tags ─┐
+                                                                                                      ├─► cross-check ─┐
+photo ───► quality gate (OpenCV) ─► Tesseract OCR (perspective, deskew, 3 variants) ─► resolver ──────┘                │
+text / menu / recipe ─────────────────────────────────────────────────────────────► resolver ─────────────────────────┤
+                                                        per-person match on the device (profiles never stored) ◄──────┘
 ```
 
-**Resolver stages** (`backend/app/resolver.py`):
+The **resolver** (`backend/app/resolver.py`):
+1. Splits *Ingredientes* from *puede contener / may contain / peut contenir / può contenere / kann Spuren
+   … enthalten / pode conter* (26 trigger patterns).
+2. Matches an ontology of 594 terms and 23 compound rules (ES/EN, plus FR/IT/DE/PT/CA), masking 116
+   false friends such as leche de coco, Kakaobutter and trigo sarraceno.
+3. Links E-numbers to allergens.
+4. Uses OCR-tolerant fuzzy matching against the ontology and a 1,000-word food vocabulary. These matches
+   are always marked uncertain.
+5. Turns ambiguous terms, unknown words and incomplete reads into review flags ("when in doubt, warn").
 
-1. **Sections and language.** Trims the text to the ingredient statement, separates *Ingredients* from
-   *may contain / puede contener trazas / made in a factory that…* clauses, and detects the language.
-   Only EN and ES are supported; any other language gets a visible warning and an UNCERTAIN verdict.
-2. **Ontology.** 430+ EN/ES terms (with partial FR/CA) for the 14 EU allergens and their derivatives
-   (`data/ontology/allergens.json`), with per-allergen masking of 70 false friends.
-3. **E-numbers.** Linked to allergens through the additive taxonomy (E220–E228 → sulphites,
-   E1105 → egg, E966 → milk).
-4. **OCR-tolerant matching.** Every unrecognised word is compared against the ontology and a
-   1,000-word known-ingredient vocabulary. Candidates are retrieved with char n-gram TF-IDF and
-   re-ranked with OCR-aware edit similarity (rn→m, l→i, 0→o…). This recovers "caselnato",
-   "trlgo" and "sesarno"; such matches are always marked uncertain.
-5. **Dense embeddings** (optional) and an **LLM reasoner** (optional, Pydantic schema). Any span the
-   LLM returns that does not appear verbatim in the label text is discarded.
-6. **"When in doubt, warn."** Ambiguous terms (aromas, lecitina, almidón, aceite vegetal), unknown
-   E-numbers, unparsed words, incomplete OCR reads and missing ingredient lists become review flags.
-   Under *Maximum caution* they raise the verdict to UNCERTAIN.
+Labels in languages other than ES/EN still show a "not fully supported" warning.
 
-**Verdicts** are CONTAINS (vermilion), MAY CONTAIN / UNCERTAIN (amber) and NO DETECTED TRIGGERS
-(sage, always shown with a disclaimer). The UI never uses the word "safe", and a test enforces this
-on API output.
+The **optional models** can only add warnings. Trace-risk hints come from a logistic regression trained
+offline on OFF Spain and shipped as numpy arrays. Category priors also come from OFF Spain. Neither
+changes the verdict. The optional LLM stage is off and has not been evaluated.
 
-## Real vs. not yet verified
+**Privacy:** family, history, pantry and basket live in the phone's localStorage. A scan sends the
+active profiles with the request, and the server doesn't keep them. Photos are read in memory and
+never written to disk. The caregiver profile travels inside the link's `#fragment`, which browsers
+don't send to servers.
 
-| Real and tested | Implemented, not verified end to end here |
+## Real vs. faked
+
+| Real and tested | Stubbed, sample or unverified |
 |---|---|
-| Barcode checksum validation (EAN-13/8, UPC-A/E) and live OFF lookup with SQLite cache | Live camera barcode reading on a physical phone (zxing decoding is tested on a live video feed of a real EAN-13 in Chromium, not yet on a phone) |
-| OpenCV blur, contrast, exposure, glare and resolution gate | VLM OCR and LLM reasoner against a real API (no key was available; covered by mocked tests) |
-| Tesseract OCR with pre-processing; label vs OFF cross-check | Dense sentence-transformer embeddings (optional install) |
-| Resolver stages 1–4 and 6; profile matching with custom exclusions | |
-| SQLite family profiles (CRUD + offline localStorage sync) | |
-| 705-entry E-number taxonomy (OFF taxonomy + curated EU allergen and labelling notes) | |
-| Live OFF alternatives: allergen re-check of every candidate, similarity + NOVA + Nutri-Score ranking | |
-| 40-case benchmark with per-step failure log | |
-
-Alternatives depend on Open Food Facts coverage. For niche categories with several restrictions,
-few or no candidates may pass the re-check, and the app says so rather than padding the list.
+| Barcode lookup against live Open Food Facts, with SQLite cache and offline snapshot | Live camera barcode reading on a physical phone (tested on a video feed in Chromium only) |
+| OpenCV quality gate and Tesseract OCR, tested on rendered labels | **Real phone photos: 0 collected**, so photo recall on real packets is unknown |
+| Resolver, 40-case benchmark, 300-product weak-label holdout, 34 real travel labels | Travel and weak-label expected allergens were labelled by us / OFF; not independently checked |
+| OFF Spain index of 11,691 real products (pinned dump `b161ae47`), Explorar and alternatives | Trimmed index: top products per category only, not all of OFF Spain |
+| AESAN alerts scraped from the public list; a saved snapshot of 18 real alerts (20 Dec) is used offline and labelled as a copy | The demo's alert match (Delicias de Galleta María) is a real alert on a real product pinned into the example family |
+| Changed-record alerts from real OFF edit history | "Puede que la receta haya cambiado": an OFF edit is not proof the recipe changed |
+| Restaurant card in 7 languages, generated on the device | **Card translations were written by us (the team and the AI assistant), not by native speakers or professional translators** |
+| Typical-dish list for menus (36 dish groups) | **Hand-written from common Spanish recipes**, not from a dataset. It only adds "pregunta" warnings |
+| Read-aloud with the phone's built-in voices | Voice quality depends on the phone; not tested on a real phone |
+| PWA: manifest, service worker, offline check 11/11, Lighthouse measured | Lighthouse measured on a local build, not on the Render deployment |
+| Example family (Lucía, Mateo, "Elena"), built from real pipeline output on real products | **Names and phone numbers (600 000 000) are placeholders**; nobody real |
+| | Chatbot comparison: prompts only, **answers empty** for the team |
+| | Optional VLM OCR and LLM reasoner: code kept, **off, not evaluated** |
 
 ## Project structure
 
 ```text
-backend/app/           FastAPI app and pipeline
-  main.py              REST API (also serves frontend/dist in production)
-  pipeline.py          orchestrator: barcode / photo / text → full result
-  resolver.py          multi-stage allergen resolver
-  sections.py, language.py, text.py, ontology.py, embeddings.py, llm.py, schemas.py
-  photo_quality.py     OpenCV quality gate
-  ocr.py               VLM → Tesseract → EasyOCR, plus the incomplete-read guard
-  barcode.py, off_client.py, crosscheck.py
-  additives.py, nova.py, alternatives.py, matcher.py, db.py
-backend/tests/         pytest suite
-frontend/src/          React + Vite + Tailwind (views: Scan, Family, Benchmark)
-eval/                  cases.json (40), baseline.py (30 words), render.py, runner.py, results/
-data/ontology/         allergen ontology + known-ingredient vocabulary
-data/additives/        e_numbers.json (built) + curated_notes.json
-data/off_cache/        snapshot of real OFF records for offline demos
-scripts/build_additives.py   rebuilds the additive taxonomy from Open Food Facts
+backend/app/       FastAPI: pipeline, resolver, OCR, OFF client, AESAN, explore, menu, alternatives, priors, trace model
+backend/tests/     pytest (119)
+frontend/src/      React 19 + Tailwind 4; views/ (Inicio, Escanear, Resultado, Historial, Despensa, Cesta,
+                   Comparar, Familia, Alertas, Explorar, Tarjeta, Receta, Cuidador, Ajustes, Onboarding, Benchmark)
+frontend/pwa/      service-worker template (the build fills in the precache list)
+eval/              cases.json (40), cases_travel.json (34), weak_labels/, real_photos/, chatbot_manual/, runner.py
+data/              ontology, explanations, additives, OFF Spain index, AESAN snapshot, typical dishes, demo
+scripts/           screenshots, smoke test, PWA check, icon render, index/priors/model builders
+docs/              figures/screens, lighthouse, design mocks, report_evidence.md
+LOG.md             every significant decision: date, decision, reason, effect
 ```
 
-Data: [Open Food Facts](https://world.openfoodfacts.org) (ODbL). Allergen list: Regulation (EU) No 1169/2011, Annex II.
+Data: [Open Food Facts](https://world.openfoodfacts.org) (ODbL) · [AESAN](https://www.aesan.gob.es) alerts ·
+allergen list from Regulation (EU) No 1169/2011, Annex II.

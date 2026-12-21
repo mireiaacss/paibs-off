@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import time
 
-from . import additives, alternatives, off_client, ocr, photo_quality, settings
+from . import additives, alternatives, priors, trace_model, explanations, freshness, grounding, off_client, ocr, photo_quality, settings
 from .crosscheck import crosscheck
 from .matcher import match
 from .nova import estimate_nova
@@ -45,6 +45,7 @@ def scan(*, profiles: list[dict], barcode: str | None = None, image_bytes: bytes
         t = time.perf_counter()
         product = off_client.get_product(barcode, use_live=use_live_off)
         timings["off_lookup_ms"] = round((time.perf_counter() - t) * 1000)
+    snapshot_change = freshness.snapshot_check(product) if product else None
 
     label_text = ""
     if text and text.strip():
@@ -104,11 +105,27 @@ def scan(*, profiles: list[dict], barcode: str | None = None, image_bytes: bytes
     timings["alternatives_ms"] = round((time.perf_counter() - t) * 1000)
     timings["total_ms"] = round((time.perf_counter() - t0) * 1000)
 
+    flagged = set(final.contains) | set(final.may_contain) | {a for f in final.review_flags for a in f.possible_allergens}
+    # OFF categories run general -> specific; with none, fall back to a category guessed from the text
+    cat_tags = (product or {}).get("categories_tags") or alternatives._category_tags(None, primary_text)
+    prior = priors.for_scan(cat_tags, restricted, flagged)
+    # B1: amber hints only; computed after the verdict and never fed back into it
+    trace_hints = trace_model.hints(primary_text, (product or {}).get("categories_tags") or [],
+                                    trace_model.brand_tag((product or {}).get("brands", "")), restricted, flagged)
+
+    label_dump = explanations.annotate(label_report.model_dump()) if label_report else None
+    highlights = grounding.ground((ocr_out or {}).get("words"), label_dump, adds) if input_mode == "photo" else []
+    if ocr_out:
+        ocr_out = {k: v for k, v in ocr_out.items() if k != "words"}   # highlights carry what the UI needs
+
     return {
         "status": "ok", "input_mode": input_mode, "product": product, "quality": quality, "ocr": ocr_out,
+        "highlights": highlights, "freshness": freshness.assess(product, cross, snapshot_change),
         "ingredient_text": primary_text, "label_text": label_text, "off_text": off_text,
-        "report": final.model_dump(), "label_report": label_report.model_dump() if label_report else None,
-        "off_report": off_report.model_dump() if off_report else None, "crosscheck": cross,
-        "verdict": verdict, "additives": adds, "nova": nova, "alternatives": alts, "timings": timings,
+        "report": explanations.annotate(final.model_dump()),
+        "label_report": label_dump,
+        "off_report": explanations.annotate(off_report.model_dump()) if off_report else None, "crosscheck": cross,
+        "verdict": verdict, "additives": adds, "nova": nova, "alternatives": alts, "category_prior": prior, "trace_hints": trace_hints,
+        "timings": timings,
         "safety_banner": settings.SAFETY_BANNER,
     }

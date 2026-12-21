@@ -1,0 +1,527 @@
+{
+ "n_products": 300,
+ "languages": {
+  "es": 267,
+  "en": 33
+ },
+ "views": {
+  "contains": {
+   "pipeline": {
+    "pooled": {
+     "tp": 431,
+     "fp": 44,
+     "fn": 61,
+     "precision": 0.9074,
+     "recall": 0.876,
+     "f1": 0.8914
+    },
+    "per_allergen": {
+     "Gluten": {
+      "tp": 111,
+      "fp": 8,
+      "fn": 10,
+      "precision": 0.9328,
+      "recall": 0.9174,
+      "f1": 0.925
+     },
+     "Crustaceans": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75
+     },
+     "Eggs": {
+      "tp": 30,
+      "fp": 5,
+      "fn": 9,
+      "precision": 0.8571,
+      "recall": 0.7692,
+      "f1": 0.8108
+     },
+     "Fish": {
+      "tp": 18,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9
+     },
+     "Peanuts": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.9,
+      "recall": 0.8182,
+      "f1": 0.8571
+     },
+     "Soy": {
+      "tp": 65,
+      "fp": 4,
+      "fn": 8,
+      "precision": 0.942,
+      "recall": 0.8904,
+      "f1": 0.9155
+     },
+     "Milk": {
+      "tp": 110,
+      "fp": 9,
+      "fn": 5,
+      "precision": 0.9244,
+      "recall": 0.9565,
+      "f1": 0.9402
+     },
+     "Nuts": {
+      "tp": 40,
+      "fp": 5,
+      "fn": 6,
+      "precision": 0.8889,
+      "recall": 0.8696,
+      "f1": 0.8791
+     },
+     "Celery": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.5714,
+      "f1": 0.7273
+     },
+     "Mustard": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.75,
+      "recall": 0.6667,
+      "f1": 0.7059
+     },
+     "Sesame": {
+      "tp": 11,
+      "fp": 2,
+      "fn": 7,
+      "precision": 0.8462,
+      "recall": 0.6111,
+      "f1": 0.7097
+     },
+     "Sulphites": {
+      "tp": 20,
+      "fp": 5,
+      "fn": 2,
+      "precision": 0.8,
+      "recall": 0.9091,
+      "f1": 0.8511
+     },
+     "Lupin": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "Molluscs": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.8,
+      "recall": 0.6667,
+      "f1": 0.7273
+     }
+    }
+   },
+   "keyword_baseline": {
+    "pooled": {
+     "tp": 372,
+     "fp": 158,
+     "fn": 120,
+     "precision": 0.7019,
+     "recall": 0.7561,
+     "f1": 0.728
+    },
+    "per_allergen": {
+     "Gluten": {
+      "tp": 96,
+      "fp": 14,
+      "fn": 25,
+      "precision": 0.8727,
+      "recall": 0.7934,
+      "f1": 0.8312
+     },
+     "Crustaceans": {
+      "tp": 2,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4
+     },
+     "Eggs": {
+      "tp": 31,
+      "fp": 17,
+      "fn": 8,
+      "precision": 0.6458,
+      "recall": 0.7949,
+      "f1": 0.7126
+     },
+     "Fish": {
+      "tp": 4,
+      "fp": 4,
+      "fn": 16,
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.2857
+     },
+     "Peanuts": {
+      "tp": 9,
+      "fp": 9,
+      "fn": 2,
+      "precision": 0.5,
+      "recall": 0.8182,
+      "f1": 0.6207
+     },
+     "Soy": {
+      "tp": 70,
+      "fp": 22,
+      "fn": 3,
+      "precision": 0.7609,
+      "recall": 0.9589,
+      "f1": 0.8485
+     },
+     "Milk": {
+      "tp": 103,
+      "fp": 14,
+      "fn": 12,
+      "precision": 0.8803,
+      "recall": 0.8957,
+      "f1": 0.8879
+     },
+     "Nuts": {
+      "tp": 14,
+      "fp": 29,
+      "fn": 32,
+      "precision": 0.3256,
+      "recall": 0.3043,
+      "f1": 0.3146
+     },
+     "Celery": {
+      "tp": 5,
+      "fp": 10,
+      "fn": 2,
+      "precision": 0.3333,
+      "recall": 0.7143,
+      "f1": 0.4545
+     },
+     "Mustard": {
+      "tp": 8,
+      "fp": 10,
+      "fn": 1,
+      "precision": 0.4444,
+      "recall": 0.8889,
+      "f1": 0.5926
+     },
+     "Sesame": {
+      "tp": 14,
+      "fp": 13,
+      "fn": 4,
+      "precision": 0.5185,
+      "recall": 0.7778,
+      "f1": 0.6222
+     },
+     "Sulphites": {
+      "tp": 15,
+      "fp": 11,
+      "fn": 7,
+      "precision": 0.5769,
+      "recall": 0.6818,
+      "f1": 0.625
+     },
+     "Lupin": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+     },
+     "Molluscs": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 5,
+      "precision": 0.3333,
+      "recall": 0.1667,
+      "f1": 0.2222
+     }
+    }
+   }
+  },
+  "any": {
+   "pipeline": {
+    "pooled": {
+     "tp": 556,
+     "fp": 55,
+     "fn": 184,
+     "precision": 0.91,
+     "recall": 0.7514,
+     "f1": 0.8231
+    },
+    "per_allergen": {
+     "Gluten": {
+      "tp": 120,
+      "fp": 7,
+      "fn": 18,
+      "precision": 0.9449,
+      "recall": 0.8696,
+      "f1": 0.9057
+     },
+     "Crustaceans": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75
+     },
+     "Eggs": {
+      "tp": 42,
+      "fp": 7,
+      "fn": 27,
+      "precision": 0.8571,
+      "recall": 0.6087,
+      "f1": 0.7119
+     },
+     "Fish": {
+      "tp": 20,
+      "fp": 2,
+      "fn": 7,
+      "precision": 0.9091,
+      "recall": 0.7407,
+      "f1": 0.8163
+     },
+     "Peanuts": {
+      "tp": 18,
+      "fp": 3,
+      "fn": 9,
+      "precision": 0.8571,
+      "recall": 0.6667,
+      "f1": 0.75
+     },
+     "Soy": {
+      "tp": 87,
+      "fp": 4,
+      "fn": 29,
+      "precision": 0.956,
+      "recall": 0.75,
+      "f1": 0.8406
+     },
+     "Milk": {
+      "tp": 123,
+      "fp": 12,
+      "fn": 20,
+      "precision": 0.9111,
+      "recall": 0.8601,
+      "f1": 0.8849
+     },
+     "Nuts": {
+      "tp": 64,
+      "fp": 4,
+      "fn": 20,
+      "precision": 0.9412,
+      "recall": 0.7619,
+      "f1": 0.8421
+     },
+     "Celery": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 10,
+      "precision": 0.8571,
+      "recall": 0.375,
+      "f1": 0.5217
+     },
+     "Mustard": {
+      "tp": 14,
+      "fp": 4,
+      "fn": 11,
+      "precision": 0.7778,
+      "recall": 0.56,
+      "f1": 0.6512
+     },
+     "Sesame": {
+      "tp": 24,
+      "fp": 5,
+      "fn": 18,
+      "precision": 0.8276,
+      "recall": 0.5714,
+      "f1": 0.6761
+     },
+     "Sulphites": {
+      "tp": 26,
+      "fp": 5,
+      "fn": 7,
+      "precision": 0.8387,
+      "recall": 0.7879,
+      "f1": 0.8125
+     },
+     "Lupin": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     },
+     "Molluscs": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.8333,
+      "recall": 0.625,
+      "f1": 0.7143
+     }
+    }
+   },
+   "keyword_baseline": {
+    "pooled": {
+     "tp": 469,
+     "fp": 61,
+     "fn": 271,
+     "precision": 0.8849,
+     "recall": 0.6338,
+     "f1": 0.7386
+    },
+    "per_allergen": {
+     "Gluten": {
+      "tp": 104,
+      "fp": 6,
+      "fn": 34,
+      "precision": 0.9455,
+      "recall": 0.7536,
+      "f1": 0.8387
+     },
+     "Crustaceans": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+     },
+     "Eggs": {
+      "tp": 42,
+      "fp": 6,
+      "fn": 27,
+      "precision": 0.875,
+      "recall": 0.6087,
+      "f1": 0.7179
+     },
+     "Fish": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 21,
+      "precision": 0.75,
+      "recall": 0.2222,
+      "f1": 0.3429
+     },
+     "Peanuts": {
+      "tp": 16,
+      "fp": 2,
+      "fn": 11,
+      "precision": 0.8889,
+      "recall": 0.5926,
+      "f1": 0.7111
+     },
+     "Soy": {
+      "tp": 88,
+      "fp": 4,
+      "fn": 28,
+      "precision": 0.9565,
+      "recall": 0.7586,
+      "f1": 0.8462
+     },
+     "Milk": {
+      "tp": 111,
+      "fp": 6,
+      "fn": 32,
+      "precision": 0.9487,
+      "recall": 0.7762,
+      "f1": 0.8538
+     },
+     "Nuts": {
+      "tp": 30,
+      "fp": 13,
+      "fn": 54,
+      "precision": 0.6977,
+      "recall": 0.3571,
+      "f1": 0.4724
+     },
+     "Celery": {
+      "tp": 6,
+      "fp": 9,
+      "fn": 10,
+      "precision": 0.4,
+      "recall": 0.375,
+      "f1": 0.3871
+     },
+     "Mustard": {
+      "tp": 15,
+      "fp": 3,
+      "fn": 10,
+      "precision": 0.8333,
+      "recall": 0.6,
+      "f1": 0.6977
+     },
+     "Sesame": {
+      "tp": 23,
+      "fp": 4,
+      "fn": 19,
+      "precision": 0.8519,
+      "recall": 0.5476,
+      "f1": 0.6667
+     },
+     "Sulphites": {
+      "tp": 21,
+      "fp": 5,
+      "fn": 12,
+      "precision": 0.8077,
+      "recall": 0.6364,
+      "f1": 0.7119
+     },
+     "Lupin": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+     },
+     "Molluscs": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.6667,
+      "recall": 0.25,
+      "f1": 0.3636
+     }
+    }
+   }
+  }
+ },
+ "trace_hints": {
+  "model": "2026-12-20",
+  "fired": {
+   "Milk": 17,
+   "Sesame": 7,
+   "Nuts": 25,
+   "Eggs": 3
+  },
+  "confirmed_by_off_traces": {
+   "Nuts": 12,
+   "Milk": 8,
+   "Sesame": 4,
+   "Eggs": 1
+  },
+  "precision_lower_bound": 0.4808,
+  "note": "B1 hints on the holdout (never used in training). An empty OFF traces field may just mean nobody entered it, so this precision is a lower bound."
+ },
+ "note": "Large weak-label evaluation: our resolver vs the 30-keyword baseline on the frozen 300-product holdout."
+}

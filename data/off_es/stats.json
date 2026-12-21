@@ -1,0 +1,95 @@
+{
+ "source": "https://huggingface.co/datasets/openfoodfacts/product-database (food.parquet, ODbL)",
+ "dataset_revision": {
+  "sha": "b161ae47aa0c1b5b4baef3966cb558ae7029bfe0",
+  "last_modified": "2026-12-19T11:30:19.000Z",
+  "gated": false,
+  "size": 7877273515
+ },
+ "extracted_at": "2026-12-20T12:42:12+00:00",
+ "index_built_at": "2026-12-20T12:42:22+00:00",
+ "row_counts": {
+  "full dump": 4867738,
+  "countries_tags contains en:spain": 356559,
+  "not obsolete": 356559,
+  "valid numeric barcode (8-14 digits)": 340469,
+  "unique barcode (latest record kept)": 340458
+ },
+ "index_rows": 340458,
+ "coverage": {
+  "has_any_ingredient_text": {
+   "n": 48949,
+   "pct": 14.4
+  },
+  "has_spanish_ingredient_text": {
+   "n": 38170,
+   "pct": 11.2
+  },
+  "has_english_ingredient_text": {
+   "n": 10641,
+   "pct": 3.1
+  },
+  "has_es_or_en_ingredient_text": {
+   "n": 44935,
+   "pct": 13.2
+  },
+  "no_ingredient_text": {
+   "n": 291509,
+   "pct": 85.6
+  },
+  "no_allergen_tags": {
+   "n": 311616,
+   "pct": 91.5
+  },
+  "no_allergen_or_trace_tags": {
+   "n": 308615,
+   "pct": 90.6
+  },
+  "has_trace_tags": {
+   "n": 16191,
+   "pct": 4.8
+  },
+  "no_nova": {
+   "n": 289743,
+   "pct": 85.1
+  },
+  "no_nutriscore": {
+   "n": 235034,
+   "pct": 69.0
+  },
+  "no_category": {
+   "n": 202003,
+   "pct": 59.3
+  },
+  "no_brand": {
+   "n": 135961,
+   "pct": 39.9
+  }
+ },
+ "main_language_split": {
+  "es": 306445,
+  "en": 16027,
+  "fr": 11348,
+  "ca": 1517,
+  "de": 1169,
+  "it": 1166,
+  "pt": 867,
+  "nl": 335,
+  "ro": 183,
+  "ar": 161,
+  "pl": 119,
+  "gl": 102
+ },
+ "last_modified_year": {
+  "2019": 2461,
+  "2020": 9034,
+  "2021": 7273,
+  "2022": 6744,
+  "2023": 9045,
+  "2024": 9185,
+  "2025": 19510,
+  "2026": 277206
+ },
+ "seed": 20261219,
+ "index_size_mb": 197.3
+}

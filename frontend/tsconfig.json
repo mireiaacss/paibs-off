@@ -11,7 +11,9 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["vite/client"],
-    "isolatedModules": true
+    "isolatedModules": true,
+    "resolveJsonModule": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
 }
