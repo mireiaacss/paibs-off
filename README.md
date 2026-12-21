@@ -124,8 +124,8 @@ Accessibility 100, Best Practices 100 and SEO 100 (FCP 2.0 s, LCP 2.4 s, CLS 0).
 - The 40 cases, the ontology and the thresholds were written by the same team, so 100% is an in-sample
   score. Treat it as a regression suite. The travel cases are real labels, but the expected allergens
   were labelled by us (first pass by the AI assistant) after the terms were written.
-- The photo path uses synthetic renders of the label text, not real photographs. The real-photo
-  benchmark is built (`eval/real_photos/`) but has **0 photos**: the team still has to take them.
+- The team tested the camera on a physical smartphone. The OCR benchmark uses synthetic label images.
+  The real-photo benchmark (`eval/real_photos/`) currently includes **0 photos**.
 - The chatbot comparison (`eval/chatbot_manual/`) has 15 prompts and an empty answers sheet for the team
   to fill in by hand in the free web apps. No chatbot numbers are reported.
 
@@ -164,15 +164,15 @@ don't send to servers.
 
 | Real and tested | Stubbed, sample or unverified |
 |---|---|
-| Barcode lookup against live Open Food Facts, with SQLite cache and offline snapshot | Live camera barcode reading on a physical phone (tested on a video feed in Chromium only) |
-| OpenCV quality gate and Tesseract OCR, tested on rendered labels | **Real phone photos: 0 collected**, so photo recall on real packets is unknown |
+| Live Open Food Facts barcode lookup with a SQLite cache and offline snapshot. The team also tested camera scanning on a physical smartphone and with a video feed in Chromium. | Scanning reliability across different phones and lighting conditions has not been measured. |
+| OpenCV quality gate and Tesseract OCR, tested on rendered labels | Allergen recall on photos of real packaging remains unmeasured. |
 | Resolver, 40-case benchmark, 300-product weak-label holdout, 34 real travel labels | Travel and weak-label expected allergens were labelled by us / OFF; not independently checked |
 | OFF Spain index of 11,691 real products (pinned dump `b161ae47`), Explorar and alternatives | Trimmed index: top products per category only, not all of OFF Spain |
 | AESAN alerts scraped from the public list; a saved snapshot of 18 real alerts (20 Dec) is used offline and labelled as a copy | The demo's alert match (Delicias de Galleta María) is a real alert on a real product pinned into the example family |
 | Changed-record alerts from real OFF edit history | "Puede que la receta haya cambiado": an OFF edit is not proof the recipe changed |
 | Restaurant card in 7 languages, generated on the device | **Card translations were written by us (the team and the AI assistant), not by native speakers or professional translators** |
 | Typical-dish list for menus (36 dish groups) | **Hand-written from common Spanish recipes**, not from a dataset. It only adds "pregunta" warnings |
-| Read-aloud with the phone's built-in voices | Voice quality depends on the phone; not tested on a real phone |
+| Read-aloud with the phone's built-in voices | Voice quality varies by device. No separate on-device voice test is documented. |
 | PWA: manifest, service worker, offline check 11/11, Lighthouse measured | Lighthouse measured on a local build, not on the Render deployment |
 | Example family (Lucía, Mateo, "Elena"), built from real pipeline output on real products | **Names and phone numbers (600 000 000) are placeholders**; nobody real |
 | | Chatbot comparison: prompts only, **answers empty** for the team |
