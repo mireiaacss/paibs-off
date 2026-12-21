@@ -6,6 +6,9 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
+# The app bundles the dated AESAN snapshot (src/lib/alerts.ts imports ../../../data/aesan/alerts_snapshot.json,
+# i.e. /app/data/...) so the Alertas page is never empty. Only that file is needed here.
+COPY data/aesan/alerts_snapshot.json /app/data/aesan/alerts_snapshot.json
 RUN npm run build
 
 # 2. Python runtime with Tesseract (English + Spanish) for label OCR
