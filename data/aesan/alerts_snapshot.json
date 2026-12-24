@@ -1,6 +1,6 @@
 {
  "_doc": "Snapshot of AESAN's public allergen-alert list (buscador-alertas, type 'alergias, intolerancias u otros efectos adversos') and each alert page, fetched by backend/app/aesan.py. Served only when the live site can't be reached; the app labels it as a saved copy.",
- "snapshot_of": "2026-12-20T16:06:47+00:00",
+ "snapshot_of": "2026-12-24T13:59:55+00:00",
  "list_url": "https://www.aesan.gob.es/alertas/buscador-alertas?type=8c7503b4-b714-4c08-9d8e-0039a2d03624",
  "alerts": [
   {
@@ -338,6 +338,25 @@
    "ref": "ES2026/358"
   },
   {
+   "id": "2026_46",
+   "url": "https://www.aesan.gob.es/alertas/2026_46",
+   "date": "2026-06-05",
+   "title": "Advertencia para personas con alergia a las almendras: presencia de almendras en relleno de praliné de avellana procedente de Países Bajos (Ref. ES2026/332)",
+   "kind": "alert",
+   "allergens": [
+    "Nuts"
+   ],
+   "products": [
+    {
+     "name": "Hazelnut praliné, relleno de praliné de avellana",
+     "brand": "Fun Cakes",
+     "lot": "",
+     "barcodes": []
+    }
+   ],
+   "ref": "ES2026/332"
+  },
+  {
    "id": "2026_46_Ampliacion",
    "url": "https://www.aesan.gob.es/alertas/2026_46_Ampliacion",
    "date": "2026-06-05",
@@ -358,25 +377,6 @@
     }
    ],
    "ref": "ES2026/327"
-  },
-  {
-   "id": "2026_46",
-   "url": "https://www.aesan.gob.es/alertas/2026_46",
-   "date": "2026-06-05",
-   "title": "Advertencia para personas con alergia a las almendras: presencia de almendras en relleno de praliné de avellana procedente de Países Bajos (Ref. ES2026/332)",
-   "kind": "alert",
-   "allergens": [
-    "Nuts"
-   ],
-   "products": [
-    {
-     "name": "Hazelnut praliné, relleno de praliné de avellana",
-     "brand": "Fun Cakes",
-     "lot": "",
-     "barcodes": []
-    }
-   ],
-   "ref": "ES2026/332"
   },
   {
    "id": "2026_Ampliacion_45_2",
